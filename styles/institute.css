@@ -1,0 +1,1003 @@
+/* =========================================================
+   OneIIITG — Official Institute Portal Theme
+   Color palette matched directly to https://www.iiitg.ac.in/:
+   - Deep Navy / Indigo: #262262
+   - Deep Royal Navy:    #043786
+   - Royal Blue:         #0058b6
+   - Emerald Green:      #3fb172
+   - Leaf Green / Orange animated navbar & ticker gradients:
+     Navbar:  #4ca13e <-> #ea8422  (hover/active: #fee7b1)
+     Ticker:  #4b8234, #7da845, #f4831c, #f9631e
+   - Event badge blues/greens: #0052ab, #008dab, #50bd77, #7da650
+   Scoped strictly to body.mode-institute so the Student Portal
+   remains untouched until you decide how to design it.
+   ========================================================= */
+
+:root {
+  --inst-navy: #262262;
+  --inst-navy-mid: #043786;
+  --inst-navy-dark: #1d194d;
+  --inst-blue: #0058b6;
+  --inst-teal: #008dab;
+  --inst-green: #3fb172;
+  --inst-green-dark: #4b8234;
+  --inst-leaf: #4ca13e;
+  --inst-olive: #7da845;
+  --inst-orange: #ea8422;
+  --inst-tangerine: #f9631e;
+  --inst-gold: #fee7b1;
+  --inst-gold-soft: #eef7f1;
+  --inst-maroon: #f4831c;
+  --inst-bg: #f6f8fb;
+  --inst-surface: #ffffff;
+  --inst-border: #d5dce6;
+  --inst-ink: #212529;
+  --inst-muted: #64707d;
+  --inst-link: #0d6efd;
+  --inst-serif: "Montserrat", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+[data-theme="dark"] {
+  --inst-bg: #0f1320;
+  --inst-surface: #161c2e;
+  --inst-border: #2a3450;
+  --inst-ink: #eef2f8;
+  --inst-muted: #9faec4;
+  --inst-gold-soft: #172b24;
+  --inst-link: #6ea8fe;
+}
+
+@keyframes iiitgGradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+body.mode-institute {
+  background: var(--inst-bg);
+  color: var(--inst-ink);
+}
+
+/* Hide the Swiss utility header/ribbon/footer when browsing Institute mode */
+body.mode-institute .site-header,
+body.mode-institute .context-ribbon,
+body.mode-institute .site-footer {
+  display: none;
+}
+
+body.mode-institute .app-main {
+  padding: 0;
+}
+
+/* =========================================================
+   1. Government / Top Utility Strip (iiitg.ac.in: #262262)
+   ========================================================= */
+.inst-gov-bar {
+  background: #262262;
+  color: #ffffff;
+  font-size: 0.74rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.53);
+}
+
+.inst-gov-inner {
+  min-height: 34px;
+  padding: 4px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.inst-gov-left, .inst-gov-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.inst-gov-bar a, .inst-gov-btn {
+  color: #ffffff;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.inst-gov-bar a:hover, .inst-gov-btn:hover {
+  color: #fee7b1;
+  text-decoration: underline;
+}
+
+.inst-gov-sep {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.inst-a11y-btn {
+  border: 1px solid #ffffff;
+  background: transparent;
+  color: #ffffff;
+  font-size: 0.68rem;
+  padding: 1px 6px;
+  border-radius: 0;
+  line-height: 1.4;
+}
+
+.inst-a11y-btn:first-child {
+  background: #000000;
+}
+
+.inst-a11y-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* =========================================================
+   2. Masthead (iiitg.ac.in: white bg, #262262 text)
+   ========================================================= */
+.inst-masthead {
+  background: var(--inst-surface);
+  border-bottom: 1px solid var(--inst-border);
+  padding: 16px 0;
+}
+
+.inst-masthead-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.inst-identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.inst-crest {
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+}
+
+.inst-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.inst-hi {
+  font-size: 0.9rem;
+  color: #262262;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+[data-theme="dark"] .inst-hi {
+  color: #9ec0ff;
+}
+
+.inst-en {
+  font-family: var(--inst-serif);
+  font-size: clamp(1.16rem, 2.2vw, 1.56rem);
+  font-weight: 700;
+  color: #262262;
+  letter-spacing: -0.01em;
+  line-height: 1.18;
+}
+
+[data-theme="dark"] .inst-en {
+  color: #f4f7fb;
+}
+
+.inst-subtitle {
+  font-size: 0.78rem;
+  color: var(--inst-muted);
+}
+
+.inst-masthead-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.inst-estd-badge {
+  border-left: 3px solid #3fb172;
+  padding: 4px 12px;
+  background: var(--inst-bg);
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.inst-estd-badge strong {
+  display: block;
+  font-family: var(--inst-serif);
+  font-size: 0.88rem;
+  color: #262262;
+}
+
+[data-theme="dark"] .inst-estd-badge strong {
+  color: #7ee3aa;
+}
+
+/* =========================================================
+   3. Primary Navigation Bar (iiitg.ac.in animated gradient)
+   ========================================================= */
+.inst-nav {
+  background: linear-gradient(-45deg, #4ca13e, #ea8422, #4ca13e, #ea8422);
+  background-size: 400% 400%;
+  animation: iiitgGradientShift 15s ease infinite;
+  border-bottom: 0;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 8px rgba(38, 34, 98, 0.14);
+}
+
+.inst-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 46px;
+}
+
+.inst-nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.inst-nav-link {
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 13px 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-right: 1px solid rgba(255, 255, 255, 0.18);
+  transition: background-color 120ms ease, color 120ms ease;
+  white-space: nowrap;
+}
+
+.inst-nav-link:first-child {
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.inst-nav-link:hover {
+  background: rgba(38, 34, 98, 0.28);
+  color: #fee7b1;
+}
+
+.inst-nav-link.is-active {
+  background: rgba(38, 34, 98, 0.88);
+  color: #fee7b1;
+  font-weight: 700;
+}
+
+.inst-nav-cta {
+  background: #262262;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 7px 14px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.inst-nav-cta:hover {
+  background: #043786;
+  color: #fee7b1;
+}
+
+/* =========================================================
+   4. Announcement Bar (iiitg.ac.in ticker gradient)
+   ========================================================= */
+.inst-ticker {
+  background: linear-gradient(-45deg, #4b8234, #7da845, #f4831c, #f9631e);
+  background-size: 400% 400%;
+  animation: iiitgGradientShift 15s ease infinite;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.18);
+}
+
+.inst-ticker-inner {
+  display: flex;
+  align-items: stretch;
+  min-height: 38px;
+}
+
+.inst-ticker-label {
+  background: rgba(0, 0, 0, 0.82);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.inst-ticker-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 14px;
+  font-size: 0.82rem;
+  color: #000000;
+  overflow: hidden;
+}
+
+.inst-ticker-link {
+  color: #000000;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.inst-ticker-link:hover {
+  text-decoration: underline;
+}
+
+.inst-ticker .inst-more-link {
+  color: #000000;
+  font-weight: 700;
+  border-left: 1px solid #000000;
+  padding-left: 12px;
+}
+
+/* =========================================================
+   5. Hero Banner (#262262 -> #0058b6) + Highlight Box
+   ========================================================= */
+.inst-hero-section {
+  background: linear-gradient(120deg, #262262 0%, #043786 58%, #0058b6 100%);
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 4px solid #3fb172;
+}
+
+.inst-hero-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.35) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.inst-hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.95fr);
+  gap: 28px;
+  padding: 40px 0 44px;
+  align-items: center;
+}
+
+.inst-hero-kicker {
+  display: inline-block;
+  border-left: 3px solid #3fb172;
+  padding-left: 10px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #fee7b1;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.inst-hero-title {
+  font-family: var(--inst-serif);
+  font-size: clamp(1.85rem, 3.3vw, 2.75rem);
+  line-height: 1.16;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.inst-hero-desc {
+  margin-top: 14px;
+  color: #e4ebf7;
+  font-size: 0.96rem;
+  max-width: 58ch;
+  line-height: 1.6;
+}
+
+.inst-hero-actions {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.inst-btn-gold {
+  background: #3fb172;
+  color: #ffffff;
+  border: 1px solid #3fb172;
+  padding: 9px 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 50px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.inst-btn-gold:hover {
+  background: #32975f;
+  border-color: #32975f;
+}
+
+.inst-btn-outline {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  padding: 9px 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-radius: 50px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.inst-btn-outline:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* Right Quick Highlights Box (emerald header like iiitg.ac.in highlight card) */
+.inst-hero-card {
+  background: #ffffff;
+  color: #212529;
+  border-top: 4px solid #3fb172;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.inst-hero-card-head {
+  padding: 11px 16px;
+  background: #3fb172;
+  border-bottom: 1px solid #2f965d;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.inst-hero-card-title {
+  font-family: var(--inst-serif);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #262262;
+}
+
+.inst-hero-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.inst-hero-list li {
+  border-bottom: 1px solid #e6ebf1;
+}
+
+.inst-hero-list li:last-child {
+  border-bottom: 0;
+}
+
+.inst-hero-list a {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 11px 16px;
+  color: #212529;
+}
+
+.inst-hero-list a:hover {
+  background: #f0f6fc;
+}
+
+.inst-hero-list-meta {
+  font-size: 0.7rem;
+  color: #64707d;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+}
+
+.inst-new-tag {
+  background: #f9631e;
+  color: #ffffff;
+  font-size: 0.6rem;
+  padding: 1px 5px;
+  font-weight: 700;
+  border-radius: 2px;
+  letter-spacing: 0.04em;
+}
+
+/* =========================================================
+   6. Quick Services Ribbon
+   ========================================================= */
+.inst-quick-strip {
+  background: var(--inst-surface);
+  border-bottom: 1px solid var(--inst-border);
+}
+
+.inst-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.inst-quick-item {
+  padding: 15px 16px;
+  border-right: 1px solid var(--inst-border);
+  border-bottom: 1px solid var(--inst-border);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  transition: background-color 120ms ease;
+}
+
+.inst-quick-item:hover {
+  background: var(--inst-gold-soft);
+}
+
+.inst-quick-icon {
+  width: 34px;
+  height: 34px;
+  background: #0058b6;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.inst-quick-grid .inst-quick-item:nth-child(even) .inst-quick-icon {
+  background: #3fb172;
+}
+
+.inst-quick-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #262262;
+  line-height: 1.25;
+}
+
+[data-theme="dark"] .inst-quick-title {
+  color: #e9eff7;
+}
+
+.inst-quick-sub {
+  font-size: 0.74rem;
+  color: var(--inst-muted);
+  margin-top: 2px;
+}
+
+/* =========================================================
+   7. Official Content Sections & Boxes
+   ========================================================= */
+.inst-body {
+  padding: 32px 0 48px;
+}
+
+.inst-section {
+  margin-top: 32px;
+}
+
+.inst-section:first-child {
+  margin-top: 0;
+}
+
+.inst-heading-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 2px solid #262262;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+
+[data-theme="dark"] .inst-heading-bar {
+  border-bottom-color: #3fb172;
+}
+
+.inst-heading {
+  font-family: var(--inst-serif);
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: #262262;
+}
+
+[data-theme="dark"] .inst-heading {
+  color: #f4f7fb;
+}
+
+.inst-more-link {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #043786;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+[data-theme="dark"] .inst-more-link {
+  color: #7ee3aa;
+}
+
+.inst-more-link:hover {
+  text-decoration: underline;
+}
+
+.inst-3col {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.inst-4col {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.inst-2col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.inst-box {
+  background: var(--inst-surface);
+  border: 1px solid var(--inst-border);
+  display: flex;
+  flex-direction: column;
+}
+
+.inst-box-head {
+  padding: 11px 16px;
+  background: #0058b6;
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid #3fb172;
+}
+
+.inst-3col .inst-box:nth-child(2) .inst-box-head {
+  background: #262262;
+  border-bottom-color: #ea8422;
+}
+
+.inst-3col .inst-box:nth-child(3) .inst-box-head {
+  background: #3fb172;
+  color: #262262;
+  border-bottom-color: #262262;
+}
+
+.inst-3col .inst-box:nth-child(3) .inst-box-head a {
+  color: #262262;
+  font-weight: 700;
+}
+
+.inst-box-title {
+  font-family: var(--inst-serif);
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.inst-box-head a {
+  font-size: 0.72rem;
+  color: #fee7b1;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+
+.inst-box-body {
+  padding: 0;
+  flex: 1;
+}
+
+.inst-bulletin-item {
+  display: block;
+  padding: 11px 15px;
+  border-bottom: 1px solid var(--inst-border);
+  color: var(--inst-link);
+}
+
+.inst-bulletin-item:last-child {
+  border-bottom: 0;
+}
+
+.inst-bulletin-item:hover {
+  background: var(--inst-bg);
+}
+
+.inst-event-row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 12px;
+  padding: 11px 15px;
+  border-bottom: 1px solid var(--inst-border);
+  align-items: start;
+}
+
+.inst-event-row:last-child {
+  border-bottom: 0;
+}
+
+.inst-event-row:hover {
+  background: var(--inst-bg);
+}
+
+/* Official iiitg.ac.in Event Date Badges: #0052ab, #008dab, #50bd77, #7da650 */
+.inst-date-box {
+  border: 0;
+  text-align: center;
+  overflow: hidden;
+  border-radius: 2px;
+  color: #ffffff;
+}
+
+.inst-date-mon {
+  background: #0052ab;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  padding: 2px 0;
+  font-weight: 700;
+}
+
+.inst-date-day {
+  background: rgba(0, 82, 171, 0.12);
+  color: #0052ab;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 4px 0;
+}
+
+[data-theme="dark"] .inst-date-day {
+  background: #1a2c47;
+  color: #a4cbff;
+}
+
+.inst-event-row:nth-child(4n+2) .inst-date-mon { background: #008dab; }
+.inst-event-row:nth-child(4n+2) .inst-date-day { color: #008dab; background: rgba(0, 141, 171, 0.12); }
+
+.inst-event-row:nth-child(4n+3) .inst-date-mon { background: #50bd77; }
+.inst-event-row:nth-child(4n+3) .inst-date-day { color: #2b834c; background: rgba(80, 189, 119, 0.14); }
+
+.inst-event-row:nth-child(4n+4) .inst-date-mon { background: #7da650; }
+.inst-event-row:nth-child(4n+4) .inst-date-day { color: #4e6f2c; background: rgba(125, 166, 80, 0.14); }
+
+/* Snapshot stats band (iiitg.ac.in academicPrograms royal navy #043786) */
+.inst-stats-band {
+  background: #043786;
+  color: #ffffff;
+  padding: 26px 0;
+  border-top: 4px solid #3fb172;
+  border-bottom: 4px solid #ea8422;
+}
+
+.inst-stat-cell {
+  text-align: center;
+  padding: 8px 12px;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.inst-stat-cell:last-child {
+  border-right: 0;
+}
+
+.inst-stat-num {
+  font-family: var(--inst-serif);
+  font-size: 1.95rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.inst-stat-label {
+  font-size: 0.8rem;
+  color: #d8e5fb;
+  margin-top: 4px;
+}
+
+/* Department cards (iiitg.ac.in green/royal navy sweep feel) */
+.inst-dept-card {
+  background: var(--inst-surface);
+  border: 1px solid var(--inst-border);
+  border-top: 4px solid #043786;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-top-color 140ms ease, background-color 140ms ease;
+}
+
+.inst-dept-card:hover {
+  border-top-color: #3fb172;
+  background: var(--inst-gold-soft);
+}
+
+.inst-dept-code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #043786;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+[data-theme="dark"] .inst-dept-code {
+  color: #7ee3aa;
+}
+
+.inst-dept-title {
+  font-family: var(--inst-serif);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #262262;
+  line-height: 1.28;
+}
+
+[data-theme="dark"] .inst-dept-title {
+  color: #f4f7fb;
+}
+
+/* Official Breadcrumb / Subpage Banner */
+.inst-subpage-banner {
+  background: linear-gradient(120deg, #262262 0%, #043786 60%, #0058b6 100%);
+  color: #ffffff;
+  padding: 28px 0;
+  border-bottom: 4px solid #3fb172;
+}
+
+.inst-breadcrumb {
+  font-size: 0.74rem;
+  color: #d6e2f5;
+  margin-bottom: 6px;
+}
+
+.inst-breadcrumb a:hover {
+  color: #fee7b1;
+  text-decoration: underline;
+}
+
+.inst-subpage-title {
+  font-family: var(--inst-serif);
+  font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+  font-weight: 700;
+}
+
+.inst-subpage-desc {
+  color: #e4ebf7;
+  font-size: 0.92rem;
+  margin-top: 6px;
+  max-width: 68ch;
+}
+
+/* Official Deep Indigo Footer (iiitg.ac.in: #262262 + #3fb172 headings) */
+.inst-footer {
+  background: #262262;
+  color: #e6ecf5;
+  border-top: 4px solid #3fb172;
+  padding: 36px 0 18px;
+  font-size: 0.84rem;
+}
+
+.inst-footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.15fr;
+  gap: 28px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.inst-footer-title {
+  font-family: var(--inst-serif);
+  font-size: 1.05rem;
+  color: #ffffff;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.inst-footer-h {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #3fb172;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.inst-footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.inst-footer-list a {
+  color: #ffffff;
+}
+
+.inst-footer-list a:hover {
+  color: #fee7b1;
+  text-decoration: underline;
+}
+
+.inst-footer-bottom {
+  padding-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.74rem;
+  color: #c8d3e8;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .inst-hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .inst-3col, .inst-4col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .inst-quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .inst-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .inst-3col, .inst-4col, .inst-2col, .inst-quick-grid, .inst-footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .inst-stat-cell {
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .inst-stat-cell:last-child {
+    border-bottom: 0;
+  }
+  .inst-nav-link {
+    padding: 9px 10px;
+    font-size: 0.76rem;
+  }
+  .inst-nav-inner {
+    padding: 4px 0;
+    flex-wrap: wrap;
+  }
+  .inst-crest {
+    width: 52px;
+    height: 52px;
+  }
+}

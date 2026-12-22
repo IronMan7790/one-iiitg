@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OneIIITG — IIIT Guwahati Campus & Student Portal</title>
+  <meta name="description" content="Minimal Swiss Utility redesign and student-first campus portal concept for IIIT Guwahati (OneIIITG)." />
+
+  <!-- Optional web fonts (graceful fallback to system sans/mono offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+  <link rel="stylesheet" href="styles/institute.css" />
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to main content</a>
+
+  <!-- Top Primary Utility Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="#/home" class="brand" aria-label="OneIIITG Home">
+          <span class="brand-mark" aria-hidden="true">IG</span>
+          <span class="brand-text">
+            <span class="brand-name">OneIIITG</span>
+            <span class="brand-sub">IIIT Guwahati · Demo Concept</span>
+          </span>
+        </a>
+        <div class="mode-switch" role="tablist" aria-label="Portal mode">
+          <a href="#/home" class="mode-tab" data-mode="public">Institute</a>
+          <a href="#/profile" class="mode-tab" data-mode="student">Student Portal</a>
+        </div>
+      </div>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <!-- Populated dynamically by app.js based on route -->
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="cmd-trigger"
+          id="open-cmd-palette"
+          aria-label="Quick search and jump"
+          title="Quick search (Ctrl+K or /)"
+        >
+          <span class="cmd-trigger-label">Search</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Toggle color theme"
+          title="Toggle light/dark mode"
+        >
+          <span id="theme-icon" aria-hidden="true">◐</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span aria-hidden="true">☰</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="container mobile-drawer-inner" id="mobile-nav-links"></div>
+    </div>
+  </header>
+
+  <!-- Secondary Context Ribbon (Live Semester & Quick Status) -->
+  <div class="context-ribbon">
+    <div class="container ribbon-inner">
+      <div class="ribbon-left">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="mono-label">AY 2026–27 · WINTER / DEMO</span>
+        <span class="ribbon-sep" aria-hidden="true">/</span>
+        <span id="ribbon-ticker" class="ribbon-ticker">Loading latest notice…</span>
+      </div>
+      <div class="ribbon-right">
+        <span class="demo-pill" title="Uses sample student data stored locally in your browser">LOCAL DEMO DATA</span>
+        <a href="#/notices" class="ribbon-link" id="ribbon-unread-link">Notices</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Dynamic View Outlet -->
+  <main id="app" class="app-main" tabindex="-1"></main>
+
+  <!-- Clean Swiss Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col footer-col-wide">
+        <div class="footer-brand">OneIIITG</div>
+        <p class="footer-note">
+          Independent student-built redesign concept for Indian Institute of Information Technology Guwahati.
+          Not an official institute site. All student metrics, notices, and schedules shown here are demo data stored locally in your browser.
+        </p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-heading">Institute</div>
+        <ul class="footer-links">
+          <li><a href="#/home">Home</a></li>
+          <li><a href="#/departments">Departments & Faculty</a></li>
+          <li><a href="#/admissions">Admissions</a></li>
+          <li><a href="#/research">Research & Labs</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-heading">Student Portal</div>
+        <ul class="footer-links">
+          <li><a href="#/profile">Student Profile</a></li>
+          <li><a href="#/academics">Academics & CGPA</a></li>
+          <li><a href="#/notices">Notices Board</a></li>
+          <li><a href="#/clubs">Clubs & Gymkhana</a></li>
+          <li><a href="#/calendar">Event Calendar</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-heading">Campus</div>
+        <ul class="footer-links">
+          <li>Bongora, Guwahati — 781015, Assam</li>
+          <li><a href="#/notices">Academic Calendar</a></li>
+          <li><button type="button" class="link-btn" id="reset-demo-data">Reset local demo data</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span class="mono-label">ZERO-BUILD HTML · CSS · JS · SWISS UTILITY v1.0</span>
+      <span class="mono-label">Inspired by NITK IRIS · Built for IIITG</span>
+    </div>
+  </footer>
+
+  <!-- Reusable Modal Dialog -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal" id="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div>
+          <div class="mono-label modal-eyebrow" id="modal-eyebrow"></div>
+          <h2 class="modal-title" id="modal-title"></h2>
+        </div>
+        <button type="button" class="icon-btn" id="modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer" hidden></div>
+    </div>
+  </div>
+
+  <!-- Command Palette (Ctrl+K / /) -->
+  <div class="modal-backdrop cmd-backdrop" id="cmd-backdrop" hidden>
+    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Quick search">
+      <div class="cmd-input-row">
+        <span class="mono-label" aria-hidden="true">⌘</span>
+        <input
+          type="text"
+          id="cmd-input"
+          class="cmd-input"
+          placeholder="Jump to pages, notices, clubs, events, or courses…"
+          autocomplete="off"
+        />
+        <button type="button" class="kbd-btn" id="cmd-close">ESC</button>
+      </div>
+      <div class="cmd-results" id="cmd-results"></div>
+      <div class="cmd-footer">
+        <span class="mono-label">↑↓ Navigate · Enter Open · Esc Close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Region -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Classic Ordered Scripts (works over both file:// and http:// with zero build step) -->
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/views/public.js"></script>
+  <script src="js/views/student.js"></script>
+  <script src="js/views/notices.js"></script>
+  <script src="js/views/clubs.js"></script>
+  <script src="js/views/calendar.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

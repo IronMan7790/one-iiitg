@@ -1,0 +1,94 @@
+/* =========================================================
+   OneIIITG — Design Tokens (Minimal Swiss Utility)
+   Edit colors, fonts, and spacing here to restyle the app.
+   ========================================================= */
+
+:root {
+  /* Palette — Stark neutral canvas + restrained institutional cobalt */
+  --bg: #f6f6f4;
+  --surface: #ffffff;
+  --surface-subtle: #efefec;
+  --surface-hover: #f2f2ef;
+
+  --ink: #111113;
+  --ink-secondary: #4a4a52;
+  --ink-muted: #6e6e78;
+
+  --border: #d8d8d4;
+  --border-strong: #111113;
+  --border-subtle: #e7e7e2;
+
+  /* Single institutional accent */
+  --accent: #0f3d91;
+  --accent-hover: #0a2f73;
+  --accent-soft: #eaf0fb;
+  --accent-ink: #ffffff;
+
+  /* Utility status colors */
+  --ok: #126b3d;
+  --ok-soft: #e8f5ee;
+  --warn: #9a5a00;
+  --warn-soft: #fef4e2;
+  --danger: #b42318;
+  --danger-soft: #feeceb;
+  --info: #184e77;
+  --info-soft: #e8f1f8;
+
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Type scale */
+  --text-xs: 0.72rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9125rem;
+  --text-md: 1.02rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.65rem;
+  --text-2xl: 2.35rem;
+  --text-3xl: clamp(2.1rem, 4.4vw, 3.6rem);
+
+  /* Layout & Spacing */
+  --container-max: 1320px;
+  --gutter: 24px;
+  --header-h: 58px;
+  --ribbon-h: 34px;
+
+  /* Sharp Swiss geometry */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+
+  /* Elevation — kept ultra-flat */
+  --shadow-modal: 0 18px 48px rgba(0, 0, 0, 0.16);
+}
+
+[data-theme="dark"] {
+  --bg: #0f1012;
+  --surface: #16181c;
+  --surface-subtle: #1e2026;
+  --surface-hover: #22252b;
+
+  --ink: #f2f2ef;
+  --ink-secondary: #b9bbc2;
+  --ink-muted: #8a8e98;
+
+  --border: #2c3038;
+  --border-strong: #e4e4df;
+  --border-subtle: #23262d;
+
+  --accent: #5b8def;
+  --accent-hover: #7aa5f8;
+  --accent-soft: #1a263d;
+  --accent-ink: #0a1220;
+
+  --ok: #3fb97a;
+  --ok-soft: #12291d;
+  --warn: #f0b44c;
+  --warn-soft: #2e2412;
+  --danger: #f07167;
+  --danger-soft: #311917;
+  --info: #68b0dc;
+  --info-soft: #152530;
+
+  --shadow-modal: 0 22px 60px rgba(0, 0, 0, 0.55);
+}
