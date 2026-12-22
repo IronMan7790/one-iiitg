@@ -18,13 +18,17 @@
       items: [
         { path: "portal", label: "Home Feed", icon: "⌂" },
         { path: "profile", label: "Student Profile", icon: "◎" },
-        { path: "academics", label: "Academics", icon: "▤" }
+        { path: "academics", label: "Academics", icon: "▤" },
+        { path: "excluded", label: "Excluded Rules", icon: "⊘" }
       ]
     },
     {
       label: "Campus Groups",
       items: [
         { path: "notices", label: "Announcements", icon: "◈", badgeKey: "unread", alert: true },
+        { path: "circulars", label: "Admin & Library", icon: "▤" },
+        { path: "utilities", label: "Utilities & Alerts", icon: "⚡" },
+        { path: "welfare", label: "Welfare & Care", icon: "♡" },
         { path: "market", label: "Buy & Sell", icon: "◫", badgeKey: "market" },
         { path: "lostfound", label: "Lost & Found", icon: "⌕", badgeKey: "lostfound" },
         { path: "mess", label: "Mess & Hostel", icon: "◷", badgeKey: "issues" }
@@ -34,13 +38,15 @@
       label: "Career",
       items: [
         { path: "placements", label: "Placements Info", icon: "▣", badgeKey: "placements" },
-        { path: "internships", label: "Internship Info", icon: "◇", badgeKey: "internships" }
+        { path: "internships", label: "Internship Info", icon: "◇", badgeKey: "internships" },
+        { path: "scholarships", label: "Scholarships", icon: "◎" }
       ]
     },
     {
       label: "Events & Clubs",
       items: [
         { path: "external", label: "IIT / IIM Invites", icon: "★", badgeKey: "external" },
+        { path: "fests", label: "Fests & E-Cell", icon: "✦" },
         { path: "clubs", label: "Clubs & Gymkhana", icon: "◉" },
         { path: "calendar", label: "Event Calendar", icon: "▦" }
       ]
@@ -311,6 +317,12 @@
       { kind: "Group", title: "Mess Menu & Hostel Issues", sub: "Weekly B/L/S/D menu & maintenance board", href: "#/mess" },
       { kind: "Career", title: "Placements Info", sub: "Drives & auto CGPA eligibility checker", href: "#/placements" },
       { kind: "Career", title: "Internship Info", sub: "On/Off-campus, IIT research, remote roles", href: "#/internships" },
+      { kind: "Career", title: "Scholarships & Fellowships", sub: "NSP, IndiaAI, Aspire, bursaries (stub)", href: "#/scholarships" },
+      { kind: "Group", title: "Admin, Registration & Library", sub: "Holiday list, ID cards, doctor schedule (stub)", href: "#/circulars" },
+      { kind: "Group", title: "Utilities & Campus Alerts", sub: "Water supply, Wi-Fi, traffic, warden (stub)", href: "#/utilities" },
+      { kind: "Group", title: "Welfare & Mental Health", sub: "Tele MANAS, mindfulness, drives (stub)", href: "#/welfare" },
+      { kind: "Events", title: "IIITG Fests & E-Cell", sub: "Yuvaan, INIZIO, Entropy, galleries (stub)", href: "#/fests" },
+      { kind: "Portal", title: "Excluded Mail Rules", sub: "Private/grade email filter policy", href: "#/excluded" },
       { kind: "Events", title: "IIT / IIM / External Invites", sub: "Inter-college hackathons, fests & case comps", href: "#/external" },
       { kind: "Events", title: "Clubs & Gymkhana Directory", sub: "Technical, Cultural, Sports, Welfare", href: "#/clubs" },
       { kind: "Events", title: "Campus Event Calendar", sub: "Month grid & RSVP tracking", href: "#/calendar" },
