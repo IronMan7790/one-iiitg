@@ -762,6 +762,141 @@ body.mode-student .textarea {
 [data-theme="dark"] .sp-pill-red { background: #450a0a; color: #fca5a5; }
 [data-theme="dark"] .sp-pill-purple { background: #2e1065; color: #c4b5fd; }
 
+/* Media Covers, Thumbnails & Photo Upload Picker */
+.sp-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--sp-hover);
+  border: 1px solid var(--sp-border);
+  cursor: pointer;
+}
+
+.sp-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 200ms ease;
+}
+
+.sp-media:hover .sp-media-img {
+  transform: scale(1.03);
+}
+
+.sp-media-cover {
+  width: 100%;
+  height: 100%;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+.sp-media-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.22), transparent 52%);
+  pointer-events: none;
+}
+
+.sp-media-glyph {
+  font-size: 2rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.2));
+}
+
+.sp-media-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.88;
+}
+
+.sp-media-caption {
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sp-media-zoom {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(10, 12, 18, 0.62);
+  color: #fff;
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.sp-media:hover .sp-media-zoom {
+  opacity: 1;
+}
+
+.sp-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid var(--sp-border);
+  background: var(--sp-hover);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 1.35rem;
+}
+
+.sp-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Upload Picker inside Modals */
+.sp-upload-box {
+  border: 1.5px dashed var(--sp-border-strong);
+  border-radius: var(--sp-radius);
+  padding: 12px;
+  background: var(--sp-canvas);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sp-upload-preview {
+  width: 100%;
+  max-height: 170px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid var(--sp-border);
+  display: block;
+}
+
+.sp-upload-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 1100px) {
   .sp-card-grid {

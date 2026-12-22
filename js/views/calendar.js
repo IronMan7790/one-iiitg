@@ -47,6 +47,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
       const count = ev.rsvpBase + (going ? 1 : 0);
       return `
         <article class="panel panel-pad" style="display:flex;flex-direction:column;gap:8px;">
+          ${ui.mediaCardHtml({ image: ev.image, category: ev.category, title: ev.title, tag: ev.organizer + " · " + ev.category })}
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
             <span class="badge ${ui.badgeClassForCategory(ev.category)}">${ui.esc(ev.category)}</span>
             <span class="mono text-xs muted">${ui.esc(ui.formatDateShort(ev.date))} · ${ui.esc(ev.time)}</span>
@@ -255,6 +256,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
           draw();
         });
       });
+      ui.bindMediaZoom(root);
     }
 
     draw();

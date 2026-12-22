@@ -3799,6 +3799,141 @@ body.mode-student .textarea {
 [data-theme="dark"] .sp-pill-red { background: #450a0a; color: #fca5a5; }
 [data-theme="dark"] .sp-pill-purple { background: #2e1065; color: #c4b5fd; }
 
+/* Media Covers, Thumbnails & Photo Upload Picker */
+.sp-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--sp-hover);
+  border: 1px solid var(--sp-border);
+  cursor: pointer;
+}
+
+.sp-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 200ms ease;
+}
+
+.sp-media:hover .sp-media-img {
+  transform: scale(1.03);
+}
+
+.sp-media-cover {
+  width: 100%;
+  height: 100%;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+.sp-media-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.22), transparent 52%);
+  pointer-events: none;
+}
+
+.sp-media-glyph {
+  font-size: 2rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.2));
+}
+
+.sp-media-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.88;
+}
+
+.sp-media-caption {
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sp-media-zoom {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(10, 12, 18, 0.62);
+  color: #fff;
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.sp-media:hover .sp-media-zoom {
+  opacity: 1;
+}
+
+.sp-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid var(--sp-border);
+  background: var(--sp-hover);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 1.35rem;
+}
+
+.sp-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Upload Picker inside Modals */
+.sp-upload-box {
+  border: 1.5px dashed var(--sp-border-strong);
+  border-radius: var(--sp-radius);
+  padding: 12px;
+  background: var(--sp-canvas);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sp-upload-preview {
+  width: 100%;
+  max-height: 170px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid var(--sp-border);
+  display: block;
+}
+
+.sp-upload-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 1100px) {
   .sp-card-grid {
@@ -5364,6 +5499,197 @@ window.OneIIITG = window.OneIIITG || {};
     });
   }
 
+  // Visual cover presets for seeded items & events (zero broken external links!)
+  const COVER_PRESETS = {
+    cycle:      { bg: "linear-gradient(135deg,#0f4c81 0%,#1d70b8 100%)", glyph: "🚲", tag: "CYCLE" },
+    "books & study": { bg: "linear-gradient(135deg,#262262 0%,#4f46e5 100%)", glyph: "📚", tag: "STUDY" },
+    electronics:{ bg: "linear-gradient(135deg,#111827 0%,#334155 100%)", glyph: "🔌", tag: "TECH" },
+    "hostel essentials": { bg: "linear-gradient(135deg,#0f766e 0%,#14b8a6 100%)", glyph: "🛋️", tag: "HOSTEL" },
+    lost:       { bg: "linear-gradient(135deg,#991b1b 0%,#dc2626 100%)", glyph: "🔎", tag: "LOST ITEM" },
+    found:      { bg: "linear-gradient(135deg,#065f46 0%,#10b981 100%)", glyph: "✓", tag: "FOUND ITEM" },
+    hackathon:  { bg: "linear-gradient(135deg,#1e1b4b 0%,#4338ca 100%)", glyph: "⚡", tag: "HACKATHON" },
+    "case comp":{ bg: "linear-gradient(135deg,#7c2d12 0%,#ea580c 100%)", glyph: "📊", tag: "CASE COMP" },
+    "tech fest":{ bg: "linear-gradient(135deg,#043786 0%,#008dab 100%)", glyph: "🚀", tag: "TECH FEST" },
+    workshop:   { bg: "linear-gradient(135deg,#1f2937 0%,#059669 100%)", glyph: "🛠️", tag: "WORKSHOP" },
+    fest:       { bg: "linear-gradient(135deg,#9a3412 0%,#f59e0b 100%)", glyph: "🎉", tag: "CAMPUS FEST" },
+    technical:  { bg: "linear-gradient(135deg,#0c2340 0%,#2563eb 100%)", glyph: "💻", tag: "TECHNICAL" },
+    cultural:   { bg: "linear-gradient(135deg,#831843 0%,#db2777 100%)", glyph: "🎭", tag: "CULTURAL" },
+    sports:     { bg: "linear-gradient(135deg,#14532d 0%,#16a34a 100%)", glyph: "🏆", tag: "SPORTS" },
+    welfare:    { bg: "linear-gradient(135deg,#115e59 0%,#2dd4bf 100%)", glyph: "🤝", tag: "WELFARE" },
+    academic:   { bg: "linear-gradient(135deg,#1e3a8a 0%,#3b82f6 100%)", glyph: "🎓", tag: "ACADEMIC" },
+    exam:       { bg: "linear-gradient(135deg,#374151 0%,#111827 100%)", glyph: "📝", tag: "EXAM" },
+    other:      { bg: "linear-gradient(135deg,#334155 0%,#475569 100%)", glyph: "📦", tag: "CAMPUS" }
+  };
+
+  function getCoverPreset(key) {
+    const k = String(key || "other").toLowerCase();
+    return COVER_PRESETS[k] || COVER_PRESETS.other;
+  }
+
+  function mediaCardHtml({ image = "", category = "other", title = "", tag = "" }) {
+    const safeTitle = esc(title);
+    const p = getCoverPreset(category);
+    const label = esc(tag || p.tag);
+    if (image) {
+      return `
+        <div class="sp-media" data-zoom-img="${esc(image)}" data-zoom-title="${safeTitle}" role="button" tabindex="0" title="Click to preview photo">
+          <img class="sp-media-img" src="${esc(image)}" alt="${safeTitle}" loading="lazy" />
+          <span class="sp-media-zoom">View ↗</span>
+        </div>
+      `;
+    }
+    return `
+      <div class="sp-media" data-zoom-cat="${esc(category)}" data-zoom-title="${safeTitle}" data-zoom-tag="${label}" role="button" tabindex="0" title="Click to expand poster">
+        <div class="sp-media-cover" style="background:${p.bg};">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <span class="sp-media-kicker">${label}</span>
+            <span class="sp-media-glyph" aria-hidden="true">${p.glyph}</span>
+          </div>
+          <div class="sp-media-caption">${safeTitle}</div>
+        </div>
+        <span class="sp-media-zoom">Preview ↗</span>
+      </div>
+    `;
+  }
+
+  function mediaThumbHtml({ image = "", category = "other", title = "" }) {
+    if (image) {
+      return `<div class="sp-thumb"><img src="${esc(image)}" alt="${esc(title)}" loading="lazy" /></div>`;
+    }
+    const p = getCoverPreset(category);
+    return `<div class="sp-thumb" style="background:${p.bg};" aria-hidden="true">${p.glyph}</div>`;
+  }
+
+  function openLightbox({ image = "", category = "other", title = "", tag = "" }) {
+    if (image) {
+      openModal({
+        eyebrow: tag || "Photo Preview",
+        title: title || "Uploaded Photo",
+        body: `<img src="${esc(image)}" alt="${esc(title)}" style="width:100%;max-height:68vh;object-fit:contain;border-radius:4px;border:1px solid var(--border);" />`
+      });
+      return;
+    }
+    const p = getCoverPreset(category);
+    openModal({
+      eyebrow: tag || p.tag,
+      title: title || "Preview",
+      body: `
+        <div class="sp-media-cover" style="background:${p.bg};min-height:240px;border-radius:6px;padding:24px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="sp-media-kicker" style="font-size:0.75rem;">${esc(tag || p.tag)}</span>
+            <span style="font-size:3rem;" aria-hidden="true">${p.glyph}</span>
+          </div>
+          <div style="font-size:1.35rem;font-weight:700;line-height:1.25;">${esc(title)}</div>
+        </div>
+        <p class="text-xs muted">Tip: When posting an item or event, upload a real photo or paste an image link to replace this cover card.</p>
+      `
+    });
+  }
+
+  function bindMediaZoom(scopeEl) {
+    if (!scopeEl) return;
+    scopeEl.querySelectorAll("[data-zoom-img], [data-zoom-cat]").forEach((el) => {
+      const open = () =>
+        openLightbox({
+          image: el.getAttribute("data-zoom-img") || "",
+          category: el.getAttribute("data-zoom-cat") || "other",
+          title: el.getAttribute("data-zoom-title") || "",
+          tag: el.getAttribute("data-zoom-tag") || ""
+        });
+      el.addEventListener("click", (e) => {
+        e.stopPropagation();
+        open();
+      });
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open();
+        }
+      });
+    });
+  }
+
+  // Reusable image picker HTML + canvas compression (keeps localStorage lean)
+  function imagePickerHtml(prefix = "img") {
+    return `
+      <div class="field span-2">
+        <label for="${prefix}-file">Picture (Upload Photo or Paste URL)</label>
+        <div class="sp-upload-box">
+          <div class="sp-upload-row">
+            <input type="file" id="${prefix}-file" accept="image/*" style="font-size:0.78rem;flex:1;min-width:180px;" />
+            <button type="button" class="btn btn-xs" id="${prefix}-clear" hidden>Remove</button>
+          </div>
+          <input type="url" class="input" id="${prefix}-url" placeholder="Or paste an image URL (https://…)" />
+          <img id="${prefix}-preview" class="sp-upload-preview" alt="Selected preview" hidden />
+        </div>
+      </div>
+    `;
+  }
+
+  function bindImagePicker(prefix, onChange) {
+    const fileEl = document.getElementById(`${prefix}-file`);
+    const urlEl = document.getElementById(`${prefix}-url`);
+    const prevEl = document.getElementById(`${prefix}-preview`);
+    const clearEl = document.getElementById(`${prefix}-clear`);
+
+    function setPreview(src) {
+      if (src) {
+        prevEl.src = src;
+        prevEl.hidden = false;
+        clearEl.hidden = false;
+      } else {
+        prevEl.removeAttribute("src");
+        prevEl.hidden = true;
+        clearEl.hidden = true;
+      }
+      onChange(src || "");
+    }
+
+    if (fileEl) {
+      fileEl.addEventListener("change", () => {
+        const file = fileEl.files && fileEl.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 720;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            try {
+              setPreview(canvas.toDataURL("image/jpeg", 0.72));
+            } catch {
+              setPreview(reader.result);
+            }
+          };
+          img.onerror = () => toast("Could not load selected image.");
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    if (urlEl) {
+      urlEl.addEventListener("input", () => {
+        const v = urlEl.value.trim();
+        if (/^https?:\/\//i.test(v)) setPreview(v);
+        else if (!v && (!fileEl || !fileEl.files.length)) setPreview("");
+      });
+    }
+
+    if (clearEl) {
+      clearEl.addEventListener("click", () => {
+        if (fileEl) fileEl.value = "";
+        if (urlEl) urlEl.value = "";
+        setPreview("");
+      });
+    }
+  }
+
   window.OneIIITG.ui = {
     esc,
     formatDateShort,
@@ -5374,7 +5700,13 @@ window.OneIIITG = window.OneIIITG || {};
     calcAttendanceAdvice,
     toast,
     openModal,
-    closeModal
+    closeModal,
+    mediaCardHtml,
+    mediaThumbHtml,
+    openLightbox,
+    bindMediaZoom,
+    imagePickerHtml,
+    bindImagePicker
   };
 })();
 
@@ -7307,6 +7639,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
       const count = ev.rsvpBase + (going ? 1 : 0);
       return `
         <article class="panel panel-pad" style="display:flex;flex-direction:column;gap:8px;">
+          ${ui.mediaCardHtml({ image: ev.image, category: ev.category, title: ev.title, tag: ev.organizer + " · " + ev.category })}
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
             <span class="badge ${ui.badgeClassForCategory(ev.category)}">${ui.esc(ev.category)}</span>
             <span class="mono text-xs muted">${ui.esc(ui.formatDateShort(ev.date))} · ${ui.esc(ev.time)}</span>
@@ -7515,6 +7848,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
           draw();
         });
       });
+      ui.bindMediaZoom(root);
     }
 
     draw();
@@ -7681,14 +8015,17 @@ window.OneIIITG.views = window.OneIIITG.views || {};
               ${externalInvites
                 .map(
                   (ev) => `
-                  <a href="#/external" class="sp-list-item">
-                    <div>
-                      <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">
-                        <span class="sp-pill sp-pill-purple">${ui.esc(ev.host)}</span>
-                        <span class="sp-pill">${ui.esc(ev.category)}</span>
+                  <a href="#/external" class="sp-list-item" style="align-items:center;">
+                    <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+                      ${ui.mediaThumbHtml({ image: ev.image, category: ev.category, title: ev.eventName })}
+                      <div style="min-width:0;">
+                        <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;flex-wrap:wrap;">
+                          <span class="sp-pill sp-pill-purple">${ui.esc(ev.host)}</span>
+                          <span class="sp-pill">${ui.esc(ev.category)}</span>
+                        </div>
+                        <div style="font-size:0.87rem;font-weight:600;">${ui.esc(ev.eventName)}</div>
+                        <div class="text-xs muted">${ui.esc(ev.mode)} · Prize: ${ui.esc(ev.prize)} · Apply by ${ui.esc(ui.formatDateShort(ev.deadline))}</div>
                       </div>
-                      <div style="font-size:0.87rem;font-weight:600;">${ui.esc(ev.eventName)}</div>
-                      <div class="text-xs muted">${ui.esc(ev.mode)} · Prize: ${ui.esc(ev.prize)} · Apply by ${ui.esc(ui.formatDateShort(ev.deadline))}</div>
                     </div>
                   </a>
                 `
@@ -7708,10 +8045,13 @@ window.OneIIITG.views = window.OneIIITG.views || {};
                 .slice(0, 3)
                 .map(
                   (item) => `
-                  <a href="#/market" class="sp-list-item">
-                    <div>
-                      <div style="font-size:0.87rem;font-weight:600;">${ui.esc(item.title)}</div>
-                      <div class="text-xs muted">${ui.esc(item.category)} · ${ui.esc(item.condition)} · ${ui.esc(item.hostel)}</div>
+                  <a href="#/market" class="sp-list-item" style="align-items:center;">
+                    <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+                      ${ui.mediaThumbHtml({ image: item.image, category: item.category, title: item.title })}
+                      <div style="min-width:0;">
+                        <div style="font-size:0.87rem;font-weight:600;">${ui.esc(item.title)}</div>
+                        <div class="text-xs muted">${ui.esc(item.category)} · ${ui.esc(item.condition)} · ${ui.esc(item.hostel)}</div>
+                      </div>
                     </div>
                     <span class="mono" style="font-weight:700;font-size:0.9rem;">₹${Number(item.price).toLocaleString("en-IN")}</span>
                   </a>
@@ -7787,13 +8127,16 @@ window.OneIIITG.views = window.OneIIITG.views || {};
                       .slice(0, 3)
                       .map(
                         (lf) => `
-                        <a href="#/lostfound" class="sp-list-item">
-                          <div>
-                            <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">
-                              <span class="sp-pill ${lf.kind === "Lost" ? "sp-pill-red" : "sp-pill-green"}">${ui.esc(lf.kind)}</span>
-                              <span class="text-xs muted">${ui.esc(lf.location)}</span>
+                        <a href="#/lostfound" class="sp-list-item" style="align-items:center;">
+                          <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+                            ${ui.mediaThumbHtml({ image: lf.image, category: lf.kind, title: lf.title })}
+                            <div style="min-width:0;">
+                              <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">
+                                <span class="sp-pill ${lf.kind === "Lost" ? "sp-pill-red" : "sp-pill-green"}">${ui.esc(lf.kind)}</span>
+                                <span class="text-xs muted">${ui.esc(lf.location)}</span>
+                              </div>
+                              <div style="font-size:0.84rem;font-weight:600;">${ui.esc(lf.title)}</div>
                             </div>
-                            <div style="font-size:0.84rem;font-weight:600;">${ui.esc(lf.title)}</div>
                           </div>
                         </a>
                       `
@@ -7819,11 +8162,13 @@ window.OneIIITG.views = window.OneIIITG.views || {};
 
     function openPostModal() {
       const p = store.get().profile;
+      let pickedImage = "";
       ui.openModal({
         eyebrow: "Buy & Sell · Campus Marketplace",
         title: "Post an Item for Sale",
         body: `
           <form id="mk-form" class="form-grid">
+            ${ui.imagePickerHtml("mk-img")}
             <div class="field span-2">
               <label for="mk-title">Item Title</label>
               <input class="input" id="mk-title" placeholder="e.g., Firefox Cycle, Study Lamp, Drafter" required />
@@ -7866,6 +8211,9 @@ window.OneIIITG.views = window.OneIIITG.views || {};
         `
       });
 
+      ui.bindImagePicker("mk-img", (src) => {
+        pickedImage = src;
+      });
       document.getElementById("mk-cancel").onclick = ui.closeModal;
       document.getElementById("mk-submit").onclick = () => {
         const title = document.getElementById("mk-title").value.trim();
@@ -7882,6 +8230,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
           hostel: document.getElementById("mk-hostel").value.trim() || "Campus",
           seller: p.name,
           contact: document.getElementById("mk-contact").value.trim() || p.email,
+          image: pickedImage,
           desc: document.getElementById("mk-desc").value.trim() || "Posted on OneIIITG Buy & Sell."
         });
         ui.closeModal();
@@ -7936,6 +8285,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
                   .map(
                     (item) => `
                     <article class="sp-item-card ${item.sold ? "is-sold" : ""}">
+                      ${ui.mediaCardHtml({ image: item.image, category: item.category, title: item.title, tag: item.category })}
                       <div class="sp-item-top">
                         <span class="sp-pill ${item.sold ? "sp-pill-red" : "sp-pill-green"}">${item.sold ? "Sold" : "Available"}</span>
                         <span class="sp-pill">${ui.esc(item.category)}</span>
@@ -8005,6 +8355,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
           draw();
         };
       });
+      ui.bindMediaZoom(root);
     }
 
     draw();
@@ -8019,11 +8370,13 @@ window.OneIIITG.views = window.OneIIITG.views || {};
 
     function openReportModal() {
       const p = store.get().profile;
+      let pickedImage = "";
       ui.openModal({
         eyebrow: "Campus Groups / Lost & Found",
         title: "Report a Lost or Found Item",
         body: `
           <form class="form-grid">
+            ${ui.imagePickerHtml("lf-img")}
             <div class="field">
               <label for="lf-kind">Type</label>
               <select class="select" id="lf-kind">
@@ -8055,6 +8408,9 @@ window.OneIIITG.views = window.OneIIITG.views || {};
         `
       });
 
+      ui.bindImagePicker("lf-img", (src) => {
+        pickedImage = src;
+      });
       document.getElementById("lf-cancel").onclick = ui.closeModal;
       document.getElementById("lf-submit").onclick = () => {
         const title = document.getElementById("lf-title").value.trim();
@@ -8068,6 +8424,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
           location: document.getElementById("lf-loc").value.trim() || "Campus",
           reporter: p.name,
           contact: document.getElementById("lf-contact").value.trim() || p.email,
+          image: pickedImage,
           desc: document.getElementById("lf-desc").value.trim() || "Posted via OneIIITG Lost & Found."
         });
         ui.closeModal();
@@ -8119,6 +8476,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
                   .map(
                     (item) => `
                     <article class="sp-item-card ${item.resolved ? "is-sold" : ""}">
+                      ${ui.mediaCardHtml({ image: item.image, category: item.kind, title: item.title, tag: item.kind + " · " + item.location })}
                       <div class="sp-item-top">
                         <div style="display:flex;gap:6px;">
                           <span class="sp-pill ${item.kind === "Lost" ? "sp-pill-red" : "sp-pill-green"}">${ui.esc(item.kind)}</span>
@@ -8185,6 +8543,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
           draw();
         };
       });
+      ui.bindMediaZoom(root);
     }
 
     draw();
@@ -8817,11 +9176,13 @@ window.OneIIITG.views = window.OneIIITG.views || {};
     let query = "";
 
     function openSubmitInviteModal() {
+      let pickedImage = "";
       ui.openModal({
         eyebrow: "Events / External Invites",
         title: "Submit an Inter-College Event Invite",
         body: `
           <form class="form-grid">
+            ${ui.imagePickerHtml("ex-img")}
             <div class="field">
               <label for="ex-host">Host Institute</label>
               <input class="input" id="ex-host" placeholder="e.g., IIT Madras, IIM Bangalore" required />
@@ -8871,6 +9232,9 @@ window.OneIIITG.views = window.OneIIITG.views || {};
         `
       });
 
+      ui.bindImagePicker("ex-img", (src) => {
+        pickedImage = src;
+      });
       document.getElementById("ex-cancel").onclick = ui.closeModal;
       document.getElementById("ex-submit").onclick = () => {
         const host = document.getElementById("ex-host").value.trim();
@@ -8889,6 +9253,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
           deadline: document.getElementById("ex-dl").value || "2027-02-01",
           date: document.getElementById("ex-dl").value || "2027-02-01",
           eligibility: "Open to IIITG students",
+          image: pickedImage,
           desc: document.getElementById("ex-desc").value.trim() || "External invite submitted via OneIIITG."
         });
         ui.closeModal();
@@ -8945,6 +9310,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
                     const saved = state.savedExternal.includes(ev.id);
                     return `
                       <article class="sp-item-card">
+                        ${ui.mediaCardHtml({ image: ev.image, category: ev.category, title: ev.eventName, tag: ev.host + " · " + ev.category })}
                         <div class="sp-item-top">
                           <span class="sp-pill sp-pill-purple">${ui.esc(ev.host)}</span>
                           <span class="sp-pill">${ui.esc(ev.mode)}</span>
@@ -8997,6 +9363,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
           draw();
         };
       });
+      ui.bindMediaZoom(root);
     }
 
     draw();

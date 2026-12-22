@@ -421,11 +421,13 @@ window.OneIIITG.views = window.OneIIITG.views || {};
     let query = "";
 
     function openSubmitInviteModal() {
+      let pickedImage = "";
       ui.openModal({
         eyebrow: "Events / External Invites",
         title: "Submit an Inter-College Event Invite",
         body: `
           <form class="form-grid">
+            ${ui.imagePickerHtml("ex-img")}
             <div class="field">
               <label for="ex-host">Host Institute</label>
               <input class="input" id="ex-host" placeholder="e.g., IIT Madras, IIM Bangalore" required />
@@ -475,6 +477,9 @@ window.OneIIITG.views = window.OneIIITG.views || {};
         `
       });
 
+      ui.bindImagePicker("ex-img", (src) => {
+        pickedImage = src;
+      });
       document.getElementById("ex-cancel").onclick = ui.closeModal;
       document.getElementById("ex-submit").onclick = () => {
         const host = document.getElementById("ex-host").value.trim();
@@ -493,6 +498,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
           deadline: document.getElementById("ex-dl").value || "2027-02-01",
           date: document.getElementById("ex-dl").value || "2027-02-01",
           eligibility: "Open to IIITG students",
+          image: pickedImage,
           desc: document.getElementById("ex-desc").value.trim() || "External invite submitted via OneIIITG."
         });
         ui.closeModal();
@@ -549,6 +555,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
                     const saved = state.savedExternal.includes(ev.id);
                     return `
                       <article class="sp-item-card">
+                        ${ui.mediaCardHtml({ image: ev.image, category: ev.category, title: ev.eventName, tag: ev.host + " · " + ev.category })}
                         <div class="sp-item-top">
                           <span class="sp-pill sp-pill-purple">${ui.esc(ev.host)}</span>
                           <span class="sp-pill">${ui.esc(ev.mode)}</span>
@@ -601,6 +608,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
           draw();
         };
       });
+      ui.bindMediaZoom(root);
     }
 
     draw();

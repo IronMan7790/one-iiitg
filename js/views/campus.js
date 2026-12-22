@@ -154,14 +154,17 @@ window.OneIIITG.views = window.OneIIITG.views || {};
               ${externalInvites
                 .map(
                   (ev) => `
-                  <a href="#/external" class="sp-list-item">
-                    <div>
-                      <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">
-                        <span class="sp-pill sp-pill-purple">${ui.esc(ev.host)}</span>
-                        <span class="sp-pill">${ui.esc(ev.category)}</span>
+                  <a href="#/external" class="sp-list-item" style="align-items:center;">
+                    <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+                      ${ui.mediaThumbHtml({ image: ev.image, category: ev.category, title: ev.eventName })}
+                      <div style="min-width:0;">
+                        <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;flex-wrap:wrap;">
+                          <span class="sp-pill sp-pill-purple">${ui.esc(ev.host)}</span>
+                          <span class="sp-pill">${ui.esc(ev.category)}</span>
+                        </div>
+                        <div style="font-size:0.87rem;font-weight:600;">${ui.esc(ev.eventName)}</div>
+                        <div class="text-xs muted">${ui.esc(ev.mode)} · Prize: ${ui.esc(ev.prize)} · Apply by ${ui.esc(ui.formatDateShort(ev.deadline))}</div>
                       </div>
-                      <div style="font-size:0.87rem;font-weight:600;">${ui.esc(ev.eventName)}</div>
-                      <div class="text-xs muted">${ui.esc(ev.mode)} · Prize: ${ui.esc(ev.prize)} · Apply by ${ui.esc(ui.formatDateShort(ev.deadline))}</div>
                     </div>
                   </a>
                 `
@@ -181,10 +184,13 @@ window.OneIIITG.views = window.OneIIITG.views || {};
                 .slice(0, 3)
                 .map(
                   (item) => `
-                  <a href="#/market" class="sp-list-item">
-                    <div>
-                      <div style="font-size:0.87rem;font-weight:600;">${ui.esc(item.title)}</div>
-                      <div class="text-xs muted">${ui.esc(item.category)} · ${ui.esc(item.condition)} · ${ui.esc(item.hostel)}</div>
+                  <a href="#/market" class="sp-list-item" style="align-items:center;">
+                    <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+                      ${ui.mediaThumbHtml({ image: item.image, category: item.category, title: item.title })}
+                      <div style="min-width:0;">
+                        <div style="font-size:0.87rem;font-weight:600;">${ui.esc(item.title)}</div>
+                        <div class="text-xs muted">${ui.esc(item.category)} · ${ui.esc(item.condition)} · ${ui.esc(item.hostel)}</div>
+                      </div>
                     </div>
                     <span class="mono" style="font-weight:700;font-size:0.9rem;">₹${Number(item.price).toLocaleString("en-IN")}</span>
                   </a>
@@ -260,13 +266,16 @@ window.OneIIITG.views = window.OneIIITG.views || {};
                       .slice(0, 3)
                       .map(
                         (lf) => `
-                        <a href="#/lostfound" class="sp-list-item">
-                          <div>
-                            <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">
-                              <span class="sp-pill ${lf.kind === "Lost" ? "sp-pill-red" : "sp-pill-green"}">${ui.esc(lf.kind)}</span>
-                              <span class="text-xs muted">${ui.esc(lf.location)}</span>
+                        <a href="#/lostfound" class="sp-list-item" style="align-items:center;">
+                          <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+                            ${ui.mediaThumbHtml({ image: lf.image, category: lf.kind, title: lf.title })}
+                            <div style="min-width:0;">
+                              <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">
+                                <span class="sp-pill ${lf.kind === "Lost" ? "sp-pill-red" : "sp-pill-green"}">${ui.esc(lf.kind)}</span>
+                                <span class="text-xs muted">${ui.esc(lf.location)}</span>
+                              </div>
+                              <div style="font-size:0.84rem;font-weight:600;">${ui.esc(lf.title)}</div>
                             </div>
-                            <div style="font-size:0.84rem;font-weight:600;">${ui.esc(lf.title)}</div>
                           </div>
                         </a>
                       `
@@ -292,11 +301,13 @@ window.OneIIITG.views = window.OneIIITG.views || {};
 
     function openPostModal() {
       const p = store.get().profile;
+      let pickedImage = "";
       ui.openModal({
         eyebrow: "Buy & Sell · Campus Marketplace",
         title: "Post an Item for Sale",
         body: `
           <form id="mk-form" class="form-grid">
+            ${ui.imagePickerHtml("mk-img")}
             <div class="field span-2">
               <label for="mk-title">Item Title</label>
               <input class="input" id="mk-title" placeholder="e.g., Firefox Cycle, Study Lamp, Drafter" required />
@@ -339,6 +350,9 @@ window.OneIIITG.views = window.OneIIITG.views || {};
         `
       });
 
+      ui.bindImagePicker("mk-img", (src) => {
+        pickedImage = src;
+      });
       document.getElementById("mk-cancel").onclick = ui.closeModal;
       document.getElementById("mk-submit").onclick = () => {
         const title = document.getElementById("mk-title").value.trim();
@@ -355,6 +369,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
           hostel: document.getElementById("mk-hostel").value.trim() || "Campus",
           seller: p.name,
           contact: document.getElementById("mk-contact").value.trim() || p.email,
+          image: pickedImage,
           desc: document.getElementById("mk-desc").value.trim() || "Posted on OneIIITG Buy & Sell."
         });
         ui.closeModal();
@@ -409,6 +424,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
                   .map(
                     (item) => `
                     <article class="sp-item-card ${item.sold ? "is-sold" : ""}">
+                      ${ui.mediaCardHtml({ image: item.image, category: item.category, title: item.title, tag: item.category })}
                       <div class="sp-item-top">
                         <span class="sp-pill ${item.sold ? "sp-pill-red" : "sp-pill-green"}">${item.sold ? "Sold" : "Available"}</span>
                         <span class="sp-pill">${ui.esc(item.category)}</span>
@@ -478,6 +494,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
           draw();
         };
       });
+      ui.bindMediaZoom(root);
     }
 
     draw();
@@ -492,11 +509,13 @@ window.OneIIITG.views = window.OneIIITG.views || {};
 
     function openReportModal() {
       const p = store.get().profile;
+      let pickedImage = "";
       ui.openModal({
         eyebrow: "Campus Groups / Lost & Found",
         title: "Report a Lost or Found Item",
         body: `
           <form class="form-grid">
+            ${ui.imagePickerHtml("lf-img")}
             <div class="field">
               <label for="lf-kind">Type</label>
               <select class="select" id="lf-kind">
@@ -528,6 +547,9 @@ window.OneIIITG.views = window.OneIIITG.views || {};
         `
       });
 
+      ui.bindImagePicker("lf-img", (src) => {
+        pickedImage = src;
+      });
       document.getElementById("lf-cancel").onclick = ui.closeModal;
       document.getElementById("lf-submit").onclick = () => {
         const title = document.getElementById("lf-title").value.trim();
@@ -541,6 +563,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
           location: document.getElementById("lf-loc").value.trim() || "Campus",
           reporter: p.name,
           contact: document.getElementById("lf-contact").value.trim() || p.email,
+          image: pickedImage,
           desc: document.getElementById("lf-desc").value.trim() || "Posted via OneIIITG Lost & Found."
         });
         ui.closeModal();
@@ -592,6 +615,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
                   .map(
                     (item) => `
                     <article class="sp-item-card ${item.resolved ? "is-sold" : ""}">
+                      ${ui.mediaCardHtml({ image: item.image, category: item.kind, title: item.title, tag: item.kind + " · " + item.location })}
                       <div class="sp-item-top">
                         <div style="display:flex;gap:6px;">
                           <span class="sp-pill ${item.kind === "Lost" ? "sp-pill-red" : "sp-pill-green"}">${ui.esc(item.kind)}</span>
@@ -658,6 +682,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
           draw();
         };
       });
+      ui.bindMediaZoom(root);
     }
 
     draw();
