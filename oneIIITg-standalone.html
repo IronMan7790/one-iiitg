@@ -3034,6 +3034,830 @@ body.mode-institute .app-main {
 }
 
 </style>
+  <style>
+/* =========================================================
+   OneIIITG — Peak Student Portal (Notion / IRIS Style)
+   Ultra-clean minimal light workspace with app-style left
+   sidebar, grouped campus channels, and crisp typography.
+   Scoped strictly to body.mode-student so the Institute
+   portal keeps the exact official iiitg.ac.in color theme.
+   ========================================================= */
+
+:root {
+  --sp-bg: #ffffff;
+  --sp-canvas: #fafafb;
+  --sp-sidebar: #f4f5f7;
+  --sp-surface: #ffffff;
+  --sp-hover: #eceef2;
+  --sp-active: #e8eefb;
+  --sp-border: #e3e6ec;
+  --sp-border-strong: #cdd3de;
+  --sp-ink: #171a21;
+  --sp-ink-2: #4b5262;
+  --sp-muted: #70788a;
+  --sp-accent: #1d4ed8;
+  --sp-accent-soft: #eff6ff;
+  --sp-accent-ink: #ffffff;
+  --sp-sidebar-w: 252px;
+  --sp-topbar-h: 52px;
+  --sp-radius: 6px;
+}
+
+[data-theme="dark"] {
+  --sp-bg: #111317;
+  --sp-canvas: #14171c;
+  --sp-sidebar: #0e1014;
+  --sp-surface: #1a1d24;
+  --sp-hover: #22262f;
+  --sp-active: #1c2942;
+  --sp-border: #262a34;
+  --sp-border-strong: #373d4c;
+  --sp-ink: #f1f3f7;
+  --sp-ink-2: #c2c8d4;
+  --sp-muted: #8b93a5;
+  --sp-accent: #60a5fa;
+  --sp-accent-soft: #17253d;
+  --sp-accent-ink: #0a1426;
+}
+
+/* Hide legacy Swiss header/ribbon/footer when inside Student Portal */
+body.mode-student {
+  background: var(--sp-canvas);
+  color: var(--sp-ink);
+}
+
+body.mode-student .site-header,
+body.mode-student .context-ribbon,
+body.mode-student .site-footer {
+  display: none;
+}
+
+body.mode-student .app-main {
+  padding: 0;
+}
+
+/* Outer App Frame */
+.sp-shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--sp-canvas);
+  color: var(--sp-ink);
+}
+
+/* Left Sidebar (Notion / Slack / IRIS feel) */
+.sp-sidebar {
+  width: var(--sp-sidebar-w);
+  flex-shrink: 0;
+  background: var(--sp-sidebar);
+  border-right: 1px solid var(--sp-border);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 70;
+}
+
+.sp-sb-brand {
+  height: var(--sp-topbar-h);
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--sp-border);
+  flex-shrink: 0;
+}
+
+.sp-brand-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.sp-logo {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: #171a21;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .sp-logo {
+  background: #f1f3f7;
+  color: #111317;
+}
+
+.sp-brand-title {
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+
+.sp-brand-sub {
+  font-size: 0.68rem;
+  color: var(--sp-muted);
+  display: block;
+}
+
+.sp-sb-close {
+  display: none;
+  border: 0;
+  background: transparent;
+  color: var(--sp-ink-2);
+  font-size: 1.1rem;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+}
+
+.sp-sb-close:hover {
+  background: var(--sp-hover);
+}
+
+/* Search shortcut inside sidebar */
+.sp-sb-search-wrap {
+  padding: 10px 10px 6px;
+}
+
+.sp-sb-search {
+  width: 100%;
+  height: 32px;
+  padding: 0 9px;
+  border: 1px solid var(--sp-border);
+  background: var(--sp-surface);
+  color: var(--sp-muted);
+  border-radius: var(--sp-radius);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  transition: border-color 120ms ease;
+}
+
+.sp-sb-search:hover {
+  border-color: var(--sp-border-strong);
+  color: var(--sp-ink);
+}
+
+/* Scrollable channel groups */
+.sp-sb-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 10px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sp-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.sp-group-label {
+  padding: 4px 8px;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sp-muted);
+}
+
+.sp-nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: var(--sp-radius);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--sp-ink-2);
+  transition: background-color 100ms ease, color 100ms ease;
+}
+
+.sp-nav-item:hover {
+  background: var(--sp-hover);
+  color: var(--sp-ink);
+}
+
+.sp-nav-item.is-active {
+  background: var(--sp-active);
+  color: var(--sp-accent);
+  font-weight: 600;
+}
+
+.sp-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sp-nav-icon {
+  width: 18px;
+  text-align: center;
+  font-size: 0.86rem;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+.sp-nav-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sp-nav-badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--sp-hover);
+  color: var(--sp-ink-2);
+  line-height: 1.4;
+}
+
+.sp-nav-badge.is-alert {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.sp-nav-item.is-active .sp-nav-badge:not(.is-alert) {
+  background: var(--sp-accent);
+  color: var(--sp-accent-ink);
+}
+
+/* Sidebar Footer */
+.sp-sb-footer {
+  border-top: 1px solid var(--sp-border);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sp-user-mini {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px;
+  border-radius: var(--sp-radius);
+}
+
+.sp-user-mini:hover {
+  background: var(--sp-hover);
+}
+
+.sp-user-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  background: var(--sp-active);
+  color: var(--sp-accent);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.sp-user-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sp-user-roll {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--sp-muted);
+}
+
+.sp-sb-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.sp-sb-btn {
+  flex: 1;
+  height: 30px;
+  border: 1px solid var(--sp-border);
+  background: var(--sp-surface);
+  color: var(--sp-ink-2);
+  border-radius: var(--sp-radius);
+  font-size: 0.74rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.sp-sb-btn:hover {
+  border-color: var(--sp-border-strong);
+  color: var(--sp-ink);
+}
+
+/* Main Workspace Column */
+.sp-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sp-topbar {
+  height: var(--sp-topbar-h);
+  padding: 0 24px;
+  background: var(--sp-bg);
+  border-bottom: 1px solid var(--sp-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.sp-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sp-menu-btn {
+  display: none;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--sp-border);
+  background: var(--sp-surface);
+  color: var(--sp-ink);
+  border-radius: var(--sp-radius);
+  font-size: 1rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.sp-crumb {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sp-crumb-group {
+  color: var(--sp-muted);
+}
+
+.sp-crumb-sep {
+  color: var(--sp-border-strong);
+}
+
+.sp-crumb-page {
+  font-weight: 600;
+  color: var(--sp-ink);
+}
+
+.sp-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sp-demo-tag {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--sp-hover);
+  color: var(--sp-muted);
+  border: 1px solid var(--sp-border);
+}
+
+.sp-content {
+  padding: 28px 28px 64px;
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Override inner .container padding inside Student Portal so views align seamlessly */
+body.mode-student .sp-content .container {
+  max-width: none;
+  padding: 0;
+}
+
+/* Soft Notion-style polish for existing view cards inside Student Portal */
+body.mode-student .page-head {
+  border-bottom: 1px solid var(--sp-border);
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+}
+
+body.mode-student .page-title {
+  font-size: 1.58rem;
+  letter-spacing: -0.025em;
+}
+
+body.mode-student .panel,
+body.mode-student .toolbar,
+body.mode-student .notice-list,
+body.mode-student .table-wrap,
+body.mode-student .cal-shell,
+body.mode-student .att-item,
+body.mode-student .tt-scroll {
+  border-color: var(--sp-border);
+  border-radius: var(--sp-radius);
+  background: var(--sp-surface);
+  overflow: hidden;
+}
+
+body.mode-student .matrix {
+  border-color: var(--sp-border);
+  border-radius: var(--sp-radius);
+  overflow: hidden;
+}
+
+body.mode-student .matrix > * {
+  border-color: var(--sp-border);
+}
+
+body.mode-student .btn {
+  border-radius: var(--sp-radius);
+  border-color: var(--sp-border);
+}
+
+body.mode-student .btn-primary {
+  background: var(--sp-ink);
+  color: var(--sp-bg);
+  border-color: var(--sp-ink);
+}
+
+body.mode-student .btn-primary:hover {
+  background: var(--sp-accent);
+  border-color: var(--sp-accent);
+  color: var(--sp-accent-ink);
+}
+
+body.mode-student .chip,
+body.mode-student .input,
+body.mode-student .select,
+body.mode-student .textarea {
+  border-radius: var(--sp-radius);
+  border-color: var(--sp-border);
+}
+
+/* =========================================================
+   Student Portal Home Feed & New Group Cards
+   ========================================================= */
+.sp-greeting {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.sp-greeting h1 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.sp-greeting p {
+  font-size: 0.9rem;
+  color: var(--sp-muted);
+  margin-top: 4px;
+}
+
+.sp-stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.sp-stat-card {
+  background: var(--sp-surface);
+  border: 1px solid var(--sp-border);
+  border-radius: var(--sp-radius);
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 120ms ease;
+}
+
+.sp-stat-card:hover {
+  border-color: var(--sp-border-strong);
+}
+
+.sp-stat-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--sp-muted);
+}
+
+.sp-stat-val {
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.sp-stat-sub {
+  font-size: 0.72rem;
+  color: var(--sp-muted);
+}
+
+.sp-feed-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(290px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.sp-card {
+  background: var(--sp-surface);
+  border: 1px solid var(--sp-border);
+  border-radius: var(--sp-radius);
+  overflow: hidden;
+}
+
+.sp-card-head {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--sp-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sp-card-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.sp-card-body {
+  padding: 14px 16px;
+}
+
+.sp-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--sp-border);
+}
+
+.sp-list-item:last-child {
+  border-bottom: 0;
+}
+
+.sp-list-item:hover {
+  background: var(--sp-canvas);
+}
+
+/* Market / Lost & Found / Career Cards */
+.sp-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sp-card-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sp-item-card {
+  background: var(--sp-surface);
+  border: 1px solid var(--sp-border);
+  border-radius: var(--sp-radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 120ms ease;
+}
+
+.sp-item-card:hover {
+  border-color: var(--sp-border-strong);
+}
+
+.sp-item-card.is-sold {
+  opacity: 0.65;
+}
+
+.sp-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sp-price {
+  font-family: var(--font-mono);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--sp-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.sp-item-title {
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.sp-item-desc {
+  font-size: 0.82rem;
+  color: var(--sp-ink-2);
+  line-height: 1.48;
+  flex: 1;
+}
+
+.sp-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 0.74rem;
+  color: var(--sp-muted);
+}
+
+.sp-item-foot {
+  padding-top: 10px;
+  border-top: 1px solid var(--sp-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Mess Menu Cards */
+.sp-meal-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sp-meal-card {
+  background: var(--sp-surface);
+  border: 1px solid var(--sp-border);
+  border-radius: var(--sp-radius);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sp-meal-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.sp-meal-time {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--sp-muted);
+}
+
+.sp-meal-items {
+  font-size: 0.83rem;
+  line-height: 1.55;
+  color: var(--sp-ink-2);
+}
+
+/* Mobile Sidebar Backdrop */
+.sp-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 12, 16, 0.45);
+  z-index: 65;
+}
+
+/* Pill badges inside Student Portal */
+.sp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  font-size: 0.66rem;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-radius: 4px;
+  background: var(--sp-hover);
+  color: var(--sp-ink-2);
+  white-space: nowrap;
+}
+
+.sp-pill-blue { background: #eff6ff; color: #1d4ed8; }
+.sp-pill-green { background: #ecfdf5; color: #047857; }
+.sp-pill-amber { background: #fffbeb; color: #b45309; }
+.sp-pill-red { background: #fef2f2; color: #b91c1c; }
+.sp-pill-purple { background: #f5f3ff; color: #6d28d9; }
+
+[data-theme="dark"] .sp-pill-blue { background: #172554; color: #93c5fd; }
+[data-theme="dark"] .sp-pill-green { background: #064e3b; color: #6ee7b7; }
+[data-theme="dark"] .sp-pill-amber { background: #451a03; color: #fcd34d; }
+[data-theme="dark"] .sp-pill-red { background: #450a0a; color: #fca5a5; }
+[data-theme="dark"] .sp-pill-purple { background: #2e1065; color: #c4b5fd; }
+
+/* Responsive Breakpoints */
+@media (max-width: 1100px) {
+  .sp-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sp-meal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sp-stat-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sp-feed-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .sp-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    transform: translateX(-100%);
+    transition: transform 180ms ease;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.25);
+  }
+  body.sp-drawer-open .sp-sidebar {
+    transform: translateX(0);
+  }
+  body.sp-drawer-open .sp-backdrop {
+    display: block;
+  }
+  .sp-sb-close {
+    display: inline-grid;
+    place-items: center;
+  }
+  .sp-menu-btn {
+    display: inline-flex;
+  }
+  .sp-content {
+    padding: 20px 16px 56px;
+  }
+  .sp-topbar {
+    padding: 0 14px;
+  }
+  .sp-demo-tag {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .sp-card-grid,
+  .sp-card-grid-2,
+  .sp-meal-grid,
+  .sp-stat-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
 </head>
 <body>
   <a class="skip-link" href="#app">Skip to main content</a>
@@ -3613,6 +4437,449 @@ window.OneIIITG.DATA = {
     { id: "e-11", date: "2027-01-23", time: "10:00", title: "Robotics Hardware Bootcamp (Arduino/ESP32)", category: "Technical", organizer: "TechnoCrats", clubId: "c-robo", venue: "Makers Lab", rsvpBase: 48, desc: "Sensor interfacing and mini-bot assembly session with shared lab kits provided." },
     { id: "e-12", date: "2027-02-12", time: "10:00", title: "Yuvaan 2027 — Opening Ceremony (Demo Date)", category: "Fest", organizer: "Students' Gymkhana Council", clubId: null, venue: "Main Campus Ground", rsvpBase: 320, desc: "Placeholder kickoff for IIITG's flagship techno-cultural and sports festival." },
     { id: "e-13", date: "2027-02-22", time: "09:30", title: "Mid-Semester Examinations Begin (Tentative)", category: "Exam", organizer: "Controller of Exams", clubId: null, venue: "LT-1, LT-2, CR Blocks", rsvpBase: 0, desc: "Sample mid-semester exam start date based on the tentative Winter 2027 academic calendar." }
+  ],
+
+  /* ---------------------------------------------------------
+     Campus Groups Data (Replaces messy WhatsApp groups)
+     --------------------------------------------------------- */
+  marketItems: [
+    {
+      id: "m-1",
+      title: "Hero Sprint 21-Gear Bicycle",
+      category: "Cycle",
+      price: 4500,
+      condition: "Good",
+      seller: "Rohan Verma (3rd Yr CSE)",
+      hostel: "Boys Hostel A",
+      contact: "rohan.verma@iiitg.ac.in",
+      date: "2026-12-21",
+      sold: false,
+      desc: "Lightly used for 2 semesters. Comes with mudguards, lock, and bell. Perfect for Bongora campus & airport road rides."
+    },
+    {
+      id: "m-2",
+      title: "Casio fx-991EX ClassWiz Calculator",
+      category: "Books & Study",
+      price: 850,
+      condition: "Like New",
+      seller: "Ananya Das (2nd Yr ECE)",
+      hostel: "Girls Hostel",
+      contact: "ananya.das@iiitg.ac.in",
+      date: "2026-12-20",
+      sold: false,
+      desc: "Original scientific calculator allowed in all mid-sem and end-sem exams. Barely used, cover included."
+    },
+    {
+      id: "m-3",
+      title: "CLRS Introduction to Algorithms (3rd Ed.)",
+      category: "Books & Study",
+      price: 600,
+      condition: "Good",
+      seller: "Siddharth Bora (4th Yr CSE)",
+      hostel: "Boys Hostel B",
+      contact: "siddharth.bora@iiitg.ac.in",
+      date: "2026-12-19",
+      sold: false,
+      desc: "Clean pages, minimal pencil markings. Essential for CS102/CS201 and placement prep."
+    },
+    {
+      id: "m-4",
+      title: "Bajaj Room Cooler (Personal, 24L)",
+      category: "Hostel Essentials",
+      price: 3200,
+      condition: "Used",
+      seller: "Kunal Raj (4th Yr ECE)",
+      hostel: "Boys Hostel A",
+      contact: "kunal.raj@iiitg.ac.in",
+      date: "2026-12-18",
+      sold: false,
+      desc: "Works great during Assam summers. Honey-comb pads cleaned last month. Pick up from Block A ground floor."
+    },
+    {
+      id: "m-5",
+      title: "TP-Link Gigabit Wi-Fi Router + 5m LAN",
+      category: "Electronics",
+      price: 950,
+      condition: "Good",
+      seller: "Meera Nair (3rd Yr CSE)",
+      hostel: "Girls Hostel",
+      contact: "meera.nair@iiitg.ac.in",
+      date: "2026-12-16",
+      sold: true,
+      desc: "Dual-band router ideal for hostel LAN port setup. Includes power adapter and Cat6 cable."
+    },
+    {
+      id: "m-6",
+      title: "Ergonomic Study Chair + Footrest",
+      category: "Hostel Essentials",
+      price: 2100,
+      condition: "Good",
+      seller: "Priyansh Gupta (4th Yr CSE)",
+      hostel: "Boys Hostel B",
+      contact: "priyansh.g@iiitg.ac.in",
+      date: "2026-12-14",
+      sold: false,
+      desc: "Mesh back chair with adjustable height. Selling early ahead of semester internship."
+    }
+  ],
+
+  lostFoundItems: [
+    {
+      id: "lf-1",
+      kind: "Lost",
+      title: "Black Boat Airdopes Charging Case",
+      location: "LT-1 (Back Row)",
+      date: "2026-12-22",
+      reporter: "Tanmay S. (1st Yr CSE)",
+      contact: "tanmay.s@iiitg.ac.in",
+      resolved: false,
+      desc: "Left near the left-side power sockets after the 10 AM Digital Design class. Small scratch near hinge."
+    },
+    {
+      id: "lf-2",
+      kind: "Found",
+      title: "IIITG Student ID Card (Lanyard Included)",
+      location: "Central Library Stairs",
+      date: "2026-12-21",
+      reporter: "Library Desk / Security",
+      contact: "Handed to Main Gate Guard",
+      resolved: false,
+      desc: "Blue IIITG lanyard found around 5:30 PM. Please collect from the Academic Block security desk after verification."
+    },
+    {
+      id: "lf-3",
+      kind: "Found",
+      title: "Steel Water Bottle (Milton, Matte Blue)",
+      location: "Hostel Mess Hall",
+      date: "2026-12-20",
+      reporter: "Mess Committee",
+      contact: "mess.comm@iiitg.ac.in",
+      resolved: false,
+      desc: "Left on Table 4 during dinner. Kept near the mess manager counter."
+    },
+    {
+      id: "lf-4",
+      kind: "Lost",
+      title: "Spiral Notebook — Discrete Math Notes",
+      location: "CR-204",
+      date: "2026-12-18",
+      reporter: "Neha P. (1st Yr CSE)",
+      contact: "neha.p@iiitg.ac.in",
+      resolved: true,
+      desc: "Green cover Classmate notebook containing proofs and tutorial solutions."
+    }
+  ],
+
+  messMenu: {
+    timings: {
+      Breakfast: "07:30 – 09:30",
+      Lunch: "12:15 – 14:15",
+      Snacks: "17:00 – 18:15",
+      Dinner: "19:30 – 21:30"
+    },
+    days: {
+      Mon: {
+        Breakfast: "Aloo Paratha, Curd, Pickle, Banana, Tea / Coffee",
+        Lunch: "Rice, Dal Tadka, Mix Veg, Roti, Salad, Papad",
+        Snacks: "Samosa, Green Chutney, Tea / Coffee",
+        Dinner: "Jeera Rice, Paneer Butter Masala / Egg Curry, Roti, Gulab Jamun"
+      },
+      Tue: {
+        Breakfast: "Idli, Sambar, Coconut Chutney, Boiled Egg / Sprouts, Tea",
+        Lunch: "Rice, Rajma Masala, Aloo Jeera, Roti, Raita",
+        Snacks: "Maggi / Veg Chowmein, Tea / Coffee",
+        Dinner: "Rice, Yellow Dal Fry, Chicken Curry / Kadhai Paneer, Roti"
+      },
+      Wed: {
+        Breakfast: "Poha, Jalebi, Roasted Peanuts, Milk / Tea",
+        Lunch: "Rice, Dal Makhani, Cabbage Matar, Roti, Curd",
+        Snacks: "Bread Pakora, Ketchup, Tea / Coffee",
+        Dinner: "Fried Rice, Veg Manchurian, Chilli Paneer / Chilli Chicken, Ice Cream"
+      },
+      Thu: {
+        Breakfast: "Poori Sabzi, Banana, Cornflakes, Tea / Coffee",
+        Lunch: "Rice, Chole Masala, Bhindi Fry, Roti, Boondi Raita",
+        Snacks: "Patties / Biscuits, Lemon Tea / Coffee",
+        Dinner: "Rice, Masoor Dal, Seasonal Sabzi, Fish Curry / Malai Kofta, Kheer"
+      },
+      Fri: {
+        Breakfast: "Masala Dosa, Sambar, Chutney, Egg / Fruit, Tea",
+        Lunch: "Rice, Kadhi Pakora, Aloo Gobi, Roti, Fryums",
+        Snacks: "Aloo Tikki Chaat, Tea / Coffee",
+        Dinner: "Veg Pulao / Chicken Biryani, Mirchi Salan, Raita, Rasgulla"
+      },
+      Sat: {
+        Breakfast: "Bread Omelette / Sandwich, Jam, Butter, Tea / Coffee",
+        Lunch: "Khichdi, Aloo Chokha, Papad, Pickle, Curd",
+        Snacks: "Pasta, Cold Drink / Tea",
+        Dinner: "Rice, Dal Fry, Matar Paneer / Egg Bhurji, Roti, Sewai"
+      },
+      Sun: {
+        Breakfast: "Chole Bhature, Lassi / Fruit, Tea / Coffee",
+        Lunch: "Special Veg / Chicken Thali, Pulao, Sweet, Salad",
+        Snacks: "French Fries, Sauce, Coffee",
+        Dinner: "Rice, Dal Tadka, Dum Aloo, Roti, Fruit Custard"
+      }
+    }
+  },
+
+  hostelIssues: [
+    {
+      id: "hi-1",
+      title: "Wi-Fi Access Point Dropping Frequently on 2nd Floor",
+      category: "Wi-Fi / LAN",
+      location: "Boys Hostel B · 2nd Floor",
+      status: "In Progress",
+      date: "2026-12-21",
+      reporter: "Aarav Kalita",
+      upvotes: 14,
+      desc: "AP near rooms 210–218 disconnects every 20 minutes during late evening coding sessions."
+    },
+    {
+      id: "hi-2",
+      title: "Hot Water Geyser Not Heating in Wing C Washroom",
+      category: "Maintenance",
+      location: "Boys Hostel A · Wing C",
+      status: "Open",
+      date: "2026-12-20",
+      reporter: "Vikram D.",
+      upvotes: 9,
+      desc: "Needed urgently due to cold Guwahati mornings."
+    },
+    {
+      id: "hi-3",
+      title: "Breakfast Tea Too Diluted & Cups Running Short",
+      category: "Mess",
+      location: "Common Mess Hall",
+      status: "Open",
+      date: "2026-12-19",
+      reporter: "Ritu M.",
+      upvotes: 22,
+      desc: "Between 8:45 AM and 9:15 AM peak rush, cups run out repeatedly."
+    },
+    {
+      id: "hi-4",
+      title: "Corridor Tube Light Flickering Outside Room 104",
+      category: "Electrical",
+      location: "Girls Hostel · 1st Floor",
+      status: "Resolved",
+      date: "2026-12-15",
+      reporter: "Sneha R.",
+      upvotes: 5,
+      desc: "Replaced by maintenance electrician on Dec 17."
+    }
+  ],
+
+  placements: [
+    {
+      id: "pl-1",
+      company: "Atlassian (Sample Drive)",
+      role: "Software Development Engineer — I",
+      ctc: "₹52 LPA",
+      location: "Bengaluru / Hybrid",
+      branches: ["CSE", "ECE"],
+      minCgpa: 7.5,
+      batch: "2027 Passing Out",
+      deadline: "2026-12-29",
+      mode: "On-Campus",
+      desc: "Full-time SDE role across Jira & Confluence platform teams. Online coding round followed by 2 technical + 1 values interview."
+    },
+    {
+      id: "pl-2",
+      company: "Texas Instruments (Sample)",
+      role: "Analog / Digital Design Engineer",
+      ctc: "₹28 LPA",
+      location: "Bengaluru",
+      branches: ["ECE"],
+      minCgpa: 7.0,
+      batch: "2027 Passing Out",
+      deadline: "2027-01-03",
+      mode: "On-Campus",
+      desc: "Core VLSI & embedded systems profile. Written test focuses on digital design, analog circuits, and signals."
+    },
+    {
+      id: "pl-3",
+      company: "Microsoft (Sample Drive)",
+      role: "Software Engineer",
+      ctc: "₹46 LPA",
+      location: "Hyderabad / Noida",
+      branches: ["CSE", "ECE"],
+      minCgpa: 7.5,
+      batch: "2027 Passing Out",
+      deadline: "2027-01-06",
+      mode: "On-Campus",
+      desc: "Cloud & AI engineering teams. Strong fundamentals in DSA, OS, DBMS, and clean system coding expected."
+    },
+    {
+      id: "pl-4",
+      company: "QuantBox (Sample Drive)",
+      role: "C++ Systems Developer",
+      ctc: "₹60 LPA",
+      location: "Gurugram / Mumbai",
+      branches: ["CSE"],
+      minCgpa: 8.8,
+      batch: "2027 Passing Out",
+      deadline: "2027-01-10",
+      mode: "On-Campus",
+      desc: "Low-latency C++20 trading infrastructure. Requires strong algorithms, OS internals, and probability skills."
+    },
+    {
+      id: "pl-5",
+      company: "Infosys Specialist Programmer",
+      role: "Specialist Programmer (L1/L2)",
+      ctc: "₹9.5 – 16 LPA",
+      location: "Pan India",
+      branches: ["CSE", "ECE"],
+      minCgpa: 6.5,
+      batch: "2027 Passing Out",
+      deadline: "2027-01-14",
+      mode: "Pool / On-Campus",
+      desc: "Open to all eligible B.Tech & M.Tech students without active backlogs. Focuses on problem solving & full-stack basics."
+    }
+  ],
+
+  internships: [
+    {
+      id: "in-1",
+      org: "Google India (Sample)",
+      role: "STEP Internship (1st & 2nd Year)",
+      type: "Off-Campus",
+      stipend: "₹1,00,000 / mo",
+      duration: "10–12 Weeks · Summer",
+      eligibility: "1st & 2nd Yr B.Tech (CSE/ECE)",
+      deadline: "2027-01-08",
+      location: "Bengaluru / Hyderabad",
+      desc: "Designed specifically for early-year undergraduates. Apply with resume, projects, and solid C++/Python/Java basics."
+    },
+    {
+      id: "in-2",
+      org: "IIT Guwahati — Mehta School of DS&AI",
+      role: "Summer Research Intern (SRIP)",
+      type: "Research / IITs",
+      stipend: "₹10,000 / mo (Certificate)",
+      duration: "8 Weeks · May–July",
+      eligibility: "2nd & 3rd Yr UG (All Branches)",
+      deadline: "2027-01-25",
+      location: "IIT Guwahati Campus",
+      desc: "Faculty-mentored lab projects in NLP, computer vision, robotics, and graph ML right next door in Guwahati."
+    },
+    {
+      id: "in-3",
+      org: "Razorpay (Sample)",
+      role: "Frontend / Full-Stack Intern",
+      type: "Remote",
+      stipend: "₹45,000 / mo",
+      duration: "3–6 Months",
+      eligibility: "2nd–4th Yr (Any Branch)",
+      deadline: "2027-01-05",
+      location: "Remote / Bengaluru",
+      desc: "Build payment dashboard interfaces with React/TypeScript. GitHub portfolio and live deployed project strongly preferred."
+    },
+    {
+      id: "in-4",
+      org: "IIT Bombay — FOSSEE",
+      role: "Open Source Summer Fellowship",
+      type: "Research / IITs",
+      stipend: "₹15,000 / mo",
+      duration: "2 Months · Remote",
+      eligibility: "1st–4th Yr (All Branches)",
+      deadline: "2027-02-10",
+      location: "Remote (IIT Bombay)",
+      desc: "Contribute to open-source scientific tools, web apps, Python libraries, and documentation. Great for beginners!"
+    },
+    {
+      id: "in-5",
+      org: "Amazon India (Sample)",
+      role: "SDE Intern — 2027 Batch",
+      type: "On-Campus",
+      stipend: "₹1,10,000 / mo",
+      duration: "2 Months · Summer",
+      eligibility: "3rd Yr B.Tech (CSE/ECE)",
+      deadline: "2027-01-12",
+      location: "Bengaluru / Chennai",
+      desc: "On-campus internship drive routed through the IIITG CDC portal. Online assessment covers DSA + CS fundamentals."
+    }
+  ],
+
+  externalEvents: [
+    {
+      id: "ex-1",
+      host: "IIT Guwahati",
+      eventName: "Techniche — Inter-College Hackathon & Events",
+      category: "Hackathon",
+      mode: "In-Person",
+      prize: "₹5,00,000+ Pool",
+      teamSize: "2–4 Members",
+      date: "2027-01-29",
+      deadline: "2027-01-15",
+      eligibility: "Open to all IIITG students",
+      desc: "Annual techno-management festival inviting IIITG coding, robotics, and product teams to compete across North-East India."
+    },
+    {
+      id: "ex-2",
+      host: "IIM Shillong",
+      eventName: "Khlurthma — National Case & Product Challenge",
+      category: "Case Comp",
+      mode: "Hybrid",
+      prize: "₹1,80,000 Pool",
+      teamSize: "2–3 Members",
+      date: "2027-02-06",
+      deadline: "2027-01-18",
+      eligibility: "UG & PG (All Branches)",
+      desc: "Business strategy, product teardown, and tech consulting case competition. Great exposure to product management roles."
+    },
+    {
+      id: "ex-3",
+      host: "IIT Bombay",
+      eventName: "Techfest — CoDecode & AI Challenge",
+      category: "Tech Fest",
+      mode: "Online + Finals",
+      prize: "₹4,00,000 Pool",
+      teamSize: "1–3 Members",
+      date: "2027-02-14",
+      deadline: "2027-01-22",
+      eligibility: "Open to all College IDs",
+      desc: "Flagship competitive programming and applied AI problem statements with travel grants for shortlisted finalists."
+    },
+    {
+      id: "ex-4",
+      host: "IIM Calcutta",
+      eventName: "Intaglio — Tech-Fin Analytics Conclave",
+      category: "Case Comp",
+      mode: "Online",
+      prize: "₹1,20,000 Pool",
+      teamSize: "2–4 Members",
+      date: "2027-01-24",
+      deadline: "2027-01-11",
+      eligibility: "Open to B.Tech / M.Tech",
+      desc: "Data analytics and fintech product pitch inviting engineering teams from IIITs, NITs, and IITs."
+    },
+    {
+      id: "ex-5",
+      host: "NIT Silchar",
+      eventName: "Tecnoesis — East India Code & Robotics Meet",
+      category: "Hackathon",
+      mode: "In-Person",
+      prize: "₹2,50,000 Pool",
+      teamSize: "2–4 Members",
+      date: "2027-02-20",
+      deadline: "2027-02-01",
+      eligibility: "Open to NE Institutes",
+      desc: "36-hour hackathon, line-follower track, and algorithmic coding marathon inviting IIITG contingencies."
+    },
+    {
+      id: "ex-6",
+      host: "IIT Delhi",
+      eventName: "Tryst — Systems & Open Source Sprint",
+      category: "Workshop",
+      mode: "Online",
+      prize: "Certificates + Swag",
+      teamSize: "Solo / Pair",
+      date: "2027-03-04",
+      deadline: "2027-02-18",
+      eligibility: "1st–4th Yr Students",
+      desc: "Virtual weekend sprint on Linux, Git workflows, Docker, and cloud deployment open to beginners."
+    }
   ]
 };
 
@@ -3620,14 +4887,15 @@ window.OneIIITG.DATA = {
   <script>
 /* =========================================================
    OneIIITG — LocalStorage State Manager
-   All edits (profile, attendance, read/saved notices, RSVPs,
-   followed clubs, SGPA grades, theme) stay in your browser.
+   All edits (profile, attendance, notices, RSVPs, followed
+   clubs, buy & sell, lost & found, hostel issues, placements,
+   internships, external invites, SGPA, theme) stay in browser.
    ========================================================= */
 
 window.OneIIITG = window.OneIIITG || {};
 
 (function () {
-  const STORAGE_KEY = "oneiiitg_state_v1";
+  const STORAGE_KEY = "oneiiitg_state_v2";
   const D = window.OneIIITG.DATA;
 
   function buildDefaultState() {
@@ -3653,7 +4921,29 @@ window.OneIIITG = window.OneIIITG || {};
       bookmarkedNotices: ["n-1"],
       customNotices: [],
       followedClubs: ["c-prog", "c-gdsc"],
-      rsvps: ["e-2", "e-8"]
+      rsvps: ["e-2", "e-8"],
+
+      // Campus WhatsApp-replacement groups
+      customMarket: [],
+      soldMarketIds: [],
+      deletedMarketIds: [],
+
+      customLostFound: [],
+      resolvedLfIds: [],
+      deletedLfIds: [],
+
+      customIssues: [],
+      upvotedIssueIds: [],
+      resolvedIssueIds: [],
+
+      customPlacements: [],
+      appliedPlacements: ["pl-1"],
+
+      customInternships: [],
+      savedInternships: ["in-1", "in-2"],
+
+      customExternal: [],
+      savedExternal: ["ex-1", "ex-2"]
     };
   }
 
@@ -3684,6 +4974,16 @@ window.OneIIITG = window.OneIIITG || {};
       // Ignore storage quota errors in restricted modes
     }
     listeners.forEach((fn) => fn(state));
+  }
+
+  function toggleInArray(arr, id) {
+    const idx = arr.indexOf(id);
+    if (idx >= 0) {
+      arr.splice(idx, 1);
+      return false;
+    }
+    arr.push(id);
+    return true;
   }
 
   window.OneIIITG.store = {
@@ -3725,6 +5025,21 @@ window.OneIIITG = window.OneIIITG || {};
       state.grades = grades;
       save();
     },
+    currentCgpa() {
+      let semCr = 0;
+      let semPts = 0;
+      state.grades.forEach((g) => {
+        const cr = Number(g.credits) || 0;
+        semCr += cr;
+        semPts += cr * (D.gradePoints[g.grade] ?? 0);
+      });
+      const sgpa = semCr > 0 ? semPts / semCr : 0;
+      const priorCr = Number(state.profile.priorCredits) || 0;
+      const priorCg = Number(state.profile.priorCgpa) || 0;
+      return priorCr + semCr > 0 ? (priorCr * priorCg + semCr * sgpa) / (priorCr + semCr) : sgpa;
+    },
+
+    /* Notices / Announcements */
     allNotices() {
       return [...state.customNotices, ...D.notices].sort((a, b) => {
         if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1;
@@ -3742,11 +5057,9 @@ window.OneIIITG = window.OneIIITG || {};
       save();
     },
     toggleBookmark(id) {
-      const idx = state.bookmarkedNotices.indexOf(id);
-      if (idx >= 0) state.bookmarkedNotices.splice(idx, 1);
-      else state.bookmarkedNotices.push(id);
+      const res = toggleInArray(state.bookmarkedNotices, id);
       save();
-      return idx < 0;
+      return res;
     },
     addCustomNotice(notice) {
       state.customNotices.unshift({
@@ -3757,23 +5070,166 @@ window.OneIIITG = window.OneIIITG || {};
       });
       save();
     },
-    toggleFollowClub(id) {
-      const idx = state.followedClubs.indexOf(id);
-      if (idx >= 0) state.followedClubs.splice(idx, 1);
-      else state.followedClubs.push(id);
-      save();
-      return idx < 0;
-    },
-    toggleRsvp(id) {
-      const idx = state.rsvps.indexOf(id);
-      if (idx >= 0) state.rsvps.splice(idx, 1);
-      else state.rsvps.push(id);
-      save();
-      return idx < 0;
-    },
     unreadCount() {
       const readSet = new Set(state.readNotices);
       return this.allNotices().filter((n) => !readSet.has(n.id)).length;
+    },
+
+    /* Clubs & Campus Events */
+    toggleFollowClub(id) {
+      const res = toggleInArray(state.followedClubs, id);
+      save();
+      return res;
+    },
+    toggleRsvp(id) {
+      const res = toggleInArray(state.rsvps, id);
+      save();
+      return res;
+    },
+
+    /* Buy & Sell Marketplace */
+    allMarketItems() {
+      const deleted = new Set(state.deletedMarketIds);
+      const sold = new Set(state.soldMarketIds);
+      return [...state.customMarket, ...D.marketItems]
+        .filter((item) => !deleted.has(item.id))
+        .map((item) => ({ ...item, sold: Boolean(item.sold || sold.has(item.id)) }));
+    },
+    addMarketItem(item) {
+      state.customMarket.unshift({
+        ...item,
+        id: "mc-" + Date.now(),
+        date: new Date().toISOString().slice(0, 10),
+        sold: false,
+        isMine: true
+      });
+      save();
+    },
+    toggleMarketSold(id) {
+      const custom = state.customMarket.find((x) => x.id === id);
+      if (custom) {
+        custom.sold = !custom.sold;
+        save();
+        return custom.sold;
+      }
+      const res = toggleInArray(state.soldMarketIds, id);
+      save();
+      return res;
+    },
+    deleteMarketItem(id) {
+      state.customMarket = state.customMarket.filter((x) => x.id !== id);
+      if (!state.deletedMarketIds.includes(id)) state.deletedMarketIds.push(id);
+      save();
+    },
+
+    /* Lost & Found */
+    allLostFound() {
+      const deleted = new Set(state.deletedLfIds);
+      const resolved = new Set(state.resolvedLfIds);
+      return [...state.customLostFound, ...D.lostFoundItems]
+        .filter((item) => !deleted.has(item.id))
+        .map((item) => ({ ...item, resolved: Boolean(item.resolved || resolved.has(item.id)) }));
+    },
+    addLostFound(item) {
+      state.customLostFound.unshift({
+        ...item,
+        id: "lfc-" + Date.now(),
+        date: new Date().toISOString().slice(0, 10),
+        resolved: false,
+        isMine: true
+      });
+      save();
+    },
+    toggleLfResolved(id) {
+      const custom = state.customLostFound.find((x) => x.id === id);
+      if (custom) {
+        custom.resolved = !custom.resolved;
+        save();
+        return custom.resolved;
+      }
+      const res = toggleInArray(state.resolvedLfIds, id);
+      save();
+      return res;
+    },
+    deleteLfItem(id) {
+      state.customLostFound = state.customLostFound.filter((x) => x.id !== id);
+      if (!state.deletedLfIds.includes(id)) state.deletedLfIds.push(id);
+      save();
+    },
+
+    /* Mess & Hostel Issues */
+    allHostelIssues() {
+      const up = new Set(state.upvotedIssueIds);
+      const res = new Set(state.resolvedIssueIds);
+      return [...state.customIssues, ...D.hostelIssues].map((item) => ({
+        ...item,
+        upvoted: up.has(item.id),
+        votes: (item.upvotes || 0) + (up.has(item.id) ? 1 : 0),
+        status: res.has(item.id) ? "Resolved" : item.status
+      }));
+    },
+    addHostelIssue(issue) {
+      state.customIssues.unshift({
+        ...issue,
+        id: "hic-" + Date.now(),
+        date: new Date().toISOString().slice(0, 10),
+        status: "Open",
+        upvotes: 1,
+        isMine: true
+      });
+      save();
+    },
+    toggleIssueUpvote(id) {
+      const res = toggleInArray(state.upvotedIssueIds, id);
+      save();
+      return res;
+    },
+    toggleIssueResolved(id) {
+      const res = toggleInArray(state.resolvedIssueIds, id);
+      save();
+      return res;
+    },
+
+    /* Placements Info */
+    allPlacements() {
+      return [...state.customPlacements, ...D.placements];
+    },
+    addPlacement(item) {
+      state.customPlacements.unshift({ ...item, id: "plc-" + Date.now() });
+      save();
+    },
+    toggleAppliedPlacement(id) {
+      const res = toggleInArray(state.appliedPlacements, id);
+      save();
+      return res;
+    },
+
+    /* Internship Info */
+    allInternships() {
+      return [...state.customInternships, ...D.internships];
+    },
+    addInternship(item) {
+      state.customInternships.unshift({ ...item, id: "inc-" + Date.now() });
+      save();
+    },
+    toggleSavedInternship(id) {
+      const res = toggleInArray(state.savedInternships, id);
+      save();
+      return res;
+    },
+
+    /* External IIT / IIM / NIT Event Invites */
+    allExternalEvents() {
+      return [...state.customExternal, ...D.externalEvents];
+    },
+    addExternalEvent(item) {
+      state.customExternal.unshift({ ...item, id: "exc-" + Date.now() });
+      save();
+    },
+    toggleSavedExternal(id) {
+      const res = toggleInArray(state.savedExternal, id);
+      save();
+      return res;
     }
   };
 })();
@@ -4030,7 +5486,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
               )
               .join("")}
           </div>
-          <a href="#/profile" class="inst-nav-cta">Student Portal →</a>
+          <a href="#/portal" class="inst-nav-cta">Student Portal →</a>
         </div>
       </nav>
 
@@ -4143,7 +5599,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
             <div class="inst-hero-actions">
               <a href="#/admissions" class="inst-btn-gold">Admissions & Programs</a>
               <a href="#/departments" class="inst-btn-outline">Explore Departments</a>
-              <a href="#/profile" class="inst-btn-outline">Student Portal ↗</a>
+              <a href="#/portal" class="inst-btn-outline">Student Portal ↗</a>
             </div>
           </div>
 
@@ -4200,7 +5656,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
                 <div class="inst-quick-sub">Semesters, Exams & Events</div>
               </div>
             </a>
-            <a href="#/profile" class="inst-quick-item">
+            <a href="#/portal" class="inst-quick-item">
               <div class="inst-quick-icon">SP</div>
               <div>
                 <div class="inst-quick-title">Student Portal</div>
@@ -6070,9 +7526,1492 @@ window.OneIIITG.views = window.OneIIITG.views || {};
 </script>
   <script>
 /* =========================================================
-   OneIIITG — Router, Navigation, Theme & Command Palette
-   Hash routing (#/home, #/profile, etc.) works everywhere—
-   including opening index.html directly via file://
+   OneIIITG — Student Portal Home Feed & Campus Groups
+   Views: portal (Home Feed), market (Buy & Sell),
+          lostfound (Lost & Found), mess (Mess & Hostel Issues)
+   ========================================================= */
+
+window.OneIIITG = window.OneIIITG || {};
+window.OneIIITG.views = window.OneIIITG.views || {};
+
+(function () {
+  const D = window.OneIIITG.DATA;
+  const store = window.OneIIITG.store;
+  const ui = window.OneIIITG.ui;
+
+  const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const MENU_DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+  function renderPortalHome(root) {
+    const state = store.get();
+    const p = state.profile;
+    const todayKey = WEEKDAYS[new Date().getDay()];
+    const todayMenu = D.messMenu.days[todayKey] || D.messMenu.days.Mon;
+
+    const unreadCount = store.unreadCount();
+    const unreadNotices = store.allNotices().filter((n) => !state.readNotices.includes(n.id)).slice(0, 4);
+    const activeMarket = store.allMarketItems().filter((m) => !m.sold);
+    const openLf = store.allLostFound().filter((x) => !x.resolved);
+    const openIssues = store.allHostelIssues().filter((x) => x.status !== "Resolved");
+    const externalInvites = store.allExternalEvents().slice(0, 3);
+    const nextInternships = store.allInternships().slice(0, 3);
+
+    // Overall attendance
+    const attSum = D.courses.reduce(
+      (acc, c) => {
+        const a = state.attendance[c.code] || { attended: c.attended, total: c.total };
+        return { attended: acc.attended + a.attended, total: acc.total + a.total };
+      },
+      { attended: 0, total: 0 }
+    );
+    const attPct = attSum.total ? Math.round((attSum.attended / attSum.total) * 100) : 100;
+
+    // Today's classes from timetable (fallback to Mon on weekends)
+    const scheduleDay = D.timetable.days.includes(todayKey) ? todayKey : null;
+    const todayClasses = scheduleDay
+      ? D.timetable.slots
+          .map((s) => (s[scheduleDay] ? { time: s.time, ...s[scheduleDay] } : null))
+          .filter(Boolean)
+      : [];
+
+    const firstName = (p.name || "Student").split(/\s+/)[0];
+
+    root.innerHTML = `
+      <div class="sp-greeting">
+        <div>
+          <h1>Welcome back, ${ui.esc(firstName)}</h1>
+          <p>${ui.esc(p.rollNo)} · ${ui.esc(p.branch)} · ${ui.esc(p.semester)}</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="#/market" class="btn btn-sm">+ Sell Item</a>
+          <a href="#/lostfound" class="btn btn-sm">Report Lost/Found</a>
+          <a href="#/notices" class="btn btn-sm btn-primary">Announcements (${unreadCount})</a>
+        </div>
+      </div>
+
+      <!-- Quick KPI Strip -->
+      <div class="sp-stat-row">
+        <a href="#/academics?tab=attendance" class="sp-stat-card">
+          <span class="sp-stat-label">Attendance</span>
+          <span class="sp-stat-val" style="color:${attPct >= 75 ? "var(--ok)" : "var(--danger)"};">${attPct}%</span>
+          <span class="sp-stat-sub">Est. CGPA ${store.currentCgpa().toFixed(2)}</span>
+        </a>
+        <a href="#/notices" class="sp-stat-card">
+          <span class="sp-stat-label">Unread Announcements</span>
+          <span class="sp-stat-val">${unreadCount}</span>
+          <span class="sp-stat-sub">${state.bookmarkedNotices.length} saved notices</span>
+        </a>
+        <a href="#/market" class="sp-stat-card">
+          <span class="sp-stat-label">Campus Groups</span>
+          <span class="sp-stat-val">${activeMarket.length + openLf.length}</span>
+          <span class="sp-stat-sub">${activeMarket.length} for sale · ${openLf.length} L&F open</span>
+        </a>
+        <a href="#/external" class="sp-stat-card">
+          <span class="sp-stat-label">Opportunities & Invites</span>
+          <span class="sp-stat-val">${store.allPlacements().length + store.allInternships().length + store.allExternalEvents().length}</span>
+          <span class="sp-stat-sub">${store.allExternalEvents().length} IIT/IIM invites</span>
+        </a>
+      </div>
+
+      <!-- Today's Mess Menu Strip -->
+      <section class="sp-card" style="margin-bottom:18px;">
+        <div class="sp-card-head">
+          <span class="sp-card-title">🍽 Today's Mess Menu (${todayKey})</span>
+          <a href="#/mess" class="inline-link text-xs">Full Week & Issues (${openIssues.length}) →</a>
+        </div>
+        <div class="sp-card-body">
+          <div class="sp-meal-grid">
+            ${["Breakfast", "Lunch", "Snacks", "Dinner"]
+              .map(
+                (m) => `
+                <div style="padding:10px 12px;border:1px solid var(--sp-border);border-radius:var(--sp-radius);background:var(--sp-canvas);">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                    <strong style="font-size:0.8rem;">${m}</strong>
+                    <span class="mono" style="font-size:0.65rem;color:var(--sp-muted);">${ui.esc(D.messMenu.timings[m])}</span>
+                  </div>
+                  <div style="font-size:0.78rem;color:var(--sp-ink-2);line-height:1.45;">${ui.esc(todayMenu[m])}</div>
+                </div>
+              `
+              )
+              .join("")}
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Feed Split -->
+      <div class="sp-feed-grid">
+        <div style="display:flex;flex-direction:column;gap:18px;">
+          <!-- Pinned / Unread Announcements -->
+          <section class="sp-card">
+            <div class="sp-card-head">
+              <span class="sp-card-title">📢 Latest Announcements</span>
+              <a href="#/notices" class="inline-link text-xs">View all →</a>
+            </div>
+            <div>
+              ${
+                unreadNotices.length
+                  ? unreadNotices
+                      .map(
+                        (n) => `
+                        <a href="#/notices?open=${encodeURIComponent(n.id)}" class="sp-list-item">
+                          <div>
+                            <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">
+                              <span class="sp-pill ${n.category === "Urgent" ? "sp-pill-red" : "sp-pill-blue"}">${ui.esc(n.category)}</span>
+                              <span class="mono text-xs muted">${ui.esc(ui.formatDateShort(n.date))}</span>
+                            </div>
+                            <div style="font-size:0.87rem;font-weight:600;">${ui.esc(n.title)}</div>
+                            <div class="text-xs muted">${ui.esc(n.source)}</div>
+                          </div>
+                        </a>
+                      `
+                      )
+                      .join("")
+                  : `<div class="sp-card-body text-sm muted">All caught up on announcements.</div>`
+              }
+            </div>
+          </section>
+
+          <!-- External IIT / IIM Invites Preview -->
+          <section class="sp-card">
+            <div class="sp-card-head">
+              <span class="sp-card-title">🏆 IIT / IIM & External Invites</span>
+              <a href="#/external" class="inline-link text-xs">Explore all →</a>
+            </div>
+            <div>
+              ${externalInvites
+                .map(
+                  (ev) => `
+                  <a href="#/external" class="sp-list-item">
+                    <div>
+                      <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">
+                        <span class="sp-pill sp-pill-purple">${ui.esc(ev.host)}</span>
+                        <span class="sp-pill">${ui.esc(ev.category)}</span>
+                      </div>
+                      <div style="font-size:0.87rem;font-weight:600;">${ui.esc(ev.eventName)}</div>
+                      <div class="text-xs muted">${ui.esc(ev.mode)} · Prize: ${ui.esc(ev.prize)} · Apply by ${ui.esc(ui.formatDateShort(ev.deadline))}</div>
+                    </div>
+                  </a>
+                `
+                )
+                .join("")}
+            </div>
+          </section>
+
+          <!-- Buy & Sell Quick Feed -->
+          <section class="sp-card">
+            <div class="sp-card-head">
+              <span class="sp-card-title">🛒 Buy & Sell Highlights</span>
+              <a href="#/market" class="inline-link text-xs">Marketplace →</a>
+            </div>
+            <div>
+              ${activeMarket
+                .slice(0, 3)
+                .map(
+                  (item) => `
+                  <a href="#/market" class="sp-list-item">
+                    <div>
+                      <div style="font-size:0.87rem;font-weight:600;">${ui.esc(item.title)}</div>
+                      <div class="text-xs muted">${ui.esc(item.category)} · ${ui.esc(item.condition)} · ${ui.esc(item.hostel)}</div>
+                    </div>
+                    <span class="mono" style="font-weight:700;font-size:0.9rem;">₹${Number(item.price).toLocaleString("en-IN")}</span>
+                  </a>
+                `
+                )
+                .join("")}
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column -->
+        <div style="display:flex;flex-direction:column;gap:18px;">
+          <!-- Today's Classes -->
+          <section class="sp-card">
+            <div class="sp-card-head">
+              <span class="sp-card-title">📅 Today's Schedule (${todayKey})</span>
+              <a href="#/academics?tab=timetable" class="inline-link text-xs">Timetable →</a>
+            </div>
+            <div>
+              ${
+                todayClasses.length
+                  ? todayClasses
+                      .map(
+                        (cl) => `
+                        <div class="sp-list-item">
+                          <div>
+                            <div class="mono text-xs" style="color:var(--sp-accent);font-weight:600;">${ui.esc(cl.time)}</div>
+                            <div style="font-size:0.86rem;font-weight:600;margin-top:2px;">${ui.esc(cl.code)} · ${ui.esc(cl.name)}</div>
+                          </div>
+                          <span class="sp-pill">${ui.esc(cl.room)}</span>
+                        </div>
+                      `
+                      )
+                      .join("")
+                  : `<div class="sp-card-body text-sm muted">No scheduled lectures today (${todayKey}). Great day for projects or clubs!</div>`
+              }
+            </div>
+          </section>
+
+          <!-- Internships Snapshot -->
+          <section class="sp-card">
+            <div class="sp-card-head">
+              <span class="sp-card-title">💼 Latest Internships</span>
+              <a href="#/internships" class="inline-link text-xs">All roles →</a>
+            </div>
+            <div>
+              ${nextInternships
+                .map(
+                  (inItem) => `
+                  <a href="#/internships" class="sp-list-item">
+                    <div>
+                      <div style="font-size:0.85rem;font-weight:600;">${ui.esc(inItem.role)}</div>
+                      <div class="text-xs muted">${ui.esc(inItem.org)} · ${ui.esc(inItem.stipend)}</div>
+                    </div>
+                    <span class="sp-pill sp-pill-green">${ui.esc(inItem.type)}</span>
+                  </a>
+                `
+                )
+                .join("")}
+            </div>
+          </section>
+
+          <!-- Open Lost & Found -->
+          <section class="sp-card">
+            <div class="sp-card-head">
+              <span class="sp-card-title">🔍 Active Lost & Found</span>
+              <a href="#/lostfound" class="inline-link text-xs">Open board →</a>
+            </div>
+            <div>
+              ${
+                openLf.length
+                  ? openLf
+                      .slice(0, 3)
+                      .map(
+                        (lf) => `
+                        <a href="#/lostfound" class="sp-list-item">
+                          <div>
+                            <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">
+                              <span class="sp-pill ${lf.kind === "Lost" ? "sp-pill-red" : "sp-pill-green"}">${ui.esc(lf.kind)}</span>
+                              <span class="text-xs muted">${ui.esc(lf.location)}</span>
+                            </div>
+                            <div style="font-size:0.84rem;font-weight:600;">${ui.esc(lf.title)}</div>
+                          </div>
+                        </a>
+                      `
+                      )
+                      .join("")
+                  : `<div class="sp-card-body text-sm muted">No open lost & found items right now.</div>`
+              }
+            </div>
+          </section>
+        </div>
+      </div>
+    `;
+  }
+
+  /* ---------------------------------------------------------
+     BUY & SELL MARKETPLACE
+     --------------------------------------------------------- */
+  function renderMarket(root) {
+    const CATS = ["All", "Cycle", "Books & Study", "Electronics", "Hostel Essentials", "Other"];
+    let activeCat = "All";
+    let query = "";
+    let hideSold = false;
+
+    function openPostModal() {
+      const p = store.get().profile;
+      ui.openModal({
+        eyebrow: "Buy & Sell · Campus Marketplace",
+        title: "Post an Item for Sale",
+        body: `
+          <form id="mk-form" class="form-grid">
+            <div class="field span-2">
+              <label for="mk-title">Item Title</label>
+              <input class="input" id="mk-title" placeholder="e.g., Firefox Cycle, Study Lamp, Drafter" required />
+            </div>
+            <div class="field">
+              <label for="mk-cat">Category</label>
+              <select class="select" id="mk-cat">
+                ${CATS.filter((c) => c !== "All").map((c) => `<option value="${ui.esc(c)}">${ui.esc(c)}</option>`).join("")}
+              </select>
+            </div>
+            <div class="field">
+              <label for="mk-price">Price (₹)</label>
+              <input class="input mono" type="number" min="0" id="mk-price" placeholder="1200" required />
+            </div>
+            <div class="field">
+              <label for="mk-cond">Condition</label>
+              <select class="select" id="mk-cond">
+                <option>Like New</option>
+                <option selected>Good</option>
+                <option>Used</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="mk-hostel">Pickup Location / Hostel</label>
+              <input class="input" id="mk-hostel" value="${ui.esc(p.hostel)}" />
+            </div>
+            <div class="field span-2">
+              <label for="mk-contact">Contact (Email / Phone)</label>
+              <input class="input" id="mk-contact" value="${ui.esc(p.email)}" />
+            </div>
+            <div class="field span-2">
+              <label for="mk-desc">Details</label>
+              <textarea class="textarea" id="mk-desc" placeholder="Age, accessories included, negotiable?"></textarea>
+            </div>
+          </form>
+        `,
+        footer: `
+          <button type="button" class="btn" id="mk-cancel">Cancel</button>
+          <button type="button" class="btn btn-primary" id="mk-submit">Post Listing</button>
+        `
+      });
+
+      document.getElementById("mk-cancel").onclick = ui.closeModal;
+      document.getElementById("mk-submit").onclick = () => {
+        const title = document.getElementById("mk-title").value.trim();
+        const price = Number(document.getElementById("mk-price").value);
+        if (!title || isNaN(price)) {
+          ui.toast("Enter a valid item title and price.");
+          return;
+        }
+        store.addMarketItem({
+          title,
+          category: document.getElementById("mk-cat").value,
+          price: Math.max(0, price),
+          condition: document.getElementById("mk-cond").value,
+          hostel: document.getElementById("mk-hostel").value.trim() || "Campus",
+          seller: p.name,
+          contact: document.getElementById("mk-contact").value.trim() || p.email,
+          desc: document.getElementById("mk-desc").value.trim() || "Posted on OneIIITG Buy & Sell."
+        });
+        ui.closeModal();
+        ui.toast("Listing posted locally.");
+        draw();
+      };
+    }
+
+    function draw() {
+      const items = store.allMarketItems();
+      const q = query.trim().toLowerCase();
+      const filtered = items.filter((item) => {
+        if (activeCat !== "All" && item.category !== activeCat) return false;
+        if (hideSold && item.sold) return false;
+        if (q && !`${item.title} ${item.category} ${item.desc} ${item.seller} ${item.hostel}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      root.innerHTML = `
+        <header class="page-head">
+          <div class="page-head-left">
+            <span class="mono-label">Campus Groups / Buy & Sell</span>
+            <h1 class="page-title">Buy & Sell Marketplace</h1>
+            <p class="page-desc">Cycles, books, coolers, electronics & hostel essentials—searchable and marked Available or Sold so nothing gets buried in WhatsApp.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-primary" id="mk-post-btn">+ Post Item</button>
+          </div>
+        </header>
+
+        <div class="toolbar">
+          <div class="toolbar-search">
+            <input type="search" class="input" id="mk-search" placeholder="Search cycle, calculator, CLRS, cooler…" value="${ui.esc(query)}" />
+          </div>
+          <div class="chip-row">
+            <button type="button" class="chip ${hideSold ? "is-active" : ""}" id="mk-hide-sold">Hide Sold</button>
+          </div>
+        </div>
+
+        <div class="chip-row" style="margin-bottom:14px;">
+          ${CATS.map((cat) => {
+            const count = cat === "All" ? items.length : items.filter((i) => i.category === cat).length;
+            return `<button type="button" class="chip ${activeCat === cat ? "is-active" : ""}" data-mk-cat="${ui.esc(cat)}">${ui.esc(cat)} <span class="chip-count">${count}</span></button>`;
+          }).join("")}
+        </div>
+
+        ${
+          filtered.length
+            ? `
+              <div class="sp-card-grid">
+                ${filtered
+                  .map(
+                    (item) => `
+                    <article class="sp-item-card ${item.sold ? "is-sold" : ""}">
+                      <div class="sp-item-top">
+                        <span class="sp-pill ${item.sold ? "sp-pill-red" : "sp-pill-green"}">${item.sold ? "Sold" : "Available"}</span>
+                        <span class="sp-pill">${ui.esc(item.category)}</span>
+                      </div>
+                      <div class="sp-price">₹${Number(item.price).toLocaleString("en-IN")}</div>
+                      <h2 class="sp-item-title">${ui.esc(item.title)}</h2>
+                      <p class="sp-item-desc">${ui.esc(item.desc)}</p>
+                      <div class="sp-item-meta">
+                        <span>Condition: <strong>${ui.esc(item.condition)}</strong></span>
+                        <span>${ui.esc(item.hostel)}</span>
+                        <span>${ui.esc(ui.formatDateShort(item.date))}</span>
+                      </div>
+                      <div class="sp-item-foot">
+                        <button type="button" class="btn btn-xs" data-mk-contact="${ui.esc(item.seller + " — " + item.contact)}">Contact Seller</button>
+                        <div style="display:flex;gap:4px;">
+                          <button type="button" class="btn btn-xs" data-mk-sold="${ui.esc(item.id)}">${item.sold ? "Reopen" : "Mark Sold"}</button>
+                          ${item.isMine ? `<button type="button" class="btn btn-xs btn-danger" data-mk-del="${ui.esc(item.id)}">Del</button>` : ""}
+                        </div>
+                      </div>
+                    </article>
+                  `
+                  )
+                  .join("")}
+              </div>
+            `
+            : `<div class="empty-state"><strong>No marketplace items match.</strong><span class="text-sm">Try clearing filters or post a new listing.</span></div>`
+        }
+      `;
+
+      const s = root.querySelector("#mk-search");
+      s.addEventListener("input", (e) => {
+        query = e.target.value;
+        const pos = e.target.selectionStart;
+        draw();
+        const next = root.querySelector("#mk-search");
+        if (next) {
+          next.focus();
+          next.setSelectionRange(pos, pos);
+        }
+      });
+
+      root.querySelector("#mk-post-btn").onclick = openPostModal;
+      root.querySelector("#mk-hide-sold").onclick = () => {
+        hideSold = !hideSold;
+        draw();
+      };
+      root.querySelectorAll("[data-mk-cat]").forEach((b) => {
+        b.onclick = () => {
+          activeCat = b.getAttribute("data-mk-cat");
+          draw();
+        };
+      });
+      root.querySelectorAll("[data-mk-contact]").forEach((b) => {
+        b.onclick = () => ui.toast(b.getAttribute("data-mk-contact"));
+      });
+      root.querySelectorAll("[data-mk-sold]").forEach((b) => {
+        b.onclick = () => {
+          const sold = store.toggleMarketSold(b.getAttribute("data-mk-sold"));
+          ui.toast(sold ? "Marked as Sold." : "Listing reopened.");
+          draw();
+        };
+      });
+      root.querySelectorAll("[data-mk-del]").forEach((b) => {
+        b.onclick = () => {
+          store.deleteMarketItem(b.getAttribute("data-mk-del"));
+          ui.toast("Listing deleted.");
+          draw();
+        };
+      });
+    }
+
+    draw();
+  }
+
+  /* ---------------------------------------------------------
+     LOST & FOUND
+     --------------------------------------------------------- */
+  function renderLostFound(root) {
+    let filterKind = "All";
+    let query = "";
+
+    function openReportModal() {
+      const p = store.get().profile;
+      ui.openModal({
+        eyebrow: "Campus Groups / Lost & Found",
+        title: "Report a Lost or Found Item",
+        body: `
+          <form class="form-grid">
+            <div class="field">
+              <label for="lf-kind">Type</label>
+              <select class="select" id="lf-kind">
+                <option value="Lost">Lost</option>
+                <option value="Found">Found</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="lf-loc">Location</label>
+              <input class="input" id="lf-loc" placeholder="e.g., LT-1, Mess Hall, Library" required />
+            </div>
+            <div class="field span-2">
+              <label for="lf-title">Item Name</label>
+              <input class="input" id="lf-title" placeholder="e.g., Blue Hydroflask, Room Key, ID Card" required />
+            </div>
+            <div class="field span-2">
+              <label for="lf-contact">How to reach you / Handover desk</label>
+              <input class="input" id="lf-contact" value="${ui.esc(p.email)}" />
+            </div>
+            <div class="field span-2">
+              <label for="lf-desc">Identifying Details</label>
+              <textarea class="textarea" id="lf-desc" placeholder="Color, stickers, approximate time…"></textarea>
+            </div>
+          </form>
+        `,
+        footer: `
+          <button type="button" class="btn" id="lf-cancel">Cancel</button>
+          <button type="button" class="btn btn-primary" id="lf-submit">Post Report</button>
+        `
+      });
+
+      document.getElementById("lf-cancel").onclick = ui.closeModal;
+      document.getElementById("lf-submit").onclick = () => {
+        const title = document.getElementById("lf-title").value.trim();
+        if (!title) {
+          ui.toast("Enter the item name.");
+          return;
+        }
+        store.addLostFound({
+          kind: document.getElementById("lf-kind").value,
+          title,
+          location: document.getElementById("lf-loc").value.trim() || "Campus",
+          reporter: p.name,
+          contact: document.getElementById("lf-contact").value.trim() || p.email,
+          desc: document.getElementById("lf-desc").value.trim() || "Posted via OneIIITG Lost & Found."
+        });
+        ui.closeModal();
+        ui.toast("Report posted locally.");
+        draw();
+      };
+    }
+
+    function draw() {
+      const items = store.allLostFound();
+      const q = query.trim().toLowerCase();
+      const filtered = items.filter((item) => {
+        if (filterKind === "Lost" && item.kind !== "Lost") return false;
+        if (filterKind === "Found" && item.kind !== "Found") return false;
+        if (filterKind === "Open" && item.resolved) return false;
+        if (filterKind === "Returned" && !item.resolved) return false;
+        if (q && !`${item.title} ${item.location} ${item.desc} ${item.reporter}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      root.innerHTML = `
+        <header class="page-head">
+          <div class="page-head-left">
+            <span class="mono-label">Campus Groups / Lost & Found</span>
+            <h1 class="page-title">Lost & Found</h1>
+            <p class="page-desc">Track missing ID cards, earphones, bottles, and notebooks by campus location—no scrolling through hundreds of chat replies.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-primary" id="lf-report-btn">+ Report Item</button>
+          </div>
+        </header>
+
+        <div class="toolbar">
+          <div class="toolbar-search">
+            <input type="search" class="input" id="lf-search" placeholder="Search item, LT-1, Library, Mess…" value="${ui.esc(query)}" />
+          </div>
+          <div class="chip-row">
+            ${["All", "Open", "Lost", "Found", "Returned"]
+              .map((k) => `<button type="button" class="chip ${filterKind === k ? "is-active" : ""}" data-lf-k="${k}">${k}</button>`)
+              .join("")}
+          </div>
+        </div>
+
+        ${
+          filtered.length
+            ? `
+              <div class="sp-card-grid-2">
+                ${filtered
+                  .map(
+                    (item) => `
+                    <article class="sp-item-card ${item.resolved ? "is-sold" : ""}">
+                      <div class="sp-item-top">
+                        <div style="display:flex;gap:6px;">
+                          <span class="sp-pill ${item.kind === "Lost" ? "sp-pill-red" : "sp-pill-green"}">${ui.esc(item.kind)}</span>
+                          ${item.resolved ? `<span class="sp-pill sp-pill-blue">Returned / Resolved</span>` : ""}
+                        </div>
+                        <span class="mono text-xs muted">${ui.esc(ui.formatDateShort(item.date))}</span>
+                      </div>
+                      <h2 class="sp-item-title">${ui.esc(item.title)}</h2>
+                      <p class="sp-item-desc">${ui.esc(item.desc)}</p>
+                      <div class="sp-item-meta">
+                        <span>📍 <strong>${ui.esc(item.location)}</strong></span>
+                        <span>By ${ui.esc(item.reporter)}</span>
+                      </div>
+                      <div class="sp-item-foot">
+                        <button type="button" class="btn btn-xs" data-lf-contact="${ui.esc(item.contact)}">Contact Info</button>
+                        <div style="display:flex;gap:4px;">
+                          <button type="button" class="btn btn-xs" data-lf-res="${ui.esc(item.id)}">${item.resolved ? "Reopen" : "Mark Returned"}</button>
+                          ${item.isMine ? `<button type="button" class="btn btn-xs btn-danger" data-lf-del="${ui.esc(item.id)}">Del</button>` : ""}
+                        </div>
+                      </div>
+                    </article>
+                  `
+                  )
+                  .join("")}
+              </div>
+            `
+            : `<div class="empty-state"><strong>No Lost & Found items match.</strong></div>`
+        }
+      `;
+
+      const s = root.querySelector("#lf-search");
+      s.addEventListener("input", (e) => {
+        query = e.target.value;
+        const pos = e.target.selectionStart;
+        draw();
+        const next = root.querySelector("#lf-search");
+        if (next) {
+          next.focus();
+          next.setSelectionRange(pos, pos);
+        }
+      });
+
+      root.querySelector("#lf-report-btn").onclick = openReportModal;
+      root.querySelectorAll("[data-lf-k]").forEach((b) => {
+        b.onclick = () => {
+          filterKind = b.getAttribute("data-lf-k");
+          draw();
+        };
+      });
+      root.querySelectorAll("[data-lf-contact]").forEach((b) => {
+        b.onclick = () => ui.toast("Contact: " + b.getAttribute("data-lf-contact"));
+      });
+      root.querySelectorAll("[data-lf-res]").forEach((b) => {
+        b.onclick = () => {
+          const done = store.toggleLfResolved(b.getAttribute("data-lf-res"));
+          ui.toast(done ? "Marked as Returned / Resolved." : "Item reopened.");
+          draw();
+        };
+      });
+      root.querySelectorAll("[data-lf-del]").forEach((b) => {
+        b.onclick = () => {
+          store.deleteLfItem(b.getAttribute("data-lf-del"));
+          ui.toast("Report deleted.");
+          draw();
+        };
+      });
+    }
+
+    draw();
+  }
+
+  /* ---------------------------------------------------------
+     MESS MENU & HOSTEL ISSUE TRACKER
+     --------------------------------------------------------- */
+  function renderMess(root) {
+    const todayKey = WEEKDAYS[new Date().getDay()];
+    let selectedDay = MENU_DAYS.includes(todayKey) ? todayKey : "Mon";
+    let issueFilter = "All";
+
+    function openIssueModal() {
+      const p = store.get().profile;
+      ui.openModal({
+        eyebrow: "Mess & Hostel Support",
+        title: "Report a Hostel or Mess Issue",
+        body: `
+          <form class="form-grid">
+            <div class="field span-2">
+              <label for="hi-title">Short Summary</label>
+              <input class="input" id="hi-title" placeholder="e.g., LAN port dead in Room 214, Cold food at dinner" required />
+            </div>
+            <div class="field">
+              <label for="hi-cat">Category</label>
+              <select class="select" id="hi-cat">
+                <option>Wi-Fi / LAN</option>
+                <option>Mess</option>
+                <option>Maintenance</option>
+                <option>Electrical</option>
+                <option>Cleanliness</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="hi-loc">Hostel / Block / Room</label>
+              <input class="input" id="hi-loc" value="${ui.esc(p.hostel)}" />
+            </div>
+            <div class="field span-2">
+              <label for="hi-desc">Details</label>
+              <textarea class="textarea" id="hi-desc" placeholder="Describe the issue clearly so wardens or the mess committee can act fast."></textarea>
+            </div>
+          </form>
+        `,
+        footer: `
+          <button type="button" class="btn" id="hi-cancel">Cancel</button>
+          <button type="button" class="btn btn-primary" id="hi-submit">Submit Issue</button>
+        `
+      });
+
+      document.getElementById("hi-cancel").onclick = ui.closeModal;
+      document.getElementById("hi-submit").onclick = () => {
+        const title = document.getElementById("hi-title").value.trim();
+        if (!title) {
+          ui.toast("Enter a short issue summary.");
+          return;
+        }
+        store.addHostelIssue({
+          title,
+          category: document.getElementById("hi-cat").value,
+          location: document.getElementById("hi-loc").value.trim() || "Hostel",
+          reporter: p.name,
+          desc: document.getElementById("hi-desc").value.trim() || "Submitted via OneIIITG Hostel tracker."
+        });
+        ui.closeModal();
+        ui.toast("Issue submitted locally.");
+        draw();
+      };
+    }
+
+    function draw() {
+      const menu = D.messMenu.days[selectedDay];
+      const issues = store.allHostelIssues();
+      const filteredIssues = issues.filter((i) => {
+        if (issueFilter === "All") return true;
+        if (issueFilter === "Open") return i.status !== "Resolved";
+        if (issueFilter === "Resolved") return i.status === "Resolved";
+        return i.category === issueFilter;
+      });
+
+      root.innerHTML = `
+        <header class="page-head">
+          <div class="page-head-left">
+            <span class="mono-label">Campus Groups / Mess & Hostel</span>
+            <h1 class="page-title">Mess Menu & Hostel Issues</h1>
+            <p class="page-desc">Daily Breakfast/Lunch/Snacks/Dinner schedule plus a shared maintenance & mess feedback board with upvotes.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-primary" id="hi-add-btn">+ Report Issue</button>
+          </div>
+        </header>
+
+        <!-- Weekly Mess Menu -->
+        <section class="section" style="margin-top:0;">
+          <div class="section-bar">
+            <h2 class="section-title">Weekly Mess Menu (Demo)</h2>
+            <div class="chip-row">
+              ${MENU_DAYS.map(
+                (d) => `<button type="button" class="chip ${selectedDay === d ? "is-active" : ""}" data-mday="${d}">${d}${d === todayKey ? " *" : ""}</button>`
+              ).join("")}
+            </div>
+          </div>
+          <div class="sp-meal-grid">
+            ${["Breakfast", "Lunch", "Snacks", "Dinner"]
+              .map(
+                (m) => `
+                <article class="sp-meal-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span class="sp-meal-name">${m}</span>
+                    <span class="sp-meal-time">${ui.esc(D.messMenu.timings[m])}</span>
+                  </div>
+                  <p class="sp-meal-items">${ui.esc(menu[m])}</p>
+                </article>
+              `
+              )
+              .join("")}
+          </div>
+        </section>
+
+        <!-- Hostel & Mess Issues -->
+        <section class="section">
+          <div class="section-bar">
+            <h2 class="section-title">Hostel & Mess Issue Tracker</h2>
+            <div class="chip-row">
+              ${["All", "Open", "Wi-Fi / LAN", "Mess", "Maintenance", "Resolved"]
+                .map((f) => `<button type="button" class="chip ${issueFilter === f ? "is-active" : ""}" data-if="${ui.esc(f)}">${ui.esc(f)}</button>`)
+                .join("")}
+            </div>
+          </div>
+
+          <div class="sp-card">
+            ${
+              filteredIssues.length
+                ? filteredIssues
+                    .map((item) => {
+                      const statusCls =
+                        item.status === "Resolved"
+                          ? "sp-pill-green"
+                          : item.status === "In Progress"
+                          ? "sp-pill-amber"
+                          : "sp-pill-red";
+                      return `
+                        <div class="sp-list-item" style="align-items:center;flex-wrap:wrap;">
+                          <div style="flex:1;min-width:240px;">
+                            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+                              <span class="sp-pill ${statusCls}">${ui.esc(item.status)}</span>
+                              <span class="sp-pill">${ui.esc(item.category)}</span>
+                              <span class="text-xs muted">${ui.esc(item.location)} · ${ui.esc(ui.formatDateShort(item.date))}</span>
+                            </div>
+                            <div style="font-size:0.92rem;font-weight:600;">${ui.esc(item.title)}</div>
+                            <div class="text-xs muted" style="margin-top:2px;">${ui.esc(item.desc)}</div>
+                          </div>
+                          <div style="display:flex;align-items:center;gap:6px;">
+                            <button type="button" class="btn btn-xs ${item.upvoted ? "is-active" : ""}" data-hi-up="${ui.esc(item.id)}">
+                              ▲ ${item.votes}
+                            </button>
+                            <button type="button" class="btn btn-xs" data-hi-res="${ui.esc(item.id)}">
+                              ${item.status === "Resolved" ? "Reopen" : "Resolve"}
+                            </button>
+                          </div>
+                        </div>
+                      `;
+                    })
+                    .join("")
+                : `<div class="sp-card-body text-sm muted">No issues in this category.</div>`
+            }
+          </div>
+        </section>
+      `;
+
+      root.querySelector("#hi-add-btn").onclick = openIssueModal;
+      root.querySelectorAll("[data-mday]").forEach((b) => {
+        b.onclick = () => {
+          selectedDay = b.getAttribute("data-mday");
+          draw();
+        };
+      });
+      root.querySelectorAll("[data-if]").forEach((b) => {
+        b.onclick = () => {
+          issueFilter = b.getAttribute("data-if");
+          draw();
+        };
+      });
+      root.querySelectorAll("[data-hi-up]").forEach((b) => {
+        b.onclick = () => {
+          store.toggleIssueUpvote(b.getAttribute("data-hi-up"));
+          draw();
+        };
+      });
+      root.querySelectorAll("[data-hi-res]").forEach((b) => {
+        b.onclick = () => {
+          store.toggleIssueResolved(b.getAttribute("data-hi-res"));
+          ui.toast("Issue status updated.");
+          draw();
+        };
+      });
+    }
+
+    draw();
+  }
+
+  window.OneIIITG.views.portal = renderPortalHome;
+  window.OneIIITG.views.market = renderMarket;
+  window.OneIIITG.views.lostfound = renderLostFound;
+  window.OneIIITG.views.mess = renderMess;
+})();
+
+</script>
+  <script>
+/* =========================================================
+   OneIIITG — Career & External Events Views
+   Views: placements (Placements Info + CGPA eligibility),
+          internships (On/Off-campus, Research/IITs, Remote),
+          external (IIT / IIM / NIT events inviting IIITG)
+   ========================================================= */
+
+window.OneIIITG = window.OneIIITG || {};
+window.OneIIITG.views = window.OneIIITG.views || {};
+
+(function () {
+  const store = window.OneIIITG.store;
+  const ui = window.OneIIITG.ui;
+
+  function studentBranchCode(branchStr) {
+    const b = String(branchStr || "").toUpperCase();
+    if (b.includes("ECE") || b.includes("ELECTRONICS")) return "ECE";
+    return "CSE";
+  }
+
+  /* ---------------------------------------------------------
+     PLACEMENTS INFO (CDC Drives + Auto Eligibility Check)
+     --------------------------------------------------------- */
+  function renderPlacements(root) {
+    let filterMode = "All"; // All | Eligible | Applied
+    let query = "";
+
+    function openPostDriveModal() {
+      ui.openModal({
+        eyebrow: "Career / Placements Info",
+        title: "Add Placement Drive (Demo)",
+        body: `
+          <form class="form-grid">
+            <div class="field">
+              <label for="pl-co">Company</label>
+              <input class="input" id="pl-co" placeholder="e.g., Stripe, Qualcomm" required />
+            </div>
+            <div class="field">
+              <label for="pl-ctc">Package / CTC</label>
+              <input class="input" id="pl-ctc" placeholder="e.g., ₹24 LPA" />
+            </div>
+            <div class="field span-2">
+              <label for="pl-role">Role</label>
+              <input class="input" id="pl-role" placeholder="e.g., SDE I / Hardware Engineer" required />
+            </div>
+            <div class="field">
+              <label for="pl-cg">Min CGPA</label>
+              <input class="input mono" type="number" step="0.1" min="0" max="10" id="pl-cg" value="7.0" />
+            </div>
+            <div class="field">
+              <label for="pl-dl">Deadline</label>
+              <input class="input" type="date" id="pl-dl" value="2027-01-20" />
+            </div>
+            <div class="field">
+              <label for="pl-br">Branches</label>
+              <select class="select" id="pl-br">
+                <option value="CSE,ECE">CSE & ECE</option>
+                <option value="CSE">CSE Only</option>
+                <option value="ECE">ECE Only</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pl-loc">Location</label>
+              <input class="input" id="pl-loc" placeholder="Bengaluru / Hyderabad" />
+            </div>
+            <div class="field span-2">
+              <label for="pl-desc">Notes</label>
+              <textarea class="textarea" id="pl-desc" placeholder="Selection process, OA dates, bonds…"></textarea>
+            </div>
+          </form>
+        `,
+        footer: `
+          <button type="button" class="btn" id="pl-cancel">Cancel</button>
+          <button type="button" class="btn btn-primary" id="pl-submit">Post Drive</button>
+        `
+      });
+
+      document.getElementById("pl-cancel").onclick = ui.closeModal;
+      document.getElementById("pl-submit").onclick = () => {
+        const company = document.getElementById("pl-co").value.trim();
+        const role = document.getElementById("pl-role").value.trim();
+        if (!company || !role) {
+          ui.toast("Enter company and role.");
+          return;
+        }
+        store.addPlacement({
+          company,
+          role,
+          ctc: document.getElementById("pl-ctc").value.trim() || "TBD",
+          minCgpa: Number(document.getElementById("pl-cg").value) || 0,
+          deadline: document.getElementById("pl-dl").value || "2027-01-20",
+          branches: document.getElementById("pl-br").value.split(","),
+          location: document.getElementById("pl-loc").value.trim() || "India",
+          batch: "2027 Passing Out",
+          mode: "On-Campus",
+          desc: document.getElementById("pl-desc").value.trim() || "Posted locally for demo preview."
+        });
+        ui.closeModal();
+        ui.toast("Placement drive added.");
+        draw();
+      };
+    }
+
+    function draw() {
+      const state = store.get();
+      const myCgpa = store.currentCgpa();
+      const myBranch = studentBranchCode(state.profile.branch);
+      const drives = store.allPlacements().map((d) => ({
+        ...d,
+        eligible: myCgpa >= Number(d.minCgpa) && d.branches.includes(myBranch),
+        applied: state.appliedPlacements.includes(d.id)
+      }));
+
+      const q = query.trim().toLowerCase();
+      const filtered = drives.filter((d) => {
+        if (filterMode === "Eligible" && !d.eligible) return false;
+        if (filterMode === "Applied" && !d.applied) return false;
+        if (q && !`${d.company} ${d.role} ${d.location} ${d.desc}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      root.innerHTML = `
+        <header class="page-head">
+          <div class="page-head-left">
+            <span class="mono-label">Career / Placements Info</span>
+            <h1 class="page-title">Placements Board</h1>
+            <p class="page-desc">Auto-checked against your profile: <strong>${myBranch}</strong> · <strong>${myCgpa.toFixed(2)} CGPA</strong> (sample drives for demo preview).</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-primary" id="pl-add-btn">+ Post Drive</button>
+          </div>
+        </header>
+
+        <div class="toolbar">
+          <div class="toolbar-search">
+            <input type="search" class="input" id="pl-search" placeholder="Search company, role, location…" value="${ui.esc(query)}" />
+          </div>
+          <div class="chip-row">
+            <button type="button" class="chip ${filterMode === "All" ? "is-active" : ""}" data-pl-f="All">All (${drives.length})</button>
+            <button type="button" class="chip ${filterMode === "Eligible" ? "is-active" : ""}" data-pl-f="Eligible">Eligible (${drives.filter((d) => d.eligible).length})</button>
+            <button type="button" class="chip ${filterMode === "Applied" ? "is-active" : ""}" data-pl-f="Applied">Applied (${drives.filter((d) => d.applied).length})</button>
+          </div>
+        </div>
+
+        <div class="sp-card-grid-2">
+          ${
+            filtered.length
+              ? filtered
+                  .map(
+                    (d) => `
+                    <article class="sp-item-card">
+                      <div class="sp-item-top">
+                        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                          <span class="sp-pill ${d.eligible ? "sp-pill-green" : "sp-pill-red"}">${d.eligible ? "Eligible" : "Not Eligible"}</span>
+                          <span class="sp-pill sp-pill-blue">${ui.esc(d.mode)}</span>
+                        </div>
+                        <span class="mono" style="font-weight:700;font-size:0.95rem;">${ui.esc(d.ctc)}</span>
+                      </div>
+                      <div>
+                        <div class="text-xs muted" style="font-weight:600;">${ui.esc(d.company)}</div>
+                        <h2 class="sp-item-title" style="margin-top:2px;">${ui.esc(d.role)}</h2>
+                      </div>
+                      <p class="sp-item-desc">${ui.esc(d.desc)}</p>
+                      <div class="sp-item-meta">
+                        <span>Branches: <strong>${ui.esc(d.branches.join(", "))}</strong></span>
+                        <span>Min CGPA: <strong>${Number(d.minCgpa).toFixed(1)}</strong></span>
+                        <span>Deadline: <strong>${ui.esc(ui.formatDateShort(d.deadline))}</strong></span>
+                      </div>
+                      <div class="sp-item-foot">
+                        <span class="text-xs muted">📍 ${ui.esc(d.location)}</span>
+                        <button type="button" class="btn btn-xs ${d.applied ? "is-active" : "btn-primary"}" data-pl-apply="${ui.esc(d.id)}">
+                          ${d.applied ? "Applied ✓" : "Mark Applied"}
+                        </button>
+                      </div>
+                    </article>
+                  `
+                  )
+                  .join("")
+              : `<div class="empty-state" style="grid-column:1/-1;"><strong>No drives match this filter.</strong></div>`
+          }
+        </div>
+      `;
+
+      const s = root.querySelector("#pl-search");
+      s.addEventListener("input", (e) => {
+        query = e.target.value;
+        const pos = e.target.selectionStart;
+        draw();
+        const next = root.querySelector("#pl-search");
+        if (next) {
+          next.focus();
+          next.setSelectionRange(pos, pos);
+        }
+      });
+
+      root.querySelector("#pl-add-btn").onclick = openPostDriveModal;
+      root.querySelectorAll("[data-pl-f]").forEach((b) => {
+        b.onclick = () => {
+          filterMode = b.getAttribute("data-pl-f");
+          draw();
+        };
+      });
+      root.querySelectorAll("[data-pl-apply]").forEach((b) => {
+        b.onclick = () => {
+          const applied = store.toggleAppliedPlacement(b.getAttribute("data-pl-apply"));
+          ui.toast(applied ? "Added to Applied tracker." : "Removed from Applied.");
+          draw();
+        };
+      });
+    }
+
+    draw();
+  }
+
+  /* ---------------------------------------------------------
+     INTERNSHIP INFO
+     --------------------------------------------------------- */
+  function renderInternships(root) {
+    const TYPES = ["All", "On-Campus", "Off-Campus", "Research / IITs", "Remote", "Saved"];
+    let activeType = "All";
+    let query = "";
+
+    function openAddInternModal() {
+      ui.openModal({
+        eyebrow: "Career / Internship Info",
+        title: "Share an Internship Opportunity",
+        body: `
+          <form class="form-grid">
+            <div class="field">
+              <label for="in-org">Organization / Institute</label>
+              <input class="input" id="in-org" placeholder="e.g., IIT Delhi, Atlassian" required />
+            </div>
+            <div class="field">
+              <label for="in-type">Type</label>
+              <select class="select" id="in-type">
+                <option>Off-Campus</option>
+                <option>On-Campus</option>
+                <option>Research / IITs</option>
+                <option>Remote</option>
+              </select>
+            </div>
+            <div class="field span-2">
+              <label for="in-role">Role Title</label>
+              <input class="input" id="in-role" placeholder="e.g., Summer ML Research Intern" required />
+            </div>
+            <div class="field">
+              <label for="in-stipend">Stipend</label>
+              <input class="input" id="in-stipend" placeholder="e.g., ₹25,000 / mo" />
+            </div>
+            <div class="field">
+              <label for="in-dl">Deadline</label>
+              <input class="input" type="date" id="in-dl" value="2027-01-30" />
+            </div>
+            <div class="field">
+              <label for="in-dur">Duration</label>
+              <input class="input" id="in-dur" placeholder="8 Weeks · Summer" />
+            </div>
+            <div class="field">
+              <label for="in-elig">Eligibility</label>
+              <input class="input" id="in-elig" placeholder="1st & 2nd Yr UG" />
+            </div>
+            <div class="field span-2">
+              <label for="in-desc">Details</label>
+              <textarea class="textarea" id="in-desc" placeholder="Requirements, link notes, tips…"></textarea>
+            </div>
+          </form>
+        `,
+        footer: `
+          <button type="button" class="btn" id="in-cancel">Cancel</button>
+          <button type="button" class="btn btn-primary" id="in-submit">Share Role</button>
+        `
+      });
+
+      document.getElementById("in-cancel").onclick = ui.closeModal;
+      document.getElementById("in-submit").onclick = () => {
+        const org = document.getElementById("in-org").value.trim();
+        const role = document.getElementById("in-role").value.trim();
+        if (!org || !role) {
+          ui.toast("Enter organization and role.");
+          return;
+        }
+        store.addInternship({
+          org,
+          role,
+          type: document.getElementById("in-type").value,
+          stipend: document.getElementById("in-stipend").value.trim() || "Unpaid / Cert",
+          deadline: document.getElementById("in-dl").value || "2027-01-30",
+          duration: document.getElementById("in-dur").value.trim() || "Summer",
+          eligibility: document.getElementById("in-elig").value.trim() || "All UG",
+          location: "India / Remote",
+          desc: document.getElementById("in-desc").value.trim() || "Shared via OneIIITG Internship Board."
+        });
+        ui.closeModal();
+        ui.toast("Internship added locally.");
+        draw();
+      };
+    }
+
+    function draw() {
+      const state = store.get();
+      const all = store.allInternships();
+      const q = query.trim().toLowerCase();
+      const filtered = all.filter((i) => {
+        if (activeType === "Saved" && !state.savedInternships.includes(i.id)) return false;
+        if (!["All", "Saved"].includes(activeType) && i.type !== activeType) return false;
+        if (q && !`${i.org} ${i.role} ${i.eligibility} ${i.desc}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      root.innerHTML = `
+        <header class="page-head">
+          <div class="page-head-left">
+            <span class="mono-label">Career / Internship Info</span>
+            <h1 class="page-title">Internships & Research Fellowships</h1>
+            <p class="page-desc">Summer/winter internships, IIT research fellowships (like IITG SRIP & IITB FOSSEE), and beginner-friendly roles—organized in one place.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-primary" id="in-add-btn">+ Share Internship</button>
+          </div>
+        </header>
+
+        <div class="toolbar">
+          <div class="toolbar-search">
+            <input type="search" class="input" id="in-search" placeholder="Search Google STEP, IITG, remote, 1st year…" value="${ui.esc(query)}" />
+          </div>
+          <div class="chip-row">
+            ${TYPES.map((t) => {
+              const count =
+                t === "All"
+                  ? all.length
+                  : t === "Saved"
+                  ? state.savedInternships.length
+                  : all.filter((i) => i.type === t).length;
+              return `<button type="button" class="chip ${activeType === t ? "is-active" : ""}" data-in-t="${ui.esc(t)}">${ui.esc(t)} <span class="chip-count">${count}</span></button>`;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="sp-card-grid-2">
+          ${
+            filtered.length
+              ? filtered
+                  .map((i) => {
+                    const saved = state.savedInternships.includes(i.id);
+                    const pillCls =
+                      i.type === "Research / IITs"
+                        ? "sp-pill-purple"
+                        : i.type === "On-Campus"
+                        ? "sp-pill-green"
+                        : i.type === "Remote"
+                        ? "sp-pill-amber"
+                        : "sp-pill-blue";
+                    return `
+                      <article class="sp-item-card">
+                        <div class="sp-item-top">
+                          <span class="sp-pill ${pillCls}">${ui.esc(i.type)}</span>
+                          <span class="mono text-xs muted">Apply by ${ui.esc(ui.formatDateShort(i.deadline))}</span>
+                        </div>
+                        <div>
+                          <div class="text-xs muted" style="font-weight:600;">${ui.esc(i.org)}</div>
+                          <h2 class="sp-item-title" style="margin-top:2px;">${ui.esc(i.role)}</h2>
+                        </div>
+                        <p class="sp-item-desc">${ui.esc(i.desc)}</p>
+                        <div class="sp-item-meta">
+                          <span>Stipend: <strong>${ui.esc(i.stipend)}</strong></span>
+                          <span>${ui.esc(i.duration)}</span>
+                          <span>${ui.esc(i.eligibility)}</span>
+                        </div>
+                        <div class="sp-item-foot">
+                          <span class="text-xs muted">📍 ${ui.esc(i.location)}</span>
+                          <button type="button" class="btn btn-xs ${saved ? "is-active" : ""}" data-in-save="${ui.esc(i.id)}">
+                            ${saved ? "★ Saved" : "☆ Save"}
+                          </button>
+                        </div>
+                      </article>
+                    `;
+                  })
+                  .join("")
+              : `<div class="empty-state" style="grid-column:1/-1;"><strong>No internships match your filter.</strong></div>`
+          }
+        </div>
+      `;
+
+      const s = root.querySelector("#in-search");
+      s.addEventListener("input", (e) => {
+        query = e.target.value;
+        const pos = e.target.selectionStart;
+        draw();
+        const next = root.querySelector("#in-search");
+        if (next) {
+          next.focus();
+          next.setSelectionRange(pos, pos);
+        }
+      });
+
+      root.querySelector("#in-add-btn").onclick = openAddInternModal;
+      root.querySelectorAll("[data-in-t]").forEach((b) => {
+        b.onclick = () => {
+          activeType = b.getAttribute("data-in-t");
+          draw();
+        };
+      });
+      root.querySelectorAll("[data-in-save]").forEach((b) => {
+        b.onclick = () => {
+          const saved = store.toggleSavedInternship(b.getAttribute("data-in-save"));
+          ui.toast(saved ? "Internship saved." : "Removed from saved.");
+          draw();
+        };
+      });
+    }
+
+    draw();
+  }
+
+  /* ---------------------------------------------------------
+     IIT / IIM / NIT EXTERNAL EVENTS INVITING IIITG
+     --------------------------------------------------------- */
+  function renderExternalEvents(root) {
+    const CATS = ["All", "Hackathon", "Case Comp", "Tech Fest", "Workshop", "Saved"];
+    let activeCat = "All";
+    let query = "";
+
+    function openSubmitInviteModal() {
+      ui.openModal({
+        eyebrow: "Events / External Invites",
+        title: "Submit an Inter-College Event Invite",
+        body: `
+          <form class="form-grid">
+            <div class="field">
+              <label for="ex-host">Host Institute</label>
+              <input class="input" id="ex-host" placeholder="e.g., IIT Madras, IIM Bangalore" required />
+            </div>
+            <div class="field">
+              <label for="ex-cat">Category</label>
+              <select class="select" id="ex-cat">
+                <option>Hackathon</option>
+                <option>Case Comp</option>
+                <option>Tech Fest</option>
+                <option>Workshop</option>
+              </select>
+            </div>
+            <div class="field span-2">
+              <label for="ex-name">Event Name</label>
+              <input class="input" id="ex-name" placeholder="e.g., Shaastra Coding Open" required />
+            </div>
+            <div class="field">
+              <label for="ex-prize">Prize Pool</label>
+              <input class="input" id="ex-prize" placeholder="e.g., ₹2,00,000" />
+            </div>
+            <div class="field">
+              <label for="ex-mode">Mode</label>
+              <select class="select" id="ex-mode">
+                <option>Online</option>
+                <option>In-Person</option>
+                <option>Hybrid</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ex-team">Team Size</label>
+              <input class="input" id="ex-team" placeholder="2–4 Members" />
+            </div>
+            <div class="field">
+              <label for="ex-dl">Reg. Deadline</label>
+              <input class="input" type="date" id="ex-dl" value="2027-02-01" />
+            </div>
+            <div class="field span-2">
+              <label for="ex-desc">Details</label>
+              <textarea class="textarea" id="ex-desc" placeholder="Tracks, perks, travel grants, Unstop/Devfolio notes…"></textarea>
+            </div>
+          </form>
+        `,
+        footer: `
+          <button type="button" class="btn" id="ex-cancel">Cancel</button>
+          <button type="button" class="btn btn-primary" id="ex-submit">Publish Invite</button>
+        `
+      });
+
+      document.getElementById("ex-cancel").onclick = ui.closeModal;
+      document.getElementById("ex-submit").onclick = () => {
+        const host = document.getElementById("ex-host").value.trim();
+        const eventName = document.getElementById("ex-name").value.trim();
+        if (!host || !eventName) {
+          ui.toast("Enter host institute and event name.");
+          return;
+        }
+        store.addExternalEvent({
+          host,
+          eventName,
+          category: document.getElementById("ex-cat").value,
+          prize: document.getElementById("ex-prize").value.trim() || "Certificates",
+          mode: document.getElementById("ex-mode").value,
+          teamSize: document.getElementById("ex-team").value.trim() || "Open",
+          deadline: document.getElementById("ex-dl").value || "2027-02-01",
+          date: document.getElementById("ex-dl").value || "2027-02-01",
+          eligibility: "Open to IIITG students",
+          desc: document.getElementById("ex-desc").value.trim() || "External invite submitted via OneIIITG."
+        });
+        ui.closeModal();
+        ui.toast("External event invite published.");
+        draw();
+      };
+    }
+
+    function draw() {
+      const state = store.get();
+      const all = store.allExternalEvents();
+      const q = query.trim().toLowerCase();
+      const filtered = all.filter((ev) => {
+        if (activeCat === "Saved" && !state.savedExternal.includes(ev.id)) return false;
+        if (!["All", "Saved"].includes(activeCat) && ev.category !== activeCat) return false;
+        if (q && !`${ev.host} ${ev.eventName} ${ev.category} ${ev.desc}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      root.innerHTML = `
+        <header class="page-head">
+          <div class="page-head-left">
+            <span class="mono-label">Events & Clubs / Inter-College Invites</span>
+            <h1 class="page-title">IIT, IIM & External Events</h1>
+            <p class="page-desc">Hackathons, case competitions, tech fests, and sprints hosted by IITs, IIMs, and NITs inviting IIIT Guwahati teams.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-primary" id="ex-add-btn">+ Submit Invite</button>
+          </div>
+        </header>
+
+        <div class="toolbar">
+          <div class="toolbar-search">
+            <input type="search" class="input" id="ex-search" placeholder="Search IIT Guwahati, IIM Shillong, hackathon…" value="${ui.esc(query)}" />
+          </div>
+          <div class="chip-row">
+            ${CATS.map((c) => {
+              const count =
+                c === "All"
+                  ? all.length
+                  : c === "Saved"
+                  ? state.savedExternal.length
+                  : all.filter((ev) => ev.category === c).length;
+              return `<button type="button" class="chip ${activeCat === c ? "is-active" : ""}" data-ex-c="${ui.esc(c)}">${ui.esc(c)} <span class="chip-count">${count}</span></button>`;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="sp-card-grid">
+          ${
+            filtered.length
+              ? filtered
+                  .map((ev) => {
+                    const saved = state.savedExternal.includes(ev.id);
+                    return `
+                      <article class="sp-item-card">
+                        <div class="sp-item-top">
+                          <span class="sp-pill sp-pill-purple">${ui.esc(ev.host)}</span>
+                          <span class="sp-pill">${ui.esc(ev.mode)}</span>
+                        </div>
+                        <h2 class="sp-item-title">${ui.esc(ev.eventName)}</h2>
+                        <p class="sp-item-desc">${ui.esc(ev.desc)}</p>
+                        <div class="sp-item-meta">
+                          <span>🏆 <strong>${ui.esc(ev.prize)}</strong></span>
+                          <span>Team: ${ui.esc(ev.teamSize)}</span>
+                          <span>Reg by <strong>${ui.esc(ui.formatDateShort(ev.deadline))}</strong></span>
+                        </div>
+                        <div class="sp-item-foot">
+                          <span class="sp-pill sp-pill-blue">${ui.esc(ev.category)}</span>
+                          <button type="button" class="btn btn-xs ${saved ? "is-active" : ""}" data-ex-save="${ui.esc(ev.id)}">
+                            ${saved ? "★ Interested" : "☆ Bookmark"}
+                          </button>
+                        </div>
+                      </article>
+                    `;
+                  })
+                  .join("")
+              : `<div class="empty-state" style="grid-column:1/-1;"><strong>No external invites match.</strong></div>`
+          }
+        </div>
+      `;
+
+      const s = root.querySelector("#ex-search");
+      s.addEventListener("input", (e) => {
+        query = e.target.value;
+        const pos = e.target.selectionStart;
+        draw();
+        const next = root.querySelector("#ex-search");
+        if (next) {
+          next.focus();
+          next.setSelectionRange(pos, pos);
+        }
+      });
+
+      root.querySelector("#ex-add-btn").onclick = openSubmitInviteModal;
+      root.querySelectorAll("[data-ex-c]").forEach((b) => {
+        b.onclick = () => {
+          activeCat = b.getAttribute("data-ex-c");
+          draw();
+        };
+      });
+      root.querySelectorAll("[data-ex-save]").forEach((b) => {
+        b.onclick = () => {
+          const saved = store.toggleSavedExternal(b.getAttribute("data-ex-save"));
+          ui.toast(saved ? "Saved to Interested events." : "Removed bookmark.");
+          draw();
+        };
+      });
+    }
+
+    draw();
+  }
+
+  window.OneIIITG.views.placements = renderPlacements;
+  window.OneIIITG.views.internships = renderInternships;
+  window.OneIIITG.views.external = renderExternalEvents;
+})();
+
+</script>
+  <script>
+/* =========================================================
+   OneIIITG — Dual-Mode Router, Notion/IRIS Student Sidebar,
+   Official Institute Mode, Theme Toggle & Command Palette
    ========================================================= */
 
 (function () {
@@ -6081,32 +9020,66 @@ window.OneIIITG.views = window.OneIIITG.views || {};
   const ui = window.OneIIITG.ui;
   const views = window.OneIIITG.views;
 
-  const PUBLIC_NAV = [
-    { path: "home", label: "Home" },
-    { path: "departments", label: "Departments" },
-    { path: "admissions", label: "Admissions" },
-    { path: "research", label: "Research" }
+  const PUBLIC_ROUTES = new Set(["home", "departments", "admissions", "research"]);
+
+  // Grouped Notion / Slack / IRIS-style Student Portal sidebar
+  const SIDEBAR_GROUPS = [
+    {
+      label: "My Space",
+      items: [
+        { path: "portal", label: "Home Feed", icon: "⌂" },
+        { path: "profile", label: "Student Profile", icon: "◎" },
+        { path: "academics", label: "Academics", icon: "▤" }
+      ]
+    },
+    {
+      label: "Campus Groups",
+      items: [
+        { path: "notices", label: "Announcements", icon: "◈", badgeKey: "unread", alert: true },
+        { path: "market", label: "Buy & Sell", icon: "◫", badgeKey: "market" },
+        { path: "lostfound", label: "Lost & Found", icon: "⌕", badgeKey: "lostfound" },
+        { path: "mess", label: "Mess & Hostel", icon: "◷", badgeKey: "issues" }
+      ]
+    },
+    {
+      label: "Career",
+      items: [
+        { path: "placements", label: "Placements Info", icon: "▣", badgeKey: "placements" },
+        { path: "internships", label: "Internship Info", icon: "◇", badgeKey: "internships" }
+      ]
+    },
+    {
+      label: "Events & Clubs",
+      items: [
+        { path: "external", label: "IIT / IIM Invites", icon: "★", badgeKey: "external" },
+        { path: "clubs", label: "Clubs & Gymkhana", icon: "◉" },
+        { path: "calendar", label: "Event Calendar", icon: "▦" }
+      ]
+    }
   ];
 
-  const STUDENT_NAV = [
-    { path: "profile", label: "Profile" },
-    { path: "academics", label: "Academics" },
-    { path: "notices", label: "Notices", showUnread: true },
-    { path: "clubs", label: "Clubs" },
-    { path: "calendar", label: "Calendar" }
-  ];
+  function getBadgeMap() {
+    return {
+      unread: store.unreadCount(),
+      market: store.allMarketItems().filter((m) => !m.sold).length,
+      lostfound: store.allLostFound().filter((x) => !x.resolved).length,
+      issues: store.allHostelIssues().filter((x) => x.status !== "Resolved").length,
+      placements: store.allPlacements().length,
+      internships: store.allInternships().length,
+      external: store.allExternalEvents().length
+    };
+  }
 
-  const STUDENT_ROUTES = new Set(STUDENT_NAV.map((n) => n.path));
+  function findNavMeta(route) {
+    for (const g of SIDEBAR_GROUPS) {
+      const hit = g.items.find((i) => i.path === route);
+      if (hit) return { group: g.label, label: hit.label };
+    }
+    return { group: "Student Portal", label: "Home Feed" };
+  }
 
   const appEl = document.getElementById("app");
-  const primaryNav = document.getElementById("primary-nav");
-  const mobileNavLinks = document.getElementById("mobile-nav-links");
-  const mobileDrawer = document.getElementById("mobile-drawer");
-  const mobileMenuToggle = document.getElementById("mobile-menu-toggle");
-  const themeToggle = document.getElementById("theme-toggle");
   const themeIcon = document.getElementById("theme-icon");
-  const ribbonTicker = document.getElementById("ribbon-ticker");
-  const ribbonUnread = document.getElementById("ribbon-unread-link");
   const resetBtn = document.getElementById("reset-demo-data");
 
   function parseHash() {
@@ -6119,105 +9092,211 @@ window.OneIIITG.views = window.OneIIITG.views || {};
 
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
-    themeIcon.textContent = theme === "dark" ? "☀" : "◐";
+    if (themeIcon) themeIcon.textContent = theme === "dark" ? "☀" : "◐";
   }
 
-  function updateRibbon() {
-    const notices = store.allNotices();
-    const top = notices[0];
-    if (top) {
-      ribbonTicker.textContent = `${top.pinned ? "◆ " : ""}${top.title}`;
-    }
-    const unread = store.unreadCount();
-    ribbonUnread.textContent = unread > 0 ? `${unread} Unread Notices →` : "All Notices Read";
-  }
+  function buildStudentShellHtml(activeRoute) {
+    const state = store.get();
+    const p = state.profile;
+    const badges = getBadgeMap();
+    const meta = findNavMeta(activeRoute);
 
-  function renderNav(activeRoute) {
-    const isStudent = STUDENT_ROUTES.has(activeRoute);
-    const unread = store.unreadCount();
+    return `
+      <div class="sp-shell">
+        <div class="sp-backdrop" id="sp-backdrop"></div>
 
-    document.querySelectorAll(".mode-tab[data-mode]").forEach((tab) => {
-      const m = tab.getAttribute("data-mode");
-      tab.classList.toggle("is-active", (m === "student" && isStudent) || (m === "public" && !isStudent));
-    });
+        <aside class="sp-sidebar" id="sp-sidebar" aria-label="Student Portal navigation">
+          <div class="sp-sb-brand">
+            <a href="#/portal" class="sp-brand-link">
+              <span class="sp-logo">IG</span>
+              <span>
+                <span class="sp-brand-title">OneIIITG</span>
+                <span class="sp-brand-sub">Student Portal</span>
+              </span>
+            </a>
+            <button type="button" class="sp-sb-close" id="sp-sb-close" aria-label="Close sidebar">✕</button>
+          </div>
 
-    const navItems = isStudent ? STUDENT_NAV : PUBLIC_NAV;
-    primaryNav.innerHTML = navItems
-      .map(
-        (item) => `
-        <a href="#/${item.path}" class="nav-link ${activeRoute === item.path ? "is-active" : ""}">
-          ${ui.esc(item.label)}
-          ${item.showUnread && unread > 0 ? `<span class="nav-count">${unread}</span>` : ""}
-        </a>
-      `
-      )
-      .join("");
+          <div class="sp-sb-search-wrap">
+            <button type="button" class="sp-sb-search" id="sp-cmd-btn">
+              <span>Search portal…</span>
+              <kbd>Ctrl K</kbd>
+            </button>
+          </div>
 
-    // Mobile drawer includes both groups cleanly
-    mobileNavLinks.innerHTML = `
-      <div class="mono-label mobile-section-label">Institute</div>
-      ${PUBLIC_NAV.map(
-        (item) => `
-        <a href="#/${item.path}" class="mobile-nav-link ${activeRoute === item.path ? "is-active" : ""}">
-          <span>${ui.esc(item.label)}</span>
-        </a>
-      `
-      ).join("")}
-      <div class="mono-label mobile-section-label">Student Portal</div>
-      ${STUDENT_NAV.map(
-        (item) => `
-        <a href="#/${item.path}" class="mobile-nav-link ${activeRoute === item.path ? "is-active" : ""}">
-          <span>${ui.esc(item.label)}</span>
-          ${item.showUnread && unread > 0 ? `<span class="nav-count">${unread}</span>` : ""}
-        </a>
-      `
-      ).join("")}
+          <nav class="sp-sb-nav" id="sp-sb-nav">
+            ${SIDEBAR_GROUPS.map(
+              (group) => `
+              <div class="sp-group">
+                <div class="sp-group-label">${ui.esc(group.label)}</div>
+                ${group.items
+                  .map((item) => {
+                    const count = item.badgeKey ? badges[item.badgeKey] : 0;
+                    return `
+                      <a href="#/${item.path}" class="sp-nav-item ${activeRoute === item.path ? "is-active" : ""}">
+                        <span class="sp-nav-left">
+                          <span class="sp-nav-icon" aria-hidden="true">${item.icon}</span>
+                          <span class="sp-nav-text">${ui.esc(item.label)}</span>
+                        </span>
+                        ${
+                          count > 0
+                            ? `<span class="sp-nav-badge ${item.alert ? "is-alert" : ""}">${count}</span>`
+                            : ""
+                        }
+                      </a>
+                    `;
+                  })
+                  .join("")}
+              </div>
+            `
+            ).join("")}
+          </nav>
+
+          <div class="sp-sb-footer">
+            <a href="#/profile" class="sp-user-mini">
+              <span class="sp-user-avatar">${ui.esc(ui.initials(p.name))}</span>
+              <span style="min-width:0;">
+                <div class="sp-user-name">${ui.esc(p.name)}</div>
+                <div class="sp-user-roll">${ui.esc(p.rollNo)} · ${ui.esc(store.currentCgpa().toFixed(2))} CGPA</div>
+              </span>
+            </a>
+            <div class="sp-sb-actions">
+              <a href="#/home" class="sp-sb-btn" title="Back to official IIITG Institute site">← Institute</a>
+              <button type="button" class="sp-sb-btn" id="sp-theme-btn">${state.theme === "dark" ? "☀ Light" : "◐ Dark"}</button>
+            </div>
+            <button type="button" class="sp-sb-btn" id="sp-reset-btn" style="width:100%;font-size:0.7rem;">Reset local demo data</button>
+          </div>
+        </aside>
+
+        <div class="sp-main">
+          <header class="sp-topbar">
+            <div class="sp-topbar-left">
+              <button type="button" class="sp-menu-btn" id="sp-menu-btn" aria-label="Open menu">☰</button>
+              <div class="sp-crumb">
+                <span class="sp-crumb-group">${ui.esc(meta.group)}</span>
+                <span class="sp-crumb-sep">/</span>
+                <span class="sp-crumb-page">${ui.esc(meta.label)}</span>
+              </div>
+            </div>
+            <div class="sp-topbar-right">
+              <span class="sp-demo-tag">LOCAL DEMO DATA</span>
+              <button type="button" class="btn btn-sm" id="sp-top-cmd">Search <kbd>Ctrl K</kbd></button>
+            </div>
+          </header>
+
+          <div class="sp-content" id="sp-outlet"></div>
+        </div>
+      </div>
     `;
+  }
+
+  function refreshSidebarBadges(activeRoute) {
+    const navEl = document.getElementById("sp-sb-nav");
+    if (!navEl) return;
+    const badges = getBadgeMap();
+    navEl.querySelectorAll("a.sp-nav-item").forEach((a) => {
+      const hrefPath = (a.getAttribute("href") || "").replace(/^#\//, "");
+      a.classList.toggle("is-active", hrefPath === activeRoute);
+      let meta = null;
+      for (const g of SIDEBAR_GROUPS) {
+        const hit = g.items.find((i) => i.path === hrefPath);
+        if (hit) meta = hit;
+      }
+      if (!meta || !meta.badgeKey) return;
+      const count = badges[meta.badgeKey];
+      let badgeEl = a.querySelector(".sp-nav-badge");
+      if (count > 0) {
+        if (!badgeEl) {
+          badgeEl = document.createElement("span");
+          badgeEl.className = "sp-nav-badge" + (meta.alert ? " is-alert" : "");
+          a.appendChild(badgeEl);
+        }
+        badgeEl.textContent = String(count);
+      } else if (badgeEl) {
+        badgeEl.remove();
+      }
+    });
+  }
+
+  function bindStudentShell() {
+    const closeDrawer = () => document.body.classList.remove("sp-drawer-open");
+    const openDrawer = () => document.body.classList.add("sp-drawer-open");
+
+    const menuBtn = document.getElementById("sp-menu-btn");
+    const closeBtn = document.getElementById("sp-sb-close");
+    const backdrop = document.getElementById("sp-backdrop");
+    if (menuBtn) menuBtn.onclick = openDrawer;
+    if (closeBtn) closeBtn.onclick = closeDrawer;
+    if (backdrop) backdrop.onclick = closeDrawer;
+
+    const cmd1 = document.getElementById("sp-cmd-btn");
+    const cmd2 = document.getElementById("sp-top-cmd");
+    if (cmd1) cmd1.onclick = openCmd;
+    if (cmd2) cmd2.onclick = openCmd;
+
+    const themeBtn = document.getElementById("sp-theme-btn");
+    if (themeBtn) {
+      themeBtn.onclick = () => {
+        const next = store.toggleTheme();
+        applyTheme(next);
+        themeBtn.textContent = next === "dark" ? "☀ Light" : "◐ Dark";
+      };
+    }
+
+    const rBtn = document.getElementById("sp-reset-btn");
+    if (rBtn) {
+      rBtn.onclick = () => {
+        store.reset();
+        applyTheme(store.get().theme);
+        ui.toast("Local demo data reset to defaults.");
+        renderCurrentRoute();
+      };
+    }
   }
 
   function renderCurrentRoute() {
     const { route, params } = parseHash();
-    const isInstitute = !STUDENT_ROUTES.has(route);
+    const isInstitute = PUBLIC_ROUTES.has(route);
+
+    document.body.classList.remove("sp-drawer-open");
     document.body.classList.toggle("mode-institute", isInstitute);
-    renderNav(route);
-    updateRibbon();
-    views[route](appEl, params);
-    mobileDrawer.hidden = true;
-    mobileMenuToggle.setAttribute("aria-expanded", "false");
+    document.body.classList.toggle("mode-student", !isInstitute);
+
+    if (isInstitute) {
+      views[route](appEl, params);
+    } else {
+      appEl.innerHTML = buildStudentShellHtml(route);
+      bindStudentShell();
+      const outlet = document.getElementById("sp-outlet");
+      views[route](outlet, params);
+    }
+
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
-  // Keep nav badge & ribbon synced whenever store updates
+  // Keep sidebar badges in sync whenever store updates
   store.subscribe(() => {
     const { route } = parseHash();
-    renderNav(route);
-    updateRibbon();
+    if (!PUBLIC_ROUTES.has(route)) refreshSidebarBadges(route);
   });
 
-  // Theme init & toggle
+  // Theme init
   applyTheme(store.get().theme);
-  themeToggle.addEventListener("click", () => {
-    const next = store.toggleTheme();
-    applyTheme(next);
-  });
 
-  // Mobile drawer
-  mobileMenuToggle.addEventListener("click", () => {
-    const willOpen = mobileDrawer.hidden;
-    mobileDrawer.hidden = !willOpen;
-    mobileMenuToggle.setAttribute("aria-expanded", String(willOpen));
-  });
-
-  // Reset demo data
-  resetBtn.addEventListener("click", () => {
-    store.reset();
-    applyTheme(store.get().theme);
-    ui.toast("Local demo data reset to defaults.");
-    renderCurrentRoute();
-  });
+  // Legacy footer reset button (kept safe even if hidden)
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      store.reset();
+      applyTheme(store.get().theme);
+      ui.toast("Local demo data reset to defaults.");
+      renderCurrentRoute();
+    });
+  }
 
   // =========================================================
-  // Quick Command Palette (Ctrl+K or /)
+  // Global Command Palette (Ctrl+K or /)
+  // Searches EVERY institute page, campus group, career board,
+  // external IIT/IIM event, notice, club, and listing!
   // =========================================================
   const cmdBackdrop = document.getElementById("cmd-backdrop");
   const cmdInput = document.getElementById("cmd-input");
@@ -6230,45 +9309,51 @@ window.OneIIITG.views = window.OneIIITG.views || {};
 
   function buildSearchCorpus() {
     const items = [
-      { kind: "Page", title: "Home — Institute Redesign", sub: "Overview, live metrics, fests", href: "#/home" },
-      { kind: "Page", title: "Departments & Faculty", sub: "CSE, ECE, Science & Math, HSS", href: "#/departments" },
-      { kind: "Page", title: "Admissions", sub: "B.Tech, M.Tech, Ph.D. programs", href: "#/admissions" },
-      { kind: "Page", title: "Research & Labs", sub: "Groups and project highlights", href: "#/research" },
-      { kind: "Portal", title: "Student Profile & ID Card", sub: "Identity, CGPA, attendance snapshot", href: "#/profile" },
-      { kind: "Portal", title: "Academics — Timetable", sub: "Weekly Mon–Fri class schedule", href: "#/academics?tab=timetable" },
+      // Pages
+      { kind: "Portal", title: "Home Feed", sub: "Daily classes, mess menu, unread notices, highlights", href: "#/portal" },
+      { kind: "Portal", title: "Student Profile & ID Card", sub: "Identity, CGPA, degree progress", href: "#/profile" },
+      { kind: "Portal", title: "Academics — Timetable", sub: "Weekly Mon–Fri class grid", href: "#/academics?tab=timetable" },
       { kind: "Portal", title: "Academics — Attendance Tracker", sub: "75% calculator & class simulator", href: "#/academics?tab=attendance" },
       { kind: "Portal", title: "Academics — SGPA / CGPA Calculator", sub: "10-point live predictor", href: "#/academics?tab=cgpa" },
-      { kind: "Portal", title: "Academics — Courses & PYQ Vault", sub: "Course list & resource index", href: "#/academics?tab=courses" },
-      { kind: "Portal", title: "Notices & Announcements", sub: "Searchable circulars board", href: "#/notices" },
-      { kind: "Portal", title: "Clubs & Gymkhana Directory", sub: "Technical, Cultural, Sports, Welfare", href: "#/clubs" },
-      { kind: "Portal", title: "Campus Event Calendar", sub: "Month grid & RSVP tracker", href: "#/calendar" }
+      { kind: "Portal", title: "Academics — Courses & PYQ Vault", sub: "Notes & PYQ archive", href: "#/academics?tab=courses" },
+      { kind: "Group", title: "Announcements / Notices", sub: "Academic, Gymkhana, Hostel & Urgent circulars", href: "#/notices" },
+      { kind: "Group", title: "Buy & Sell Marketplace", sub: "Cycles, books, coolers, gadgets", href: "#/market" },
+      { kind: "Group", title: "Lost & Found", sub: "Missing ID cards, bottles, earphones", href: "#/lostfound" },
+      { kind: "Group", title: "Mess Menu & Hostel Issues", sub: "Weekly B/L/S/D menu & maintenance board", href: "#/mess" },
+      { kind: "Career", title: "Placements Info", sub: "Drives & auto CGPA eligibility checker", href: "#/placements" },
+      { kind: "Career", title: "Internship Info", sub: "On/Off-campus, IIT research, remote roles", href: "#/internships" },
+      { kind: "Events", title: "IIT / IIM / External Invites", sub: "Inter-college hackathons, fests & case comps", href: "#/external" },
+      { kind: "Events", title: "Clubs & Gymkhana Directory", sub: "Technical, Cultural, Sports, Welfare", href: "#/clubs" },
+      { kind: "Events", title: "Campus Event Calendar", sub: "Month grid & RSVP tracking", href: "#/calendar" },
+      { kind: "Institute", title: "Institute Home (iiitg.ac.in theme)", sub: "Official public redesign", href: "#/home" },
+      { kind: "Institute", title: "Departments & Faculty", sub: "CSE, ECE, Science & Math, HSS", href: "#/departments" },
+      { kind: "Institute", title: "Admissions", sub: "B.Tech, M.Tech, Ph.D.", href: "#/admissions" },
+      { kind: "Institute", title: "Research & Labs", sub: "Publications & labs", href: "#/research" }
     ];
 
     store.allNotices().forEach((n) => {
-      items.push({
-        kind: "Notice",
-        title: n.title,
-        sub: `${n.category} · ${n.source}`,
-        href: `#/notices?open=${encodeURIComponent(n.id)}`
-      });
+      items.push({ kind: "Notice", title: n.title, sub: `${n.category} · ${n.source}`, href: `#/notices?open=${encodeURIComponent(n.id)}` });
     });
-
+    store.allMarketItems().forEach((m) => {
+      items.push({ kind: "Sell", title: `${m.title} (₹${m.price})`, sub: `${m.category} · ${m.hostel}`, href: "#/market" });
+    });
+    store.allLostFound().forEach((lf) => {
+      items.push({ kind: lf.kind, title: lf.title, sub: lf.location, href: "#/lostfound" });
+    });
+    store.allPlacements().forEach((pl) => {
+      items.push({ kind: "Placement", title: `${pl.company} — ${pl.role}`, sub: `${pl.ctc} · Min ${pl.minCgpa} CGPA`, href: "#/placements" });
+    });
+    store.allInternships().forEach((i) => {
+      items.push({ kind: "Intern", title: `${i.org} — ${i.role}`, sub: `${i.type} · ${i.stipend}`, href: "#/internships" });
+    });
+    store.allExternalEvents().forEach((ev) => {
+      items.push({ kind: "External", title: `${ev.host}: ${ev.eventName}`, sub: `${ev.category} · ${ev.prize}`, href: "#/external" });
+    });
     D.clubs.forEach((c) => {
-      items.push({
-        kind: "Club",
-        title: c.name,
-        sub: `${c.board} Board · ${c.tagline}`,
-        href: `#/clubs?board=${encodeURIComponent(c.board)}`
-      });
+      items.push({ kind: "Club", title: c.name, sub: `${c.board} Board · ${c.tagline}`, href: `#/clubs?board=${encodeURIComponent(c.board)}` });
     });
-
     D.events.forEach((e) => {
-      items.push({
-        kind: "Event",
-        title: e.title,
-        sub: `${ui.formatDateShort(e.date)} · ${e.organizer}`,
-        href: "#/calendar"
-      });
+      items.push({ kind: "Event", title: e.title, sub: `${ui.formatDateShort(e.date)} · ${e.organizer}`, href: "#/calendar" });
     });
 
     return items;
@@ -6279,15 +9364,15 @@ window.OneIIITG.views = window.OneIIITG.views || {};
     const corpus = buildSearchCorpus();
     cmdItems = corpus
       .filter((item) => {
-        if (!q) return item.kind === "Page" || item.kind === "Portal";
+        if (!q) return ["Portal", "Group", "Career", "Events"].includes(item.kind);
         return `${item.kind} ${item.title} ${item.sub}`.toLowerCase().includes(q);
       })
-      .slice(0, 12);
+      .slice(0, 14);
 
     if (cmdIndex >= cmdItems.length) cmdIndex = 0;
 
     if (!cmdItems.length) {
-      cmdResults.innerHTML = `<div style="padding:20px;text-align:center;" class="text-sm muted">No matching pages, notices, clubs, or events.</div>`;
+      cmdResults.innerHTML = `<div style="padding:20px;text-align:center;" class="text-sm muted">No matching pages, groups, notices, or events.</div>`;
       return;
     }
 
@@ -6328,15 +9413,19 @@ window.OneIIITG.views = window.OneIIITG.views || {};
     cmdBackdrop.hidden = true;
   }
 
-  cmdOpenBtn.addEventListener("click", openCmd);
-  cmdCloseBtn.addEventListener("click", closeCmd);
-  cmdBackdrop.addEventListener("click", (e) => {
-    if (e.target === cmdBackdrop) closeCmd();
-  });
-  cmdInput.addEventListener("input", () => {
-    cmdIndex = 0;
-    renderCmdResults();
-  });
+  if (cmdOpenBtn) cmdOpenBtn.addEventListener("click", openCmd);
+  if (cmdCloseBtn) cmdCloseBtn.addEventListener("click", closeCmd);
+  if (cmdBackdrop) {
+    cmdBackdrop.addEventListener("click", (e) => {
+      if (e.target === cmdBackdrop) closeCmd();
+    });
+  }
+  if (cmdInput) {
+    cmdInput.addEventListener("input", () => {
+      cmdIndex = 0;
+      renderCmdResults();
+    });
+  }
 
   document.addEventListener("keydown", (e) => {
     const isTyping = ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName);
@@ -6356,6 +9445,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
 
     if (e.key === "Escape") {
       if (!cmdBackdrop.hidden) closeCmd();
+      document.body.classList.remove("sp-drawer-open");
       ui.closeModal();
       return;
     }

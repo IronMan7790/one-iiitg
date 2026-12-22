@@ -104,7 +104,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
               )
               .join("")}
           </div>
-          <a href="#/profile" class="inst-nav-cta">Student Portal →</a>
+          <a href="#/portal" class="inst-nav-cta">Student Portal →</a>
         </div>
       </nav>
 
@@ -217,7 +217,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
             <div class="inst-hero-actions">
               <a href="#/admissions" class="inst-btn-gold">Admissions & Programs</a>
               <a href="#/departments" class="inst-btn-outline">Explore Departments</a>
-              <a href="#/profile" class="inst-btn-outline">Student Portal ↗</a>
+              <a href="#/portal" class="inst-btn-outline">Student Portal ↗</a>
             </div>
           </div>
 
@@ -274,7 +274,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
                 <div class="inst-quick-sub">Semesters, Exams & Events</div>
               </div>
             </a>
-            <a href="#/profile" class="inst-quick-item">
+            <a href="#/portal" class="inst-quick-item">
               <div class="inst-quick-icon">SP</div>
               <div>
                 <div class="inst-quick-title">Student Portal</div>

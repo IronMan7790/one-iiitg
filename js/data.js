@@ -407,5 +407,448 @@ window.OneIIITG.DATA = {
     { id: "e-11", date: "2027-01-23", time: "10:00", title: "Robotics Hardware Bootcamp (Arduino/ESP32)", category: "Technical", organizer: "TechnoCrats", clubId: "c-robo", venue: "Makers Lab", rsvpBase: 48, desc: "Sensor interfacing and mini-bot assembly session with shared lab kits provided." },
     { id: "e-12", date: "2027-02-12", time: "10:00", title: "Yuvaan 2027 — Opening Ceremony (Demo Date)", category: "Fest", organizer: "Students' Gymkhana Council", clubId: null, venue: "Main Campus Ground", rsvpBase: 320, desc: "Placeholder kickoff for IIITG's flagship techno-cultural and sports festival." },
     { id: "e-13", date: "2027-02-22", time: "09:30", title: "Mid-Semester Examinations Begin (Tentative)", category: "Exam", organizer: "Controller of Exams", clubId: null, venue: "LT-1, LT-2, CR Blocks", rsvpBase: 0, desc: "Sample mid-semester exam start date based on the tentative Winter 2027 academic calendar." }
+  ],
+
+  /* ---------------------------------------------------------
+     Campus Groups Data (Replaces messy WhatsApp groups)
+     --------------------------------------------------------- */
+  marketItems: [
+    {
+      id: "m-1",
+      title: "Hero Sprint 21-Gear Bicycle",
+      category: "Cycle",
+      price: 4500,
+      condition: "Good",
+      seller: "Rohan Verma (3rd Yr CSE)",
+      hostel: "Boys Hostel A",
+      contact: "rohan.verma@iiitg.ac.in",
+      date: "2026-12-21",
+      sold: false,
+      desc: "Lightly used for 2 semesters. Comes with mudguards, lock, and bell. Perfect for Bongora campus & airport road rides."
+    },
+    {
+      id: "m-2",
+      title: "Casio fx-991EX ClassWiz Calculator",
+      category: "Books & Study",
+      price: 850,
+      condition: "Like New",
+      seller: "Ananya Das (2nd Yr ECE)",
+      hostel: "Girls Hostel",
+      contact: "ananya.das@iiitg.ac.in",
+      date: "2026-12-20",
+      sold: false,
+      desc: "Original scientific calculator allowed in all mid-sem and end-sem exams. Barely used, cover included."
+    },
+    {
+      id: "m-3",
+      title: "CLRS Introduction to Algorithms (3rd Ed.)",
+      category: "Books & Study",
+      price: 600,
+      condition: "Good",
+      seller: "Siddharth Bora (4th Yr CSE)",
+      hostel: "Boys Hostel B",
+      contact: "siddharth.bora@iiitg.ac.in",
+      date: "2026-12-19",
+      sold: false,
+      desc: "Clean pages, minimal pencil markings. Essential for CS102/CS201 and placement prep."
+    },
+    {
+      id: "m-4",
+      title: "Bajaj Room Cooler (Personal, 24L)",
+      category: "Hostel Essentials",
+      price: 3200,
+      condition: "Used",
+      seller: "Kunal Raj (4th Yr ECE)",
+      hostel: "Boys Hostel A",
+      contact: "kunal.raj@iiitg.ac.in",
+      date: "2026-12-18",
+      sold: false,
+      desc: "Works great during Assam summers. Honey-comb pads cleaned last month. Pick up from Block A ground floor."
+    },
+    {
+      id: "m-5",
+      title: "TP-Link Gigabit Wi-Fi Router + 5m LAN",
+      category: "Electronics",
+      price: 950,
+      condition: "Good",
+      seller: "Meera Nair (3rd Yr CSE)",
+      hostel: "Girls Hostel",
+      contact: "meera.nair@iiitg.ac.in",
+      date: "2026-12-16",
+      sold: true,
+      desc: "Dual-band router ideal for hostel LAN port setup. Includes power adapter and Cat6 cable."
+    },
+    {
+      id: "m-6",
+      title: "Ergonomic Study Chair + Footrest",
+      category: "Hostel Essentials",
+      price: 2100,
+      condition: "Good",
+      seller: "Priyansh Gupta (4th Yr CSE)",
+      hostel: "Boys Hostel B",
+      contact: "priyansh.g@iiitg.ac.in",
+      date: "2026-12-14",
+      sold: false,
+      desc: "Mesh back chair with adjustable height. Selling early ahead of semester internship."
+    }
+  ],
+
+  lostFoundItems: [
+    {
+      id: "lf-1",
+      kind: "Lost",
+      title: "Black Boat Airdopes Charging Case",
+      location: "LT-1 (Back Row)",
+      date: "2026-12-22",
+      reporter: "Tanmay S. (1st Yr CSE)",
+      contact: "tanmay.s@iiitg.ac.in",
+      resolved: false,
+      desc: "Left near the left-side power sockets after the 10 AM Digital Design class. Small scratch near hinge."
+    },
+    {
+      id: "lf-2",
+      kind: "Found",
+      title: "IIITG Student ID Card (Lanyard Included)",
+      location: "Central Library Stairs",
+      date: "2026-12-21",
+      reporter: "Library Desk / Security",
+      contact: "Handed to Main Gate Guard",
+      resolved: false,
+      desc: "Blue IIITG lanyard found around 5:30 PM. Please collect from the Academic Block security desk after verification."
+    },
+    {
+      id: "lf-3",
+      kind: "Found",
+      title: "Steel Water Bottle (Milton, Matte Blue)",
+      location: "Hostel Mess Hall",
+      date: "2026-12-20",
+      reporter: "Mess Committee",
+      contact: "mess.comm@iiitg.ac.in",
+      resolved: false,
+      desc: "Left on Table 4 during dinner. Kept near the mess manager counter."
+    },
+    {
+      id: "lf-4",
+      kind: "Lost",
+      title: "Spiral Notebook — Discrete Math Notes",
+      location: "CR-204",
+      date: "2026-12-18",
+      reporter: "Neha P. (1st Yr CSE)",
+      contact: "neha.p@iiitg.ac.in",
+      resolved: true,
+      desc: "Green cover Classmate notebook containing proofs and tutorial solutions."
+    }
+  ],
+
+  messMenu: {
+    timings: {
+      Breakfast: "07:30 – 09:30",
+      Lunch: "12:15 – 14:15",
+      Snacks: "17:00 – 18:15",
+      Dinner: "19:30 – 21:30"
+    },
+    days: {
+      Mon: {
+        Breakfast: "Aloo Paratha, Curd, Pickle, Banana, Tea / Coffee",
+        Lunch: "Rice, Dal Tadka, Mix Veg, Roti, Salad, Papad",
+        Snacks: "Samosa, Green Chutney, Tea / Coffee",
+        Dinner: "Jeera Rice, Paneer Butter Masala / Egg Curry, Roti, Gulab Jamun"
+      },
+      Tue: {
+        Breakfast: "Idli, Sambar, Coconut Chutney, Boiled Egg / Sprouts, Tea",
+        Lunch: "Rice, Rajma Masala, Aloo Jeera, Roti, Raita",
+        Snacks: "Maggi / Veg Chowmein, Tea / Coffee",
+        Dinner: "Rice, Yellow Dal Fry, Chicken Curry / Kadhai Paneer, Roti"
+      },
+      Wed: {
+        Breakfast: "Poha, Jalebi, Roasted Peanuts, Milk / Tea",
+        Lunch: "Rice, Dal Makhani, Cabbage Matar, Roti, Curd",
+        Snacks: "Bread Pakora, Ketchup, Tea / Coffee",
+        Dinner: "Fried Rice, Veg Manchurian, Chilli Paneer / Chilli Chicken, Ice Cream"
+      },
+      Thu: {
+        Breakfast: "Poori Sabzi, Banana, Cornflakes, Tea / Coffee",
+        Lunch: "Rice, Chole Masala, Bhindi Fry, Roti, Boondi Raita",
+        Snacks: "Patties / Biscuits, Lemon Tea / Coffee",
+        Dinner: "Rice, Masoor Dal, Seasonal Sabzi, Fish Curry / Malai Kofta, Kheer"
+      },
+      Fri: {
+        Breakfast: "Masala Dosa, Sambar, Chutney, Egg / Fruit, Tea",
+        Lunch: "Rice, Kadhi Pakora, Aloo Gobi, Roti, Fryums",
+        Snacks: "Aloo Tikki Chaat, Tea / Coffee",
+        Dinner: "Veg Pulao / Chicken Biryani, Mirchi Salan, Raita, Rasgulla"
+      },
+      Sat: {
+        Breakfast: "Bread Omelette / Sandwich, Jam, Butter, Tea / Coffee",
+        Lunch: "Khichdi, Aloo Chokha, Papad, Pickle, Curd",
+        Snacks: "Pasta, Cold Drink / Tea",
+        Dinner: "Rice, Dal Fry, Matar Paneer / Egg Bhurji, Roti, Sewai"
+      },
+      Sun: {
+        Breakfast: "Chole Bhature, Lassi / Fruit, Tea / Coffee",
+        Lunch: "Special Veg / Chicken Thali, Pulao, Sweet, Salad",
+        Snacks: "French Fries, Sauce, Coffee",
+        Dinner: "Rice, Dal Tadka, Dum Aloo, Roti, Fruit Custard"
+      }
+    }
+  },
+
+  hostelIssues: [
+    {
+      id: "hi-1",
+      title: "Wi-Fi Access Point Dropping Frequently on 2nd Floor",
+      category: "Wi-Fi / LAN",
+      location: "Boys Hostel B · 2nd Floor",
+      status: "In Progress",
+      date: "2026-12-21",
+      reporter: "Aarav Kalita",
+      upvotes: 14,
+      desc: "AP near rooms 210–218 disconnects every 20 minutes during late evening coding sessions."
+    },
+    {
+      id: "hi-2",
+      title: "Hot Water Geyser Not Heating in Wing C Washroom",
+      category: "Maintenance",
+      location: "Boys Hostel A · Wing C",
+      status: "Open",
+      date: "2026-12-20",
+      reporter: "Vikram D.",
+      upvotes: 9,
+      desc: "Needed urgently due to cold Guwahati mornings."
+    },
+    {
+      id: "hi-3",
+      title: "Breakfast Tea Too Diluted & Cups Running Short",
+      category: "Mess",
+      location: "Common Mess Hall",
+      status: "Open",
+      date: "2026-12-19",
+      reporter: "Ritu M.",
+      upvotes: 22,
+      desc: "Between 8:45 AM and 9:15 AM peak rush, cups run out repeatedly."
+    },
+    {
+      id: "hi-4",
+      title: "Corridor Tube Light Flickering Outside Room 104",
+      category: "Electrical",
+      location: "Girls Hostel · 1st Floor",
+      status: "Resolved",
+      date: "2026-12-15",
+      reporter: "Sneha R.",
+      upvotes: 5,
+      desc: "Replaced by maintenance electrician on Dec 17."
+    }
+  ],
+
+  placements: [
+    {
+      id: "pl-1",
+      company: "Atlassian (Sample Drive)",
+      role: "Software Development Engineer — I",
+      ctc: "₹52 LPA",
+      location: "Bengaluru / Hybrid",
+      branches: ["CSE", "ECE"],
+      minCgpa: 7.5,
+      batch: "2027 Passing Out",
+      deadline: "2026-12-29",
+      mode: "On-Campus",
+      desc: "Full-time SDE role across Jira & Confluence platform teams. Online coding round followed by 2 technical + 1 values interview."
+    },
+    {
+      id: "pl-2",
+      company: "Texas Instruments (Sample)",
+      role: "Analog / Digital Design Engineer",
+      ctc: "₹28 LPA",
+      location: "Bengaluru",
+      branches: ["ECE"],
+      minCgpa: 7.0,
+      batch: "2027 Passing Out",
+      deadline: "2027-01-03",
+      mode: "On-Campus",
+      desc: "Core VLSI & embedded systems profile. Written test focuses on digital design, analog circuits, and signals."
+    },
+    {
+      id: "pl-3",
+      company: "Microsoft (Sample Drive)",
+      role: "Software Engineer",
+      ctc: "₹46 LPA",
+      location: "Hyderabad / Noida",
+      branches: ["CSE", "ECE"],
+      minCgpa: 7.5,
+      batch: "2027 Passing Out",
+      deadline: "2027-01-06",
+      mode: "On-Campus",
+      desc: "Cloud & AI engineering teams. Strong fundamentals in DSA, OS, DBMS, and clean system coding expected."
+    },
+    {
+      id: "pl-4",
+      company: "QuantBox (Sample Drive)",
+      role: "C++ Systems Developer",
+      ctc: "₹60 LPA",
+      location: "Gurugram / Mumbai",
+      branches: ["CSE"],
+      minCgpa: 8.8,
+      batch: "2027 Passing Out",
+      deadline: "2027-01-10",
+      mode: "On-Campus",
+      desc: "Low-latency C++20 trading infrastructure. Requires strong algorithms, OS internals, and probability skills."
+    },
+    {
+      id: "pl-5",
+      company: "Infosys Specialist Programmer",
+      role: "Specialist Programmer (L1/L2)",
+      ctc: "₹9.5 – 16 LPA",
+      location: "Pan India",
+      branches: ["CSE", "ECE"],
+      minCgpa: 6.5,
+      batch: "2027 Passing Out",
+      deadline: "2027-01-14",
+      mode: "Pool / On-Campus",
+      desc: "Open to all eligible B.Tech & M.Tech students without active backlogs. Focuses on problem solving & full-stack basics."
+    }
+  ],
+
+  internships: [
+    {
+      id: "in-1",
+      org: "Google India (Sample)",
+      role: "STEP Internship (1st & 2nd Year)",
+      type: "Off-Campus",
+      stipend: "₹1,00,000 / mo",
+      duration: "10–12 Weeks · Summer",
+      eligibility: "1st & 2nd Yr B.Tech (CSE/ECE)",
+      deadline: "2027-01-08",
+      location: "Bengaluru / Hyderabad",
+      desc: "Designed specifically for early-year undergraduates. Apply with resume, projects, and solid C++/Python/Java basics."
+    },
+    {
+      id: "in-2",
+      org: "IIT Guwahati — Mehta School of DS&AI",
+      role: "Summer Research Intern (SRIP)",
+      type: "Research / IITs",
+      stipend: "₹10,000 / mo (Certificate)",
+      duration: "8 Weeks · May–July",
+      eligibility: "2nd & 3rd Yr UG (All Branches)",
+      deadline: "2027-01-25",
+      location: "IIT Guwahati Campus",
+      desc: "Faculty-mentored lab projects in NLP, computer vision, robotics, and graph ML right next door in Guwahati."
+    },
+    {
+      id: "in-3",
+      org: "Razorpay (Sample)",
+      role: "Frontend / Full-Stack Intern",
+      type: "Remote",
+      stipend: "₹45,000 / mo",
+      duration: "3–6 Months",
+      eligibility: "2nd–4th Yr (Any Branch)",
+      deadline: "2027-01-05",
+      location: "Remote / Bengaluru",
+      desc: "Build payment dashboard interfaces with React/TypeScript. GitHub portfolio and live deployed project strongly preferred."
+    },
+    {
+      id: "in-4",
+      org: "IIT Bombay — FOSSEE",
+      role: "Open Source Summer Fellowship",
+      type: "Research / IITs",
+      stipend: "₹15,000 / mo",
+      duration: "2 Months · Remote",
+      eligibility: "1st–4th Yr (All Branches)",
+      deadline: "2027-02-10",
+      location: "Remote (IIT Bombay)",
+      desc: "Contribute to open-source scientific tools, web apps, Python libraries, and documentation. Great for beginners!"
+    },
+    {
+      id: "in-5",
+      org: "Amazon India (Sample)",
+      role: "SDE Intern — 2027 Batch",
+      type: "On-Campus",
+      stipend: "₹1,10,000 / mo",
+      duration: "2 Months · Summer",
+      eligibility: "3rd Yr B.Tech (CSE/ECE)",
+      deadline: "2027-01-12",
+      location: "Bengaluru / Chennai",
+      desc: "On-campus internship drive routed through the IIITG CDC portal. Online assessment covers DSA + CS fundamentals."
+    }
+  ],
+
+  externalEvents: [
+    {
+      id: "ex-1",
+      host: "IIT Guwahati",
+      eventName: "Techniche — Inter-College Hackathon & Events",
+      category: "Hackathon",
+      mode: "In-Person",
+      prize: "₹5,00,000+ Pool",
+      teamSize: "2–4 Members",
+      date: "2027-01-29",
+      deadline: "2027-01-15",
+      eligibility: "Open to all IIITG students",
+      desc: "Annual techno-management festival inviting IIITG coding, robotics, and product teams to compete across North-East India."
+    },
+    {
+      id: "ex-2",
+      host: "IIM Shillong",
+      eventName: "Khlurthma — National Case & Product Challenge",
+      category: "Case Comp",
+      mode: "Hybrid",
+      prize: "₹1,80,000 Pool",
+      teamSize: "2–3 Members",
+      date: "2027-02-06",
+      deadline: "2027-01-18",
+      eligibility: "UG & PG (All Branches)",
+      desc: "Business strategy, product teardown, and tech consulting case competition. Great exposure to product management roles."
+    },
+    {
+      id: "ex-3",
+      host: "IIT Bombay",
+      eventName: "Techfest — CoDecode & AI Challenge",
+      category: "Tech Fest",
+      mode: "Online + Finals",
+      prize: "₹4,00,000 Pool",
+      teamSize: "1–3 Members",
+      date: "2027-02-14",
+      deadline: "2027-01-22",
+      eligibility: "Open to all College IDs",
+      desc: "Flagship competitive programming and applied AI problem statements with travel grants for shortlisted finalists."
+    },
+    {
+      id: "ex-4",
+      host: "IIM Calcutta",
+      eventName: "Intaglio — Tech-Fin Analytics Conclave",
+      category: "Case Comp",
+      mode: "Online",
+      prize: "₹1,20,000 Pool",
+      teamSize: "2–4 Members",
+      date: "2027-01-24",
+      deadline: "2027-01-11",
+      eligibility: "Open to B.Tech / M.Tech",
+      desc: "Data analytics and fintech product pitch inviting engineering teams from IIITs, NITs, and IITs."
+    },
+    {
+      id: "ex-5",
+      host: "NIT Silchar",
+      eventName: "Tecnoesis — East India Code & Robotics Meet",
+      category: "Hackathon",
+      mode: "In-Person",
+      prize: "₹2,50,000 Pool",
+      teamSize: "2–4 Members",
+      date: "2027-02-20",
+      deadline: "2027-02-01",
+      eligibility: "Open to NE Institutes",
+      desc: "36-hour hackathon, line-follower track, and algorithmic coding marathon inviting IIITG contingencies."
+    },
+    {
+      id: "ex-6",
+      host: "IIT Delhi",
+      eventName: "Tryst — Systems & Open Source Sprint",
+      category: "Workshop",
+      mode: "Online",
+      prize: "Certificates + Swag",
+      teamSize: "Solo / Pair",
+      date: "2027-03-04",
+      deadline: "2027-02-18",
+      eligibility: "1st–4th Yr Students",
+      desc: "Virtual weekend sprint on Linux, Git workflows, Docker, and cloud deployment open to beginners."
+    }
   ]
 };
