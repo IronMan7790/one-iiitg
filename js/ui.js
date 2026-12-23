@@ -86,9 +86,7 @@ window.OneIIITG = window.OneIIITG || {};
     el.className = "toast";
     el.textContent = message;
     region.appendChild(el);
-    setTimeout(() => {
-      el.remove();
-    }, 2600);
+    setTimeout(() => el.remove(), Math.max(2600, message.length * 60));
   }
 
   // Modal helper
@@ -99,31 +97,133 @@ window.OneIIITG = window.OneIIITG || {};
   const modalFooter = document.getElementById("modal-footer");
   const modalCloseBtn = document.getElementById("modal-close");
 
+  let returnFocusTo = null;
+
   function closeModal() {
-    if (modalBackdrop) modalBackdrop.hidden = true;
+    if (!modalBackdrop || modalBackdrop.hidden) return;
+    modalBackdrop.hidden = true;
+    if (returnFocusTo && returnFocusTo.isConnected) returnFocusTo.focus();
+    returnFocusTo = null;
   }
 
   function openModal({ eyebrow = "", title = "", body = "", footer = "" }) {
     if (!modalBackdrop) return;
+    if (modalBackdrop.hidden) returnFocusTo = document.activeElement;
     modalEyebrow.textContent = eyebrow;
     modalTitle.textContent = title;
     modalBody.innerHTML = body;
-    if (footer) {
-      modalFooter.innerHTML = footer;
-      modalFooter.hidden = false;
-    } else {
-      modalFooter.innerHTML = "";
-      modalFooter.hidden = true;
-    }
+    modalFooter.innerHTML = footer;
+    modalFooter.hidden = !footer;
     modalBackdrop.hidden = false;
-    modalCloseBtn.focus();
+    modalBody.scrollTop = 0;
+    (modalBody.querySelector("input:not([type=file]), select, textarea") || modalCloseBtn).focus();
   }
 
   if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeModal);
   if (modalBackdrop) {
-    modalBackdrop.addEventListener("click", (e) => {
+    modalBackdrop.addEventListener("mousedown", (e) => {
       if (e.target === modalBackdrop) closeModal();
     });
+    modalBackdrop.addEventListener("submit", (e) => e.preventDefault());
+    modalBackdrop.addEventListener("keydown", (e) => {
+      // Enter in a text box presses the main button
+      if (e.key === "Enter" && e.target.matches("input:not([type=file]):not([type=checkbox])")) {
+        const primary = modalFooter.querySelector("button.btn-primary");
+        if (primary) {
+          e.preventDefault();
+          primary.click();
+        }
+      }
+      // Keep Tab inside the dialog
+      if (e.key === "Tab") {
+        const items = [...modalBackdrop.querySelectorAll("a[href], button, input, select, textarea")].filter((el) => !el.disabled && el.offsetParent);
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
+
+  function confirmModal({ title, text, action, onConfirm }) {
+    openModal({
+      title,
+      body: `<p>${esc(text)}</p>`,
+      footer: `<button type="button" class="btn" id="cf-no">Cancel</button><button type="button" class="btn btn-primary" id="cf-yes">${esc(action)}</button>`
+    });
+    document.getElementById("cf-no").onclick = closeModal;
+    document.getElementById("cf-yes").onclick = () => {
+      closeModal();
+      onConfirm();
+    };
+    document.getElementById("cf-no").focus();
+  }
+
+  function copyText(text) {
+    const done = () => toast(`Copied: ${text}`);
+    const fallback = () => {
+      const el = document.createElement("textarea");
+      el.value = text;
+      document.body.appendChild(el);
+      el.select();
+      const ok = document.execCommand("copy");
+      el.remove();
+      if (ok) done();
+      else toast(text);
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+
+  function contactModal({ title, name, contact, about }) {
+    const isEmail = /^[^\s@]+@[^\s@]+$/.test(contact);
+    openModal({
+      eyebrow: "Contact",
+      title,
+      body: `<div class="kv-list">
+          <div class="kv-row"><span class="kv-key">Name</span><span class="kv-val">${esc(name)}</span></div>
+          <div class="kv-row"><span class="kv-key">Reach at</span><span class="kv-val">${esc(contact)}</span></div>
+        </div>
+        <p class="text-sm muted">Sample contact. Messages to this address go nowhere.</p>`,
+      footer: `<button type="button" class="btn" id="ct-copy">Copy contact</button>
+        ${isEmail ? `<a class="btn btn-primary" href="mailto:${encodeURIComponent(contact)}?subject=${encodeURIComponent("OneIIITG: " + about)}">Write email</a>` : ""}`
+    });
+    document.getElementById("ct-copy").onclick = () => copyText(contact);
+  }
+
+  function download(filename, text, type = "text/plain") {
+    const url = URL.createObjectURL(new Blob([text], { type: `${type};charset=utf-8` }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  // Views redraw by replacing HTML. This puts keyboard focus (and the text cursor) back.
+  function keepFocus(root, redraw) {
+    const el = document.activeElement;
+    let selector = null;
+    let caret = null;
+    if (el && root.contains(el)) {
+      const data = [...el.attributes].filter((a) => a.name.startsWith("data-"));
+      if (el.id) selector = "#" + CSS.escape(el.id);
+      else if (data.length) selector = data.map((a) => `[${a.name}="${CSS.escape(a.value)}"]`).join("");
+      if (el.matches("input[type=search], input[type=text]")) caret = el.selectionStart;
+    }
+    redraw();
+    const next = selector && root.querySelector(selector);
+    if (next) {
+      next.focus({ preventScroll: true });
+      if (caret !== null) next.setSelectionRange(caret, caret);
+    }
   }
 
   // Visual cover presets for seeded items & events (zero broken external links!)
@@ -328,6 +428,11 @@ window.OneIIITG = window.OneIIITG || {};
     toast,
     openModal,
     closeModal,
+    confirmModal,
+    contactModal,
+    copyText,
+    download,
+    keepFocus,
     mediaCardHtml,
     mediaThumbHtml,
     openLightbox,

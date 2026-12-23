@@ -12,10 +12,18 @@ window.OneIIITG.views = window.OneIIITG.views || {};
   const store = window.OneIIITG.store;
   const ui = window.OneIIITG.ui;
 
-  function studentBranchCode(branchStr) {
-    const b = String(branchStr || "").toUpperCase();
-    if (b.includes("ECE") || b.includes("ELECTRONICS")) return "ECE";
-    return "CSE";
+  const plan = window.OneIIITG.plan;
+
+  // Every reason the student cannot apply. Empty list = eligible.
+  function whyNotEligible(d) {
+    const { branch } = store.get().plan;
+    const year = (String(d.batch).match(/\d{4}/) || [])[0];
+    const reasons = [];
+    if (year && Number(year) !== store.gradYear()) reasons.push(`Only for the ${year} batch`);
+    if (!d.branches.includes(branch)) reasons.push(`Not open to ${branch}`);
+    if (store.currentCgpa() < Number(d.minCgpa)) reasons.push(`Needs ${Number(d.minCgpa).toFixed(1)} CGPA`);
+    if (d.deadline < plan.todayIso()) reasons.push("Deadline has passed");
+    return reasons;
   }
 
   /* ---------------------------------------------------------
@@ -49,7 +57,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
             </div>
             <div class="field">
               <label for="pl-dl">Deadline</label>
-              <input class="input" type="date" id="pl-dl" value="2027-01-20" />
+              <input class="input" type="date" id="pl-dl" value="${plan.addDays(plan.todayIso(), 30)}" />
             </div>
             <div class="field">
               <label for="pl-br">Branches</label>
@@ -83,18 +91,19 @@ window.OneIIITG.views = window.OneIIITG.views || {};
           ui.toast("Enter company and role.");
           return;
         }
-        store.addPlacement({
+        const ok = store.addPlacement({
           company,
           role,
           ctc: document.getElementById("pl-ctc").value.trim() || "TBD",
           minCgpa: Number(document.getElementById("pl-cg").value) || 0,
-          deadline: document.getElementById("pl-dl").value || "2027-01-20",
+          deadline: document.getElementById("pl-dl").value || plan.addDays(plan.todayIso(), 28),
           branches: document.getElementById("pl-br").value.split(","),
           location: document.getElementById("pl-loc").value.trim() || "India",
           batch: "2027 Passing Out",
           mode: "On-Campus",
           desc: document.getElementById("pl-desc").value.trim() || "Posted locally for demo preview."
         });
+        if (!ok) return;
         ui.closeModal();
         ui.toast("Placement drive added.");
         draw();
@@ -104,12 +113,12 @@ window.OneIIITG.views = window.OneIIITG.views || {};
     function draw() {
       const state = store.get();
       const myCgpa = store.currentCgpa();
-      const myBranch = studentBranchCode(state.profile.branch);
+      const myBranch = state.plan.branch;
       const drives = store.allPlacements().map((d) => ({
         ...d,
-        eligible: myCgpa >= Number(d.minCgpa) && d.branches.includes(myBranch),
+        reasons: whyNotEligible(d),
         applied: state.appliedPlacements.includes(d.id)
-      }));
+      })).map((d) => ({ ...d, eligible: !d.reasons.length }));
 
       const q = query.trim().toLowerCase();
       const filtered = drives.filter((d) => {
@@ -124,7 +133,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
           <div class="page-head-left">
             <span class="mono-label">Career / Placements Info</span>
             <h1 class="page-title">Placements Board</h1>
-            <p class="page-desc">Auto-checked against your profile: <strong>${myBranch}</strong> · <strong>${myCgpa.toFixed(2)} CGPA</strong> (sample drives for demo preview).</p>
+            <p class="page-desc">Auto-checked against your profile: <strong>${myBranch}</strong> · <strong>${myCgpa.toFixed(2)} CGPA</strong> · <strong>${store.gradYear()} batch</strong>. Change your semester in <a class="inline-link" href="#/profile">your profile</a> to see other results.</p>
           </div>
           <div class="page-actions">
             <button type="button" class="btn btn-primary" id="pl-add-btn">+ Post Drive</button>
@@ -161,6 +170,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
                         <h2 class="sp-item-title" style="margin-top:2px;">${ui.esc(d.role)}</h2>
                       </div>
                       <p class="sp-item-desc">${ui.esc(d.desc)}</p>
+                      ${d.reasons.length ? `<p class="text-xs" style="color:var(--danger);">${ui.esc(d.reasons.join(" · "))}</p>` : ""}
                       <div class="sp-item-meta">
                         <span>Branches: <strong>${ui.esc(d.branches.join(", "))}</strong></span>
                         <span>Min CGPA: <strong>${Number(d.minCgpa).toFixed(1)}</strong></span>
@@ -249,7 +259,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
             </div>
             <div class="field">
               <label for="in-dl">Deadline</label>
-              <input class="input" type="date" id="in-dl" value="2027-01-30" />
+              <input class="input" type="date" id="in-dl" value="${plan.addDays(plan.todayIso(), 30)}" />
             </div>
             <div class="field">
               <label for="in-dur">Duration</label>
@@ -279,17 +289,18 @@ window.OneIIITG.views = window.OneIIITG.views || {};
           ui.toast("Enter organization and role.");
           return;
         }
-        store.addInternship({
+        const ok = store.addInternship({
           org,
           role,
           type: document.getElementById("in-type").value,
           stipend: document.getElementById("in-stipend").value.trim() || "Unpaid / Cert",
-          deadline: document.getElementById("in-dl").value || "2027-01-30",
+          deadline: document.getElementById("in-dl").value || plan.addDays(plan.todayIso(), 30),
           duration: document.getElementById("in-dur").value.trim() || "Summer",
           eligibility: document.getElementById("in-elig").value.trim() || "All UG",
           location: "India / Remote",
           desc: document.getElementById("in-desc").value.trim() || "Shared via OneIIITG Internship Board."
         });
+        if (!ok) return;
         ui.closeModal();
         ui.toast("Internship added locally.");
         draw();
@@ -463,7 +474,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
             </div>
             <div class="field">
               <label for="ex-dl">Reg. Deadline</label>
-              <input class="input" type="date" id="ex-dl" value="2027-02-01" />
+              <input class="input" type="date" id="ex-dl" value="${plan.addDays(plan.todayIso(), 30)}" />
             </div>
             <div class="field span-2">
               <label for="ex-desc">Details</label>
@@ -488,19 +499,20 @@ window.OneIIITG.views = window.OneIIITG.views || {};
           ui.toast("Enter host institute and event name.");
           return;
         }
-        store.addExternalEvent({
+        const ok = store.addExternalEvent({
           host,
           eventName,
           category: document.getElementById("ex-cat").value,
           prize: document.getElementById("ex-prize").value.trim() || "Certificates",
           mode: document.getElementById("ex-mode").value,
           teamSize: document.getElementById("ex-team").value.trim() || "Open",
-          deadline: document.getElementById("ex-dl").value || "2027-02-01",
-          date: document.getElementById("ex-dl").value || "2027-02-01",
+          deadline: document.getElementById("ex-dl").value || plan.addDays(plan.todayIso(), 30),
+          date: document.getElementById("ex-dl").value || plan.addDays(plan.todayIso(), 30),
           eligibility: "Open to IIITG students",
           image: pickedImage,
           desc: document.getElementById("ex-desc").value.trim() || "External invite submitted via OneIIITG."
         });
+        if (!ok) return;
         ui.closeModal();
         ui.toast("External event invite published.");
         draw();

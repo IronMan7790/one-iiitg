@@ -1,19 +1,27 @@
-# OneIIITG — Architecture Notes
+# How OneIIITG works
 
-A quick map of how the app works, written to stay easy to read when modifying the project manually or handing it to another AI tool (like Claude Code).
+- **No build step.** Scripts load in order from `index.html` and share one global, `window.OneIIITG`. This lets the page run by double-clicking it.
+- **Pages are hash routes** (`#/library?code=CS102`). `js/app.js` calls `OneIIITG.views[route](element, params)`.
+- **Data flow:** sample data + `localStorage` → `store` → a view draws HTML → clicks call `store` methods → the view redraws.
 
-## Core Design Choices
-- **No build step / no ES modules:** All scripts attach to a single global namespace (`window.OneIIITG`) in strict load order inside `index.html`. This avoids browser CORS errors when opening `index.html` directly over `file://`.
-- **Hash-based routing (`#/route?param=value`):** Handled in `js/app.js`. Every route maps to a function on `window.OneIIITG.views[route](rootEl, params)`.
-- **Single source of data (`js/data.js`):** Updating departments, clubs, courses, timetable slots, notices, or events only requires editing `window.OneIIITG.DATA`.
-- **Client-side persistence (`js/store.js`):** Wraps `localStorage` under key `oneiiitg_state_v1`. Any mutation calls registered subscribers so header badges and the top ribbon stay in sync automatically.
-- **XSS-safe rendering:** All dynamic text rendered via template literals passes through `window.OneIIITG.ui.esc()`.
+| File | Job |
+|---|---|
+| `js/data.js`, `js/campus-data.js` | All sample data |
+| `js/planner.js` | Dates, timetable, attendance, CGPA, mess times, calendar files. No page access, covered by `tests/` |
+| `js/exams.js` | Exam dates, seating, sample papers and dummy marks. Also covered by `tests/` |
+| `js/store.js` | Saved state, under the key `oneiiitg_state_v2` |
+| `js/ui.js` | Escaping, dialogs, messages, image upload, downloads |
+| `js/app.js` | Router, sidebar, phone navigation, quick search |
+| `js/views/*.js` | One file per page or pair of pages |
 
-## Data Flow
-`DATA (js/data.js)` + `localStorage (js/store.js)` → `views/*.js` render HTML strings into `#app` → DOM event listeners call `store.*` mutations → view redraws + subscribers update nav/ribbon.
+## Rules worth keeping
+- Pass every piece of user text through `ui.esc()` before putting it in HTML.
+- `store.add…()` returns `false` when browser storage is full. Check it before saying "posted".
+- Use `plan.todayIso()` for dates. `toISOString()` gives the wrong day in India before 5:30 AM.
+- Redraw with `ui.keepFocus(root, draw)` so keyboard users keep their place.
+- Write dates inside sample text as `{{2026-12-28}}` so they move with the rest.
 
-## Adding a New Page / Module
-1. Add any seed data to `js/data.js`.
-2. Create `js/views/<name>.js` and register `window.OneIIITG.views.<name> = renderFn`.
-3. Include the `<script src="js/views/<name>.js"></script>` tag in `index.html` before `js/app.js`.
-4. Add a nav entry to `PUBLIC_NAV` or `STUDENT_NAV` (and the `Ctrl+K` corpus) inside `js/app.js`.
+## Add a page
+1. Create `js/views/name.js` and set `OneIIITG.views.name = (root, params) => { … }`.
+2. Add its `<script>` to `index.html` before `js/app.js`.
+3. Add it to `SIDEBAR_GROUPS` in `js/app.js`. Search picks it up automatically.

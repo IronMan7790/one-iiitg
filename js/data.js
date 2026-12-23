@@ -63,14 +63,14 @@ window.OneIIITG.DATA = {
   ],
 
   faculty: [
-    { name: "Dr. A. Sharma (Sample)", dept: "CSE", role: "Associate Professor", area: "Algorithms & Graph Theory", office: "AB-312", email: "a.sharma@iiitg.ac.in" },
-    { name: "Dr. P. Das (Sample)", dept: "CSE", role: "Assistant Professor", area: "Machine Learning & NLP", office: "AB-318", email: "p.das@iiitg.ac.in" },
-    { name: "Dr. R. Barman (Sample)", dept: "CSE", role: "Assistant Professor", area: "Operating Systems & Security", office: "AB-305", email: "r.barman@iiitg.ac.in" },
-    { name: "Dr. S. Kalita (Sample)", dept: "ECE", role: "Associate Professor", area: "VLSI & Low-Power Circuits", office: "AB-214", email: "s.kalita@iiitg.ac.in" },
-    { name: "Dr. M. Gogoi (Sample)", dept: "ECE", role: "Assistant Professor", area: "Wireless & 6G Communications", office: "AB-220", email: "m.gogoi@iiitg.ac.in" },
-    { name: "Dr. N. Borah (Sample)", dept: "MAT", role: "Associate Professor", area: "Linear Algebra & Optimization", office: "AB-119", email: "n.borah@iiitg.ac.in" },
-    { name: "Dr. K. Saikia (Sample)", dept: "MAT", role: "Assistant Professor", area: "Probability & Stochastic Processes", office: "AB-122", email: "k.saikia@iiitg.ac.in" },
-    { name: "Dr. T. Roy (Sample)", dept: "HSS", role: "Assistant Professor", area: "Development Economics & Policy", office: "AB-106", email: "t.roy@iiitg.ac.in" }
+    { name: "Dr. A. Sharma (Sample)", dept: "CSE", role: "Associate Professor", area: "Algorithms & Graph Theory", office: "AB-312", email: "a.sharma@example.com" },
+    { name: "Dr. P. Das (Sample)", dept: "CSE", role: "Assistant Professor", area: "Machine Learning & NLP", office: "AB-318", email: "p.das@example.com" },
+    { name: "Dr. R. Barman (Sample)", dept: "CSE", role: "Assistant Professor", area: "Operating Systems & Security", office: "AB-305", email: "r.barman@example.com" },
+    { name: "Dr. S. Kalita (Sample)", dept: "ECE", role: "Associate Professor", area: "VLSI & Low-Power Circuits", office: "AB-214", email: "s.kalita@example.com" },
+    { name: "Dr. M. Gogoi (Sample)", dept: "ECE", role: "Assistant Professor", area: "Wireless & 6G Communications", office: "AB-220", email: "m.gogoi@example.com" },
+    { name: "Dr. N. Borah (Sample)", dept: "MAT", role: "Associate Professor", area: "Linear Algebra & Optimization", office: "AB-119", email: "n.borah@example.com" },
+    { name: "Dr. K. Saikia (Sample)", dept: "MAT", role: "Assistant Professor", area: "Probability & Stochastic Processes", office: "AB-122", email: "k.saikia@example.com" },
+    { name: "Dr. T. Roy (Sample)", dept: "HSS", role: "Assistant Professor", area: "Development Economics & Policy", office: "AB-106", email: "t.roy@example.com" }
   ],
 
   admissions: [
@@ -156,88 +156,13 @@ window.OneIIITG.DATA = {
     program: "B.Tech",
     semester: "Semester II · Winter 2027",
     batch: "2026–2030",
-    email: "aarav.kalita@iiitg.ac.in",
+    email: "aarav.kalita@example.com",
     hostel: "Boys Hostel · Block B · Room 214",
     advisor: "Dr. A. Sharma (Sample)",
     priorCredits: 22,
     priorCgpa: 8.64,
     totalDegreeCredits: 160
   },
-
-  courses: [
-    {
-      code: "CS102",
-      name: "Data Structures",
-      credits: 4,
-      type: "Core",
-      instructor: "Dr. A. Sharma",
-      room: "LT-1",
-      attended: 22,
-      total: 25,
-      defaultGrade: "AA",
-      resources: ["Stacks & Queues Notes (PDF)", "Trees & Graphs PYQs (2024–25)", "Lab Assignment Set 1–6"]
-    },
-    {
-      code: "CS112",
-      name: "Data Structures Lab",
-      credits: 2,
-      type: "Lab",
-      instructor: "Dr. A. Sharma + TAs",
-      room: "CL-2",
-      attended: 9,
-      total: 10,
-      defaultGrade: "AA",
-      resources: ["C/C++ Starter Templates", "Linked List Practice Sheet"]
-    },
-    {
-      code: "EC102",
-      name: "Digital Design",
-      credits: 4,
-      type: "Core",
-      instructor: "Dr. S. Kalita",
-      room: "LT-2",
-      attended: 17,
-      total: 24,
-      defaultGrade: "AB",
-      resources: ["K-Map Simplification Cheat Sheet", "Mid-Sem PYQ Archive", "Flip-Flops & FSM Deck"]
-    },
-    {
-      code: "MA102",
-      name: "Linear Algebra & Differential Eq.",
-      credits: 4,
-      type: "Core",
-      instructor: "Dr. N. Borah",
-      room: "LT-1",
-      attended: 19,
-      total: 26,
-      defaultGrade: "BB",
-      resources: ["Eigenvalues Worked Examples", "Tutorial Sheets 1–5"]
-    },
-    {
-      code: "CS104",
-      name: "Discrete Mathematics",
-      credits: 3,
-      type: "Core",
-      instructor: "Dr. P. Das",
-      room: "CR-204",
-      attended: 16,
-      total: 18,
-      defaultGrade: "AB",
-      resources: ["Logic & Proofs Handbook", "Combinatorics Problem Set"]
-    },
-    {
-      code: "HS102",
-      name: "Principles of Economics",
-      credits: 3,
-      type: "HSS",
-      instructor: "Dr. T. Roy",
-      room: "CR-102",
-      attended: 11,
-      total: 15,
-      defaultGrade: "AB",
-      resources: ["Microeconomics Slides", "Short Case Readings"]
-    }
-  ],
 
   gradePoints: {
     AA: 10,
@@ -250,53 +175,15 @@ window.OneIIITG.DATA = {
     FF: 0
   },
 
-  timetable: {
-    days: ["Mon", "Tue", "Wed", "Thu", "Fri"],
-    slots: [
-      {
-        time: "09:00–10:00",
-        Mon: { code: "CS102", name: "Data Structures", room: "LT-1", kind: "lec" },
-        Tue: { code: "MA102", name: "Linear Algebra", room: "LT-1", kind: "lec" },
-        Wed: { code: "EC102", name: "Digital Design", room: "LT-2", kind: "lec" },
-        Thu: { code: "CS102", name: "Data Structures", room: "LT-1", kind: "lec" },
-        Fri: { code: "CS104", name: "Discrete Math", room: "CR-204", kind: "lec" }
-      },
-      {
-        time: "10:00–11:00",
-        Mon: { code: "EC102", name: "Digital Design", room: "LT-2", kind: "lec" },
-        Tue: { code: "CS104", name: "Discrete Math", room: "CR-204", kind: "lec" },
-        Wed: { code: "MA102", name: "Linear Algebra", room: "LT-1", kind: "lec" },
-        Thu: { code: "HS102", name: "Economics", room: "CR-102", kind: "lec" },
-        Fri: { code: "EC102", name: "Digital Design", room: "LT-2", kind: "lec" }
-      },
-      {
-        time: "11:15–12:15",
-        Mon: { code: "MA102", name: "Linear Algebra", room: "LT-1", kind: "lec" },
-        Tue: { code: "HS102", name: "Economics", room: "CR-102", kind: "lec" },
-        Wed: { code: "CS102", name: "Data Structures", room: "LT-1", kind: "lec" },
-        Thu: { code: "MA102", name: "MA102 Tutorial", room: "CR-202", kind: "tut" },
-        Fri: { code: "HS102", name: "Economics", room: "CR-102", kind: "lec" }
-      },
-      {
-        time: "14:00–16:00",
-        Mon: { code: "CS112", name: "Data Structures Lab", room: "CL-2", kind: "lab" },
-        Tue: null,
-        Wed: { code: "CS104", name: "CS104 Problem Session", room: "CR-204", kind: "tut" },
-        Thu: null,
-        Fri: { code: "EC102", name: "Digital Logic Practice", room: "ECE Lab", kind: "lab" }
-      }
-    ]
-  },
-
   notices: [
     {
       id: "n-1",
       date: "2026-12-20",
       category: "Urgent",
       source: "Academic Section",
-      title: "Winter 2027 Course Registration Window Closes on Dec 28",
+      title: "Winter 2027 Course Registration Window Closes on {{2026-12-28}}",
       pinned: true,
-      body: "All B.Tech, M.Tech, and Ph.D. students are requested to verify their Monsoon 2026 backlog status and submit Winter 2027 elective preferences before 11:59 PM on December 28, 2026. Late requests require approval from the Faculty Advisor and Head of Department.",
+      body: "All B.Tech, M.Tech, and Ph.D. students are requested to verify their Monsoon 2026 backlog status and submit Winter 2027 elective preferences before 11:59 PM on {{2026-12-28}}. Late requests require approval from the Faculty Advisor and Head of Department.",
       attachments: ["Winter_2027_Course_List_Demo.pdf", "Registration_Checklist.pdf"]
     },
     {
@@ -314,9 +201,9 @@ window.OneIIITG.DATA = {
       date: "2026-12-18",
       category: "Academic",
       source: "CSE Department",
-      title: "CS102 Data Structures Orientation & Lab Group Allocation",
+      title: "CS112 Data Structures Lab: Group List Updated",
       pinned: false,
-      body: "Group A and Group B assignments for CS112 Data Structures Lab are finalized. Lab sessions begin in the first teaching week of January at Computing Lab 2 (CL-2). Please bring your institute ID card.",
+      body: "The final list for lab groups G11 to G15 is out. Check your group before the next session at Computing Lab 2 (CL-2). Please bring your institute ID card.",
       attachments: ["CS112_Lab_Groups_Demo.csv"]
     },
     {
@@ -334,10 +221,10 @@ window.OneIIITG.DATA = {
       date: "2026-12-14",
       category: "Exam",
       source: "Controller of Exams",
-      title: "Tentative Academic Calendar: Mid-Sem & End-Sem Dates (Winter 2027)",
+      title: "Tentative End-Semester Examination Dates",
       pinned: false,
-      body: "Tentative evaluation slots for Winter 2027 are published for student planning: Mid-Semester Examinations from Feb 22–26, 2027 and End-Semester Examinations from Apr 26–May 5, 2027. Subject to Senate confirmation.",
-      attachments: ["Winter_2027_Calendar_Tentative.pdf"]
+      body: "End-Semester Examinations are planned from {{2027-01-20}} to {{2027-02-05}}. Seating for each paper comes out 5 days before the exam on the Exams & Marks page. Dates are subject to Senate confirmation.",
+      attachments: ["End_Sem_Dates_Tentative.pdf"]
     },
     {
       id: "n-6",
@@ -395,18 +282,18 @@ window.OneIIITG.DATA = {
 
   events: [
     { id: "e-1", date: "2026-12-20", time: "18:00", title: "OneIIITG Concept Review & Open Feedback", category: "Technical", organizer: "Programming Club", clubId: "c-prog", venue: "LT-1", rsvpBase: 42, desc: "Open meetup to collect student pain points on the existing IIITG website and prioritize v1 portal modules." },
-    { id: "e-2", date: "2026-12-22", time: "17:30", title: "Web Dev Zero-to-Live Workshop (HTML/CSS/JS)", category: "Technical", organizer: "Google Developer Student Club", clubId: "c-gdsc", venue: "CL-2", rsvpBase: 86, desc: "Beginner session covering layout systems, responsive design, and deploying your first static site on GitHub Pages." },
+    { id: "e-2", date: "2026-12-23", time: "17:30", title: "Web Dev Zero-to-Live Workshop (HTML/CSS/JS)", category: "Technical", organizer: "Google Developer Student Club", clubId: "c-gdsc", venue: "CL-2", rsvpBase: 86, desc: "Beginner session covering layout systems, responsive design, and deploying your first static site on GitHub Pages." },
     { id: "e-3", date: "2026-12-24", time: "19:00", title: "Winter Acoustic Night", category: "Cultural", organizer: "Tarang", clubId: "c-tarang", venue: "Open Air Stage", rsvpBase: 118, desc: "Unplugged evening featuring freshman ensembles, solo vocals, and open jam slots." },
     { id: "e-4", date: "2026-12-26", time: "16:00", title: "Inter-Batch Rapid Chess Knockout", category: "Sports", organizer: "Sports Board", clubId: "c-sport", venue: "Activity Hall", rsvpBase: 54, desc: "10+0 Swiss rounds followed by knockout finals. Open to all B.Tech, M.Tech, and Ph.D. students." },
     { id: "e-5", date: "2026-12-28", time: "23:59", title: "Winter 2027 Course Registration Deadline", category: "Academic", organizer: "Academic Section", clubId: null, venue: "Online Portal", rsvpBase: 0, desc: "Final deadline to confirm your Winter 2027 courses and elective choices before late penalties apply." },
     { id: "e-6", date: "2026-12-30", time: "18:30", title: "Campus Cleanliness & Winter Donation Drive", category: "Welfare", organizer: "Eco & Outreach Club", clubId: "c-eco", venue: "Academic Block Lawn", rsvpBase: 39, desc: "Volunteer drive ahead of the New Year collecting warm clothes and books for local outreach partners." },
-    { id: "e-7", date: "2027-01-04", time: "09:00", title: "Winter 2027 Classes Commence", category: "Academic", organizer: "Academic Section", clubId: null, venue: "All Lecture Halls", rsvpBase: 0, desc: "First instructional day for the Winter 2027 semester. Attendance tracking begins from Lecture 1." },
+    { id: "e-7", date: "2027-01-04", time: "09:00", title: "Classes Resume After the New Year Break", category: "Academic", organizer: "Academic Section", clubId: null, venue: "All Lecture Halls", rsvpBase: 0, desc: "Regular timetable from the first lecture." },
     { id: "e-8", date: "2027-01-08", time: "18:00", title: "Bi-Weekly CodeSprint #14", category: "Technical", organizer: "Programming Club", clubId: "c-prog", venue: "CL-1 & Online", rsvpBase: 103, desc: "2-hour Div 2/3 style contest with editorial walkthrough immediately afterward." },
     { id: "e-9", date: "2027-01-12", time: "19:30", title: "Midnight Indie Film Screening", category: "Cultural", organizer: "BioSkopien", clubId: "c-bio", venue: "LT-1", rsvpBase: 74, desc: "Curated screening followed by a 20-minute cinematography & storytelling discussion." },
     { id: "e-10", date: "2027-01-16", time: "15:00", title: "Intro to Transformers & Paper Reading #1", category: "Technical", organizer: "Mavericks", clubId: "c-mav", venue: "CR-204", rsvpBase: 61, desc: "Gentle visual walkthrough of attention mechanisms for first- and second-year students." },
     { id: "e-11", date: "2027-01-23", time: "10:00", title: "Robotics Hardware Bootcamp (Arduino/ESP32)", category: "Technical", organizer: "TechnoCrats", clubId: "c-robo", venue: "Makers Lab", rsvpBase: 48, desc: "Sensor interfacing and mini-bot assembly session with shared lab kits provided." },
     { id: "e-12", date: "2027-02-12", time: "10:00", title: "Yuvaan 2027 — Opening Ceremony (Demo Date)", category: "Fest", organizer: "Students' Gymkhana Council", clubId: null, venue: "Main Campus Ground", rsvpBase: 320, desc: "Placeholder kickoff for IIITG's flagship techno-cultural and sports festival." },
-    { id: "e-13", date: "2027-02-22", time: "09:30", title: "Mid-Semester Examinations Begin (Tentative)", category: "Exam", organizer: "Controller of Exams", clubId: null, venue: "LT-1, LT-2, CR Blocks", rsvpBase: 0, desc: "Sample mid-semester exam start date based on the tentative Winter 2027 academic calendar." }
+    { id: "e-13", date: "2027-01-20", time: "09:00", title: "End-Semester Examinations Begin (Tentative)", category: "Exam", organizer: "Controller of Exams", clubId: null, venue: "LT-1, LT-2, CR Blocks", rsvpBase: 0, desc: "See the Exams & Marks page for each subject's date and seating." }
   ],
 
   /* ---------------------------------------------------------
@@ -421,7 +308,7 @@ window.OneIIITG.DATA = {
       condition: "Good",
       seller: "Rohan Verma (3rd Yr CSE)",
       hostel: "Boys Hostel A",
-      contact: "rohan.verma@iiitg.ac.in",
+      contact: "rohan.verma@example.com",
       date: "2026-12-21",
       sold: false,
       desc: "Lightly used for 2 semesters. Comes with mudguards, lock, and bell. Perfect for Bongora campus & airport road rides."
@@ -434,20 +321,21 @@ window.OneIIITG.DATA = {
       condition: "Like New",
       seller: "Ananya Das (2nd Yr ECE)",
       hostel: "Girls Hostel",
-      contact: "ananya.das@iiitg.ac.in",
+      contact: "ananya.das@example.com",
       date: "2026-12-20",
       sold: false,
       desc: "Original scientific calculator allowed in all mid-sem and end-sem exams. Barely used, cover included."
     },
     {
       id: "m-3",
+      isMine: true,
       title: "CLRS Introduction to Algorithms (3rd Ed.)",
       category: "Books & Study",
       price: 600,
       condition: "Good",
-      seller: "Siddharth Bora (4th Yr CSE)",
+      seller: "Aarav Kalita",
       hostel: "Boys Hostel B",
-      contact: "siddharth.bora@iiitg.ac.in",
+      contact: "aarav.kalita@example.com",
       date: "2026-12-19",
       sold: false,
       desc: "Clean pages, minimal pencil markings. Essential for CS102/CS201 and placement prep."
@@ -460,7 +348,7 @@ window.OneIIITG.DATA = {
       condition: "Used",
       seller: "Kunal Raj (4th Yr ECE)",
       hostel: "Boys Hostel A",
-      contact: "kunal.raj@iiitg.ac.in",
+      contact: "kunal.raj@example.com",
       date: "2026-12-18",
       sold: false,
       desc: "Works great during Assam summers. Honey-comb pads cleaned last month. Pick up from Block A ground floor."
@@ -473,7 +361,7 @@ window.OneIIITG.DATA = {
       condition: "Good",
       seller: "Meera Nair (3rd Yr CSE)",
       hostel: "Girls Hostel",
-      contact: "meera.nair@iiitg.ac.in",
+      contact: "meera.nair@example.com",
       date: "2026-12-16",
       sold: true,
       desc: "Dual-band router ideal for hostel LAN port setup. Includes power adapter and Cat6 cable."
@@ -486,7 +374,7 @@ window.OneIIITG.DATA = {
       condition: "Good",
       seller: "Priyansh Gupta (4th Yr CSE)",
       hostel: "Boys Hostel B",
-      contact: "priyansh.g@iiitg.ac.in",
+      contact: "priyansh.g@example.com",
       date: "2026-12-14",
       sold: false,
       desc: "Mesh back chair with adjustable height. Selling early ahead of semester internship."
@@ -501,7 +389,7 @@ window.OneIIITG.DATA = {
       location: "LT-1 (Back Row)",
       date: "2026-12-22",
       reporter: "Tanmay S. (1st Yr CSE)",
-      contact: "tanmay.s@iiitg.ac.in",
+      contact: "tanmay.s@example.com",
       resolved: false,
       desc: "Left near the left-side power sockets after the 10 AM Digital Design class. Small scratch near hinge."
     },
@@ -523,79 +411,28 @@ window.OneIIITG.DATA = {
       location: "Hostel Mess Hall",
       date: "2026-12-20",
       reporter: "Mess Committee",
-      contact: "mess.comm@iiitg.ac.in",
+      contact: "mess.comm@example.com",
       resolved: false,
       desc: "Left on Table 4 during dinner. Kept near the mess manager counter."
     },
     {
       id: "lf-4",
+      isMine: true,
       kind: "Lost",
       title: "Spiral Notebook — Discrete Math Notes",
       location: "CR-204",
       date: "2026-12-18",
-      reporter: "Neha P. (1st Yr CSE)",
-      contact: "neha.p@iiitg.ac.in",
+      reporter: "Aarav Kalita",
+      contact: "aarav.kalita@example.com",
       resolved: true,
       desc: "Green cover Classmate notebook containing proofs and tutorial solutions."
     }
   ],
 
-  messMenu: {
-    timings: {
-      Breakfast: "07:30 – 09:30",
-      Lunch: "12:15 – 14:15",
-      Snacks: "17:00 – 18:15",
-      Dinner: "19:30 – 21:30"
-    },
-    days: {
-      Mon: {
-        Breakfast: "Aloo Paratha, Curd, Pickle, Banana, Tea / Coffee",
-        Lunch: "Rice, Dal Tadka, Mix Veg, Roti, Salad, Papad",
-        Snacks: "Samosa, Green Chutney, Tea / Coffee",
-        Dinner: "Jeera Rice, Paneer Butter Masala / Egg Curry, Roti, Gulab Jamun"
-      },
-      Tue: {
-        Breakfast: "Idli, Sambar, Coconut Chutney, Boiled Egg / Sprouts, Tea",
-        Lunch: "Rice, Rajma Masala, Aloo Jeera, Roti, Raita",
-        Snacks: "Maggi / Veg Chowmein, Tea / Coffee",
-        Dinner: "Rice, Yellow Dal Fry, Chicken Curry / Kadhai Paneer, Roti"
-      },
-      Wed: {
-        Breakfast: "Poha, Jalebi, Roasted Peanuts, Milk / Tea",
-        Lunch: "Rice, Dal Makhani, Cabbage Matar, Roti, Curd",
-        Snacks: "Bread Pakora, Ketchup, Tea / Coffee",
-        Dinner: "Fried Rice, Veg Manchurian, Chilli Paneer / Chilli Chicken, Ice Cream"
-      },
-      Thu: {
-        Breakfast: "Poori Sabzi, Banana, Cornflakes, Tea / Coffee",
-        Lunch: "Rice, Chole Masala, Bhindi Fry, Roti, Boondi Raita",
-        Snacks: "Patties / Biscuits, Lemon Tea / Coffee",
-        Dinner: "Rice, Masoor Dal, Seasonal Sabzi, Fish Curry / Malai Kofta, Kheer"
-      },
-      Fri: {
-        Breakfast: "Masala Dosa, Sambar, Chutney, Egg / Fruit, Tea",
-        Lunch: "Rice, Kadhi Pakora, Aloo Gobi, Roti, Fryums",
-        Snacks: "Aloo Tikki Chaat, Tea / Coffee",
-        Dinner: "Veg Pulao / Chicken Biryani, Mirchi Salan, Raita, Rasgulla"
-      },
-      Sat: {
-        Breakfast: "Bread Omelette / Sandwich, Jam, Butter, Tea / Coffee",
-        Lunch: "Khichdi, Aloo Chokha, Papad, Pickle, Curd",
-        Snacks: "Pasta, Cold Drink / Tea",
-        Dinner: "Rice, Dal Fry, Matar Paneer / Egg Bhurji, Roti, Sewai"
-      },
-      Sun: {
-        Breakfast: "Chole Bhature, Lassi / Fruit, Tea / Coffee",
-        Lunch: "Special Veg / Chicken Thali, Pulao, Sweet, Salad",
-        Snacks: "French Fries, Sauce, Coffee",
-        Dinner: "Rice, Dal Tadka, Dum Aloo, Roti, Fruit Custard"
-      }
-    }
-  },
-
   hostelIssues: [
     {
       id: "hi-1",
+      isMine: true,
       title: "Wi-Fi Access Point Dropping Frequently on 2nd Floor",
       category: "Wi-Fi / LAN",
       location: "Boys Hostel B · 2nd Floor",
@@ -636,7 +473,7 @@ window.OneIIITG.DATA = {
       date: "2026-12-15",
       reporter: "Sneha R.",
       upvotes: 5,
-      desc: "Replaced by maintenance electrician on Dec 17."
+      desc: "Replaced by maintenance electrician on {{2026-12-17}}."
     }
   ],
 
@@ -695,7 +532,7 @@ window.OneIIITG.DATA = {
     },
     {
       id: "pl-5",
-      company: "Infosys Specialist Programmer",
+      company: "Infosys (Sample Drive)",
       role: "Specialist Programmer (L1/L2)",
       ctc: "₹9.5 – 16 LPA",
       location: "Pan India",

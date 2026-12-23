@@ -11,6 +11,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
   const D = window.OneIIITG.DATA;
   const store = window.OneIIITG.store;
   const ui = window.OneIIITG.ui;
+  const plan = window.OneIIITG.plan;
 
   const CATS = ["All", "Fest", "Technical", "Cultural", "Sports", "Welfare", "Academic", "Exam"];
 
@@ -22,10 +23,9 @@ window.OneIIITG.views = window.OneIIITG.views || {};
     const today = new Date();
     const todayIso = isoOf(today.getFullYear(), today.getMonth(), today.getDate());
 
-    // Start viewing December 2026 so demo events appear immediately
-    let viewYear = 2026;
-    let viewMonth = 11; // 0-indexed (11 = December)
-    let selectedIso = "2026-12-20";
+    let viewYear = today.getFullYear();
+    let viewMonth = today.getMonth();
+    let selectedIso = todayIso;
     let mode = "month"; // "month" | "agenda"
     let activeCat = "All";
     let onlyRsvp = false;
@@ -36,6 +36,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
         .filter((e) => {
           if (activeCat !== "All" && e.category !== activeCat) return false;
           if (onlyRsvp && !state.rsvps.includes(e.id)) return false;
+          if (mode === "agenda" && e.date < todayIso) return false;
           return true;
         })
         .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
@@ -56,6 +57,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
           <p class="text-sm muted">${ui.esc(ev.desc)}</p>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:8px;border-top:1px solid var(--border-subtle);flex-wrap:wrap;">
             <span class="mono text-xs muted">${ui.esc(ev.organizer)} · ${ui.esc(ev.venue)}</span>
+            <button type="button" class="btn btn-xs" data-ics="${ui.esc(ev.id)}">+ Calendar file</button>
             <button type="button" class="btn btn-xs ${going ? "is-active" : ""}" data-rsvp="${ui.esc(ev.id)}">
               ${going ? "Going ✓" : "RSVP"} ${ev.rsvpBase > 0 || going ? `(${count})` : ""}
             </button>
@@ -118,6 +120,9 @@ window.OneIIITG.views = window.OneIIITG.views || {};
                     <div
                       class="cal-cell ${cell.inMonth ? "" : "is-other"} ${cell.iso === todayIso ? "is-today" : ""} ${cell.iso === selectedIso ? "is-selected" : ""}"
                       data-date="${cell.iso}"
+                      role="button"
+                      tabindex="0"
+                      aria-label="${ui.esc(ui.formatDateFull(cell.iso))}, ${cell.items.length} events"
                     >
                       <span class="cal-day-num">${cell.day}</span>
                       ${cell.items
@@ -233,9 +238,16 @@ window.OneIIITG.views = window.OneIIITG.views || {};
           draw();
         };
         root.querySelectorAll("[data-date]").forEach((cell) => {
-          cell.addEventListener("click", () => {
+          const pick = () => {
             selectedIso = cell.getAttribute("data-date");
-            draw();
+            ui.keepFocus(root, draw);
+          };
+          cell.addEventListener("click", pick);
+          cell.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              pick();
+            }
           });
         });
         const agendaJump = root.querySelector("#switch-to-agenda");
@@ -254,6 +266,15 @@ window.OneIIITG.views = window.OneIIITG.views || {};
           const going = store.toggleRsvp(id);
           ui.toast(going ? `RSVP saved for ${ev.title}` : `RSVP cancelled`);
           draw();
+        });
+      });
+      root.querySelectorAll("[data-ics]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const ev = D.events.find((e) => e.id === btn.getAttribute("data-ics"));
+          const endMin = Math.min(plan.toMin(ev.time) + 90, 1439);
+          const end = `${String(Math.floor(endMin / 60)).padStart(2, "0")}:${String(endMin % 60).padStart(2, "0")}`;
+          ui.download(`${ev.id}.ics`, plan.icsFile([{ uid: ev.id, title: ev.title, place: ev.venue, date: ev.date, start: ev.time, end }]), "text/calendar");
+          ui.toast("Downloaded. Open the file to add it to your calendar.");
         });
       });
       ui.bindMediaZoom(root);
