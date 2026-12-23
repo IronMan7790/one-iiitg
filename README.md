@@ -1,68 +1,51 @@
-# OneIIITG — IIIT Guwahati Campus & Student Portal (Demo v1)
+# OneIIITG: student portal for IIIT Guwahati (demo)
 
-A fast, **Minimal Swiss Utility** redesign concept for **IIIT Guwahati**, combining a clean public institute website with an **IRIS-inspired student portal**—built with **plain HTML, CSS, and JavaScript** (zero build tools).
+A student-built demo that puts the everyday things an IIIT Guwahati student needs in one place: classes, attendance, past papers, mess menu, lost & found, cab sharing and more.
 
-> **Note:** This is an independent student demo concept, not an official IIIT Guwahati website. Sample student records, faculty names, notices, and event dates are stored locally in your browser (`localStorage`).
+> **This is not an official IIIT Guwahati website.** Timetables, papers, people, posts and campus phone numbers are made up. Everything you add is saved only in your own browser, so other people can't see it.
 
-## How to Run
-1. **Instant (no install needed):** Double-click `index.html` in File Explorer to open it in Chrome/Edge.
-   Because scripts use classic ordered loading and hash routing (`#/home`, `#/profile`), it works cleanly over `file://`.
-2. **Optional local server:** If you have Python or VS Code Live Server, you can also serve this folder directly (e.g., `python -m http.server 5500`).
+## Run it
+Double-click `index.html`. Nothing to install.
 
-## What's Inside
+To share it as a single file, send `oneIIITg-standalone.html`.
 
-### Institute Redesign (`Institute` mode)
-- **Home (`#/home`):** Editorial Swiss masthead, upcoming campus agenda, snapshot metrics, launch tiles into every student module, latest notices, department strip, and flagship fests (Yuvaan, Entropy/Invicta, Sankalp).
-- **Departments & Faculty (`#/departments`):** CSE, ECE, Science & Math, and HSS overview + searchable/filterable faculty directory.
-- **Admissions (`#/admissions`):** Clean matrix for B.Tech, M.Tech, and Ph.D. programs.
-- **Research (`#/research`):** Lab & publication highlight cards (ready for a future BTP/project board).
+## What works
 
-### Student Portal (`Student Portal` mode)
-- **Student Profile (`#/profile`):** Digital ID card, editable demo details, degree credit progress bar, projected CGPA, attendance summary, unread notices, followed clubs, and saved RSVPs.
-- **Academics (`#/academics`):**
-  - Weekly Mon–Fri **Timetable** (highlights today)
-  - Interactive **Attendance Tracker** (`+ Present` / `+ Absent` with exact 75% safe/short math)
-  - Live **SGPA / CGPA Calculator** (10-point scale, add/remove courses)
-  - **Courses & PYQ Vault** starter table
-- **Notices Board (`#/notices`):** Search, category pills, unread/saved filters, mark all read, reader modal, and a **Post Demo Notice** composer.
-- **Clubs & Gymkhana (`#/clubs`):** All 4 boards (Technical, Cultural, Sports, Welfare), follow toggles, detail modal, and linked events.
-- **Event Calendar (`#/calendar`):** Month grid + Agenda list toggle, category filters, date inspector, and persistent **RSVP** tracking.
+| Page | What you can do |
+|---|---|
+| **Home** | See your next class and current meal, mark attendance, keep a task list, RSVP to events |
+| **Academics** | Timetables for CSE and ECE, semesters 2, 4, 6 and 8, with sections and lab groups. Day and week views, export to Google Calendar |
+| **Attendance** | Mark classes, see how many you can miss, and check what a few days away would do |
+| **CGPA planner** | Work out your SGPA and CGPA, and the SGPA needed for a target |
+| **Exams & Marks** | For each subject: Quiz 1, Mid-Sem, Quiz 2, End-Sem (labs: Lab Mid-Sem, Lab End-Sem). See your seat, the question paper, your marks, and average, highest and lowest by section (S11 to S14) or lab group (G11 to G15) |
+| **Papers & Notes** | Search, filter, vote, save, preview, share, and ask for papers |
+| **Mess & Hostel** | Daily and weekly menu, meal ratings, hostel problems with a status |
+| **Share a Cab** | Post or join trips and see the fare per person |
+| **Lost & Found, Buy & Sell** | Post items with photos. Only the owner can edit a post |
+| **Contacts** | National helplines (real) and campus numbers (dummies) |
+| **Notices, Calendar, Clubs, Placements, Internships, Hackathons** | Browse, search, save and track |
 
-### Global Extras
-- **Quick Search (`Ctrl+K` or `/`):** Jump instantly to any page, notice, club, or event.
-- **Light / Dark Mode toggle** in the top bar.
-- **Reset local demo data** button in the footer.
+Press `Ctrl+K` or `/` to search everything. There is a dark mode, and a layout for phones.
 
-## Project Structure
-```text
-one-iiitg/
-├── index.html             # Single shell + ordered script/style tags
-├── styles/
-│   ├── tokens.css         # Colors, typography, spacing, dark theme
-│   ├── base.css           # Reset, buttons, badges, inputs, chips
-│   ├── layout.css         # Header, ribbon, Swiss grids, responsive rules
-│   └── components.css     # Hero, ID card, timetable, notices, calendar, modals
-├── js/
-│   ├── data.js            # All IIITG content & sample records (edit here!)
-│   ├── store.js           # localStorage persistence layer
-│   ├── ui.js              # Escaping, date formatting, modal & toast helpers
-│   ├── app.js             # Hash router, nav bar, theme, Ctrl+K palette
-│   └── views/
-│       ├── public.js      # Home, Departments, Admissions, Research
-│       ├── student.js     # Profile & Academics workbench
-│       ├── notices.js     # Notices & circular board
-│       ├── clubs.js       # Gymkhana clubs directory
-│       └── calendar.js    # Month grid & agenda event calendar
-├── README.md
-└── ARCHITECTURE.md
+The public institute pages (home, departments, admissions, research) are also included.
+
+The mess menu is based on [IIITDM Jabalpur's Mess-1 menu](https://www.iiitdmj.ac.in/mess.iiitdmj.ac.in/Mess-1-menu.pdf) (September 2024), with made-up snacks.
+
+## Change the data
+- `js/campus-data.js`: courses, timetables, papers, mess menu, cabs, contacts
+- `js/data.js`: notices, events, clubs, posts, placements, internships, institute pages
+
+Sample dates move forward automatically so the demo always looks current.
+
+## For developers
+Plain HTML, CSS and JavaScript. See [ARCHITECTURE.md](ARCHITECTURE.md).
+
+```
+node --test                      # run the tests
+node tools/build-standalone.js   # rebuild the single-file version after changes
 ```
 
-## Portability
-This folder has zero lock-in and zero build dependencies—you can initialize Git, push it to GitHub (and deploy free on **GitHub Pages**), or open it directly in **VS Code**, **Cursor**, or **Claude Code**.
-
-## Next Ideas for v2
-- Real authentication restricted to `@iiitg.ac.in`
-- Backend API + PostgreSQL (notices, club posting roles, real event RSVPs)
-- Hostel & mess menu + weekly issue/feedback tracker
-- Lost & Found board
-- Placement / CDC eligibility tracker
+## Next
+1. Real timetables, mess menu and contacts
+2. Login for IIITG students and a shared database, so posts reach everyone
+3. Interview experiences and course reviews

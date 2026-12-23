@@ -31,10 +31,10 @@ window.OneIIITG.views = window.OneIIITG.views || {};
             notice.attachments && notice.attachments.length
               ? `
                 <div style="border-top:1px solid var(--border);padding-top:12px;">
-                  <div class="mono-label" style="margin-bottom:8px;">Attachments (Demo Placeholders)</div>
+                  <div class="mono-label" style="margin-bottom:8px;">Attachments (sample files)</div>
                   <div class="chip-row">
                     ${notice.attachments
-                      .map((file) => `<span class="badge badge-info">↓ ${ui.esc(file)}</span>`)
+                      .map((file) => `<button type="button" class="btn btn-xs" data-file="${ui.esc(file)}">↓ ${ui.esc(file)}</button>`)
                       .join("")}
                   </div>
                 </div>
@@ -48,6 +48,10 @@ window.OneIIITG.views = window.OneIIITG.views || {};
         `
       });
 
+      document.querySelectorAll("#modal-body [data-file]").forEach((b) => {
+        b.onclick = () =>
+          ui.download(b.getAttribute("data-file").replace(/\.\w+$/, ".txt"), `SAMPLE FILE\n\n${notice.title}\n${notice.source}, ${ui.formatDateFull(notice.date)}\n\n${notice.body}\n`);
+      });
       document.getElementById("modal-bm-btn").onclick = (e) => {
         const isNowSaved = store.toggleBookmark(notice.id);
         e.currentTarget.textContent = isNowSaved ? "★ Bookmarked" : "☆ Bookmark";
@@ -61,7 +65,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
     }
 
     function openPostModal() {
-      const todayIso = new Date().toISOString().slice(0, 10);
+      const todayIso = window.OneIIITG.plan.todayIso();
       ui.openModal({
         eyebrow: "Demo Admin / Club Action",
         title: "Post a Demo Notice",
@@ -107,7 +111,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
           ui.toast("Please enter a notice headline.");
           return;
         }
-        store.addCustomNotice({
+        const ok = store.addCustomNotice({
           title,
           category: document.getElementById("pn-cat").value,
           source: document.getElementById("pn-source").value.trim() || "Campus Notice",
@@ -115,6 +119,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
           date: todayIso,
           pinned: document.getElementById("pn-pin").checked
         });
+        if (!ok) return;
         ui.closeModal();
         ui.toast("Demo notice published.");
         draw();
@@ -245,7 +250,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
           e.stopPropagation();
           const saved = store.toggleBookmark(btn.getAttribute("data-bm"));
           ui.toast(saved ? "Notice saved." : "Removed from saved.");
-          draw();
+          ui.keepFocus(root, draw);
         });
       });
 
@@ -256,7 +261,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
         };
         row.addEventListener("click", open);
         row.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
+          if (e.target === row && (e.key === "Enter" || e.key === " ")) {
             e.preventDefault();
             open();
           }

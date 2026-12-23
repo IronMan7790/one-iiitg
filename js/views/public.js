@@ -43,6 +43,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
     ];
 
     return `
+      <div class="inst-demo-bar">Student demo with sample data. Not the official IIIT Guwahati website. <a href="https://www.iiitg.ac.in/">Go to iiitg.ac.in</a></div>
       <!-- 1. Government / INI Accessibility Strip -->
       <div class="inst-gov-bar">
         <div class="container inst-gov-inner">
@@ -153,18 +154,17 @@ window.OneIIITG.views = window.OneIIITG.views || {};
               <ul class="inst-footer-list">
                 <li><a href="#/notices">Circulars & Notices</a></li>
                 <li><a href="#/clubs">Students’ Gymkhana</a></li>
-                <li><a href="#/notices">Anti-Ragging Committee</a></li>
-                <li><a href="#/notices">RTI & Public Disclosures</a></li>
+                <li><a href="#/contacts">Anti-Ragging & Emergency Contacts</a></li>
               </ul>
             </div>
 
             <div>
               <div class="inst-footer-h">Quick Portals</div>
               <ul class="inst-footer-list">
-                <li><a href="#/profile">Student Portal (OneIIITG)</a></li>
+                <li><a href="#/portal">Student Portal (OneIIITG)</a></li>
                 <li><a href="#/academics">Timetable & CGPA Tools</a></li>
                 <li><a href="#/departments">Faculty Directory</a></li>
-                <li><a href="#/notices">Placement & Career Info</a></li>
+                <li><a href="#/placements">Placement & Career Info</a></li>
               </ul>
             </div>
           </div>
@@ -184,8 +184,6 @@ window.OneIIITG.views = window.OneIIITG.views || {};
       themeBtn.onclick = () => {
         const next = store.toggleTheme();
         document.documentElement.setAttribute("data-theme", next);
-        const icon = document.getElementById("theme-icon");
-        if (icon) icon.textContent = next === "dark" ? "☀" : "◐";
       };
     }
     const dec = root.querySelector("#inst-font-dec");
@@ -200,7 +198,8 @@ window.OneIIITG.views = window.OneIIITG.views || {};
     const allNotices = store.allNotices();
     const heroNotices = allNotices.slice(0, 4);
     const boardNotices = allNotices.slice(0, 5);
-    const upcomingEvents = [...D.events].sort((a, b) => a.date.localeCompare(b.date)).slice(0, 5);
+    const today = window.OneIIITG.plan.todayIso();
+    const upcomingEvents = D.events.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 5);
 
     const inner = `
       <!-- Institutional Hero Banner -->
@@ -302,7 +301,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
                 <div class="inst-quick-sub">Circulars & Official Updates</div>
               </div>
             </a>
-            <a href="#/notices" class="inst-quick-item">
+            <a href="#/placements" class="inst-quick-item">
               <div class="inst-quick-icon">CD</div>
               <div>
                 <div class="inst-quick-title">Placements (CDC)</div>
@@ -394,7 +393,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
                   </div>
                 </div>
                 <div style="margin-top:auto;padding:10px 12px;background:var(--inst-gold-soft);border-left:3px solid var(--inst-gold);font-size:0.78rem;">
-                  <strong>For current students:</strong> Use the <em>Student Portal</em> button above for timetable, attendance, CGPA, and club tools (placeholder UI — ready for your custom design).
+                  <strong>For current students:</strong> Use the <em>Student Portal</em> button above for timetable, attendance, CGPA, and club tools.
                 </div>
               </div>
             </div>

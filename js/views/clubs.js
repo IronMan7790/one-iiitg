@@ -195,7 +195,7 @@ window.OneIIITG.views = window.OneIIITG.views || {};
         };
         card.addEventListener("click", open);
         card.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
+          if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
             e.preventDefault();
             open();
           }

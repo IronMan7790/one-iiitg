@@ -63,6 +63,7 @@
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   --bg: #0f1012;
   --surface: #16181c;
   --surface-subtle: #1e2026;
